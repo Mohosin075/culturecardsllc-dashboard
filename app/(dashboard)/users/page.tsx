@@ -350,7 +350,7 @@ export default function UsersPage() {
                             <span>View Profile</span>
                           </button>
 
-                          {user.role.split("/").some((role) => role.trim().toLowerCase() === "seller") && (
+                          {user.role.split(/[\/&]/).some((role) => role.trim().toLowerCase() === "seller") && (
                             <button
                               onClick={() => {
                                 setOpenDropdownId(null);

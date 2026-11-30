@@ -46,7 +46,7 @@ export default function UserProfileModal({
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-  const hasSellerRole = user.role.split("/").some((role) => role.trim().toLowerCase() === "seller");
+  const hasSellerRole = user.role.split(/[\/&]/).some((role) => role.trim().toLowerCase() === "seller");
   const awaitingReview = application?.status === "stripe_pending" || application?.status === "pending_approval";
   const needsReason = decision === "reject" || decision === "revoke";
 

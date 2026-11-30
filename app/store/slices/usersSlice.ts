@@ -71,6 +71,25 @@ const initialState: UsersState = {
   error: null,
 };
 
+/**
+ * "Buyer & Seller" for someone who both buys and sells, so the role column
+ * says it at a glance. Order is fixed (Buyer, Seller, Admin...) whatever
+ * order the API sends.
+ */
+const ROLE_ORDER = ["buyer", "seller", "admin", "super_admin"];
+const formatRoles = (roles?: string[], role?: string): string => {
+  const list = (roles && roles.length ? roles : role ? [role] : ["buyer"])
+    .map((r) => String(r).trim().toLowerCase())
+    .filter((r, i, all) => r && all.indexOf(r) === i)
+    .sort((a, b) => {
+      const ia = ROLE_ORDER.indexOf(a);
+      const ib = ROLE_ORDER.indexOf(b);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    })
+    .map((r) => r.split("_").map((w) => w[0].toUpperCase() + w.slice(1)).join(" "));
+  return list.join(" & ");
+};
+
 const usersSlice = createSlice({
   name: "users",
   initialState,
@@ -87,7 +106,7 @@ const usersSlice = createSlice({
           const usernameStr = user.email
             ? `@${user.email.split("@")[0]}`
             : `@user${idx + 1}`;
-          const displayRole = user.roles ? user.roles.join("/") : (user.role || "Buyer");
+          const displayRole = formatRoles(user.roles, user.role);
           return {
             userId: user._id || user.userId || user.id || "",
             name: user.fullName || user.name || "Anonymous User",
