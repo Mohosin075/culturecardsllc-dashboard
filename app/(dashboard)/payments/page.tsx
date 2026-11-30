@@ -108,7 +108,7 @@ export default function PaymentsPage() {
       async () => {
         try {
           await api.orders.refund(tx.id);
-          showAlert("Transaction refund processed successfully.", "success");
+          showAlert("Refund issued", "success");
           dispatch(fetchPayments());
         } catch (err: any) {
           showAlert(err?.message || "Failed to process transaction refund.", "error");
@@ -147,7 +147,7 @@ export default function PaymentsPage() {
         const finalUrl = json.data?.url || json.url;
         if (finalUrl) {
           window.open(finalUrl, "_blank");
-          showAlert("Stripe receipt link opened in a new tab.", "success");
+          showAlert("Stripe receipt opened in a new tab", "success");
           return;
         }
       }
@@ -162,7 +162,7 @@ export default function PaymentsPage() {
       link.click();
       link.remove();
       window.URL.revokeObjectURL(blobUrl);
-      showAlert("Invoice PDF downloaded successfully.", "success");
+      showAlert("Invoice downloaded", "success");
     } catch (err: any) {
       showAlert(err?.message || "Failed to generate invoice receipt PDF.", "error");
     }
@@ -191,13 +191,13 @@ export default function PaymentsPage() {
             {loading && <Loader2 className="animate-spin text-accent-fg" size={20} />}
           </h1>
           <p className="text-zinc-500 text-sm mt-1">
-            Audit platform sales commissions, manage Stripe payment refunds, and track pending payout logs.
+            Every Stripe charge with its platform fee and refunds
           </p>
         </div>
       </div>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {stats.map((stat, idx) => (
           <div
             key={idx}
@@ -205,11 +205,9 @@ export default function PaymentsPage() {
           >
             <div className="space-y-2">
               <p className="text-zinc-500 text-xs font-semibold capitalize">{stat.name}</p>
-              <h3 className="text-2xl font-semibold text-white tracking-tight">{stat.value}</h3>
+              <h3 className="text-2xl font-medium tabular-nums text-zinc-50 tracking-tight">{stat.value}</h3>
             </div>
-            <div className={`w-10 h-10 rounded-lg bg-well border border-white/[0.06] text-zinc-400 flex items-center justify-center shrink-0`}>
-              <stat.icon size={18} />
-            </div>
+            <stat.icon size={16} className="shrink-0 text-zinc-600" />
           </div>
         ))}
       </div>
@@ -222,7 +220,7 @@ export default function PaymentsPage() {
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500" size={18} />
             <input
               type="text"
-              placeholder="Search transactions by ID, user, or gateway..."
+              placeholder="Search transactions"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full bg-surface border border-white/5 rounded-xl py-3 pl-12 pr-4 text-zinc-300 focus:outline-none focus:border-accent transition-colors"
@@ -261,11 +259,11 @@ export default function PaymentsPage() {
                       }}
                       className="text-[11px] text-accent-fg hover:underline font-semibold"
                     >
-                      Clear All
+                      Clear all
                     </button>
                   </div>
 
-                  {/* Transaction Type Pills */}
+                  {/* Type Pills */}
                   <div className="space-y-2">
                     <label className="text-[11px] text-zinc-500 font-semibold capitalize block">Type</label>
                     <div className="flex flex-wrap gap-1.5">
@@ -330,7 +328,7 @@ export default function PaymentsPage() {
                 {filteredTransactions.length === 0 ? (
                   <tr>
                     <td colSpan={8} className="px-6 py-12 text-center text-zinc-500 font-medium">
-                      No transactions found matching your filters.
+                      No transactions match these filters
                     </td>
                   </tr>
                 ) : (
@@ -388,7 +386,7 @@ export default function PaymentsPage() {
                             <button
                               onClick={() => setSelectedInvoice(tx)}
                               className="p-2 bg-well hover:bg-accent-hover/20 border border-white/5 hover:border-accent/30 text-zinc-400 hover:text-zinc-100 rounded-xl transition-colors cursor-pointer"
-                              title="Audit Invoice"
+                              title="View invoice"
                             >
                               <FileText size={16} />
                             </button>
@@ -400,7 +398,7 @@ export default function PaymentsPage() {
                                   ? "bg-well hover:bg-red-500/20 border-white/5 hover:border-red-500/30 text-zinc-400 hover:text-red-500 cursor-pointer"
                                   : "bg-zinc-900 border-white/[0.02] text-zinc-700 cursor-not-allowed"
                               }`}
-                              title={isRefundable ? "Issue Refund" : "Not Refundable"}
+                              title={isRefundable ? "Issue refund" : "Not refundable"}
                             >
                               <Undo2 size={16} />
                             </button>
@@ -443,7 +441,7 @@ export default function PaymentsPage() {
                   <DollarSign size={24} />
                 </div>
                 <h2 className="text-lg font-medium text-zinc-50">ARIES receipt</h2>
-                <p className="text-zinc-500 text-xs font-medium">Stripe Payment Audit Reference</p>
+                <p className="text-zinc-500 text-xs font-medium">Stripe reference</p>
               </div>
 
               {/* Invoice Specs */}
@@ -453,23 +451,23 @@ export default function PaymentsPage() {
                   <span className="font-mono text-zinc-300 font-semibold">{selectedInvoice.id}</span>
                 </div>
                 <div className="flex justify-between items-center text-sm">
-                  <span className="text-zinc-500">Customer User</span>
+                  <span className="text-zinc-500">Customer</span>
                   <span className="text-zinc-300 font-semibold">{selectedInvoice.user}</span>
                 </div>
                 <div className="flex justify-between items-center text-sm">
-                  <span className="text-zinc-500">Transaction Type</span>
+                  <span className="text-zinc-500">Type</span>
                   <span className="text-zinc-300 font-semibold">{selectedInvoice.type}</span>
                 </div>
                 <div className="flex justify-between items-center text-sm">
-                  <span className="text-zinc-500">Gateway Processor</span>
+                  <span className="text-zinc-500">Processor</span>
                   <span className="text-zinc-300 font-semibold">{selectedInvoice.gateway || "Stripe"}</span>
                 </div>
                 <div className="flex justify-between items-center text-sm">
-                  <span className="text-zinc-500">Transaction Date</span>
+                  <span className="text-zinc-500">Date</span>
                   <span className="text-zinc-300 font-semibold">{selectedInvoice.date}</span>
                 </div>
                 <div className="flex justify-between items-center text-sm">
-                  <span className="text-zinc-500">Payment Status</span>
+                  <span className="text-zinc-500">Status</span>
                   <span
                     className={`px-3 py-0.5 rounded-full text-xs font-semibold border ${
                       selectedInvoice.status === "Completed" || selectedInvoice.status === "Succeeded"
@@ -487,7 +485,7 @@ export default function PaymentsPage() {
               {/* Price Calculation details */}
               <div className="p-4 bg-well border border-white/5 rounded-xl space-y-3">
                 <div className="flex justify-between items-center text-sm">
-                  <span className="text-zinc-500">Subtotal Amount</span>
+                  <span className="text-zinc-500">Subtotal</span>
                   <span className="text-zinc-300 font-semibold">
                     {formatCurrency(typeof selectedInvoice.amount === "number" ? selectedInvoice.amount * 0.95 : parseFloat(String(selectedInvoice.amount).replace(/[^0-9.]/g, "")) * 0.95)}
                   </span>
@@ -499,7 +497,7 @@ export default function PaymentsPage() {
                   </span>
                 </div>
                 <div className="flex justify-between items-center pt-3 border-t border-white/5 text-lg font-semibold">
-                  <span className="text-white">Total Captured</span>
+                  <span className="text-white">Total charged</span>
                   <span className="text-[#10b981]">{formatCurrency(selectedInvoice.amount)}</span>
                 </div>
               </div>
@@ -512,13 +510,13 @@ export default function PaymentsPage() {
                     setSelectedInvoice(null);
                     handleDownloadInvoice(tempItem);
                   }}
-                  className="flex-1 py-3 bg-accent hover:bg-accent-hover text-white rounded-xl text-sm font-semibold transition-colors active:scale-95 cursor-pointer text-center"
+                  className="flex-1 py-3 bg-accent hover:bg-accent-hover text-white rounded-xl text-sm font-semibold transition-colors active:scale-[0.97] cursor-pointer text-center"
                 >
-                  Download Receipt
+                  Download receipt
                 </button>
                 <button
                   onClick={() => setSelectedInvoice(null)}
-                  className="px-6 py-3 bg-zinc-900 hover:bg-zinc-800 border border-white/5 text-zinc-300 rounded-xl text-sm font-semibold transition-colors active:scale-95 cursor-pointer"
+                  className="px-6 py-3 bg-zinc-900 hover:bg-zinc-800 border border-white/5 text-zinc-300 rounded-xl text-sm font-semibold transition-colors active:scale-[0.97] cursor-pointer"
                 >
                   Close
                 </button>

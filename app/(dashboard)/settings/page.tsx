@@ -66,7 +66,7 @@ export default function SettingsPage() {
           sessionTimeout,
         })
       ).unwrap();
-      showAlert("Settings saved successfully!", "success");
+      showAlert("Settings saved", "success");
     } catch (err: any) {
       console.error(err);
       showAlert(err?.message || "Failed to save settings.", "error");
@@ -90,45 +90,45 @@ export default function SettingsPage() {
     <div className="max-w-4xl mx-auto space-y-8 pb-20">
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight">Platform Settings</h1>
+        <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight">Settings</h1>
       </div>
 
       <div className="space-y-6">
-        {/* Commission Settings */}
+        {/* Commission */}
         <section className="bg-surface border border-white/5 rounded-xl p-4 sm:p-6 space-y-6">
           <div className="flex items-center gap-2 text-zinc-100">
             <Percent size={20} className="text-accent-fg" />
-            <h2 className="text-xl font-semibold">Commission Settings</h2>
+            <h2 className="text-xl font-semibold">Commission</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
             <div className="space-y-2">
-              <label className="text-sm font-medium text-zinc-400">Purchase Commission (%)</label>
+              <label className="text-sm font-medium text-zinc-400">Purchase commission (%)</label>
               <input
                 type="number"
                 value={purchaseCommission}
                 onChange={(e) => setPurchaseCommission(e.target.value)}
                 className="w-full bg-well border border-white/10 rounded-xl px-4 py-3 text-zinc-100 focus:outline-none focus:border-accent transition-colors"
               />
-              <p className="text-xs text-zinc-600">Standard commission rate for purchases</p>
+              <p className="text-xs text-zinc-600">Taken from each purchase</p>
             </div>
             <div className="space-y-2">
-              <label className="text-sm font-medium text-zinc-400">Trade Commission (%)</label>
+              <label className="text-sm font-medium text-zinc-400">Trade commission (%)</label>
               <input
                 type="number"
                 value={tradeCommission}
                 onChange={(e) => setTradeCommission(e.target.value)}
                 className="w-full bg-well border border-white/10 rounded-xl px-4 py-3 text-zinc-100 focus:outline-none focus:border-accent transition-colors"
               />
-              <p className="text-xs text-zinc-600">Commission rate for trades</p>
+              <p className="text-xs text-zinc-600">Taken from each trade</p>
             </div>
           </div>
         </section>
 
-        {/* Notification Settings */}
+        {/* Notifications */}
         <section className="bg-surface border border-white/5 rounded-xl p-4 sm:p-6 space-y-6">
           <div className="flex items-center gap-2 text-zinc-100">
             <Bell size={20} className="text-accent-fg" />
-            <h2 className="text-xl font-semibold">Notification Settings</h2>
+            <h2 className="text-xl font-semibold">Notifications</h2>
           </div>
           <div className="space-y-4">
             {[
@@ -159,14 +159,14 @@ export default function SettingsPage() {
         <button
           onClick={handleSave}
           disabled={saving}
-          className="flex items-center gap-2 bg-accent hover:bg-accent-hover disabled:opacity-50 text-white px-8 py-3 rounded-xl font-semibold transition-colors active:scale-95 cursor-pointer disabled:cursor-not-allowed"
+          className="flex items-center gap-2 bg-accent hover:bg-accent-hover disabled:opacity-50 text-white px-8 py-3 rounded-xl font-semibold transition-colors active:scale-[0.97] cursor-pointer disabled:cursor-not-allowed"
         >
           {saving ? (
             <Loader2 className="animate-spin" size={20} />
           ) : (
             <Save size={20} />
           )}
-          <span>{saving ? "Saving..." : "Save Settings"}</span>
+          <span>{saving ? "Saving…" : "Save settings"}</span>
         </button>
       </div>
     </div>

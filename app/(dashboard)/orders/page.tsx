@@ -94,7 +94,7 @@ export default function OrdersPage() {
       async () => {
         try {
           await dispatch(refundOrder({ orderId: order.id, paymentId: order.paymentId })).unwrap();
-          showAlert(`Refund processed successfully for order ${order.id}.`, "success");
+          showAlert(`Refund issued for order ${order.id}.`, "success");
         } catch (err: any) {
           showAlert(err?.message || `Failed to process refund for order ${order.id}.`, "error");
         }
@@ -145,17 +145,17 @@ export default function OrdersPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight flex items-center gap-3">
-            Orders & Purchases
+            Orders
             {loading && <Loader2 className="animate-spin text-accent-fg" size={20} />}
           </h1>
           <p className="text-zinc-500 text-sm mt-1">
-            Manage buyer purchases, track delivery statuses, and handle customer payouts or refunds.
+            Purchases, delivery status and refunds
           </p>
         </div>
       </div>
 
       {/* Dynamic Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {stats.map((stat, idx) => (
           <div
             key={idx}
@@ -163,11 +163,9 @@ export default function OrdersPage() {
           >
             <div className="space-y-2">
               <p className="text-zinc-500 text-xs font-semibold capitalize">{stat.name}</p>
-              <h3 className="text-2xl font-semibold text-white tracking-tight">{stat.value}</h3>
+              <h3 className="text-2xl font-medium tabular-nums text-zinc-50 tracking-tight">{stat.value}</h3>
             </div>
-            <div className={`w-10 h-10 rounded-lg bg-well border border-white/[0.06] text-zinc-400 flex items-center justify-center shrink-0`}>
-              <stat.icon size={18} />
-            </div>
+            <stat.icon size={16} className="shrink-0 text-zinc-600" />
           </div>
         ))}
       </div>
@@ -178,7 +176,7 @@ export default function OrdersPage() {
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500" size={18} />
           <input
             type="text"
-            placeholder="Search orders by ID, buyer, seller, or item..."
+            placeholder="Search orders"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full bg-surface border border-white/5 rounded-xl py-3 pl-12 pr-4 text-zinc-300 focus:outline-none focus:border-accent transition-colors"
@@ -216,7 +214,7 @@ export default function OrdersPage() {
                     }}
                     className="text-[11px] text-accent-fg hover:underline font-semibold"
                   >
-                    Clear All
+                    Clear all
                   </button>
                 </div>
 
@@ -255,9 +253,9 @@ export default function OrdersPage() {
                 <th className="px-6 py-4 font-medium text-xs">Buyer</th>
                 <th className="px-6 py-4 font-medium text-xs">Seller</th>
                 <th className="px-6 py-4 font-medium text-xs">Item</th>
-                <th className="px-6 py-4 font-medium text-xs">Total Price</th>
+                <th className="px-6 py-4 font-medium text-xs">Total</th>
                 <th className="px-6 py-4 font-medium text-xs">Status</th>
-                <th className="px-6 py-4 font-medium text-xs text-center">Delivery Date</th>
+                <th className="px-6 py-4 font-medium text-xs text-center">Delivery</th>
                 <th className="px-6 py-4 font-medium text-xs text-center">Actions</th>
               </tr>
             </thead>
@@ -265,7 +263,7 @@ export default function OrdersPage() {
               {filteredOrders.length === 0 ? (
                 <tr>
                   <td colSpan={8} className="px-6 py-12 text-center text-zinc-500 font-medium">
-                    No orders found matching your search.
+                    No orders match your search
                   </td>
                 </tr>
               ) : (
@@ -312,21 +310,21 @@ export default function OrdersPage() {
                         <button
                           onClick={() => setSelectedOrder(order)}
                           className="p-2 bg-well hover:bg-accent/20 border border-white/5 hover:border-accent/30 text-zinc-400 hover:text-white rounded-xl transition-colors cursor-pointer"
-                          title="View Order"
+                          title="View order"
                         >
                           <Eye size={16} />
                         </button>
                         <button
                           onClick={() => handleRefund(order)}
                           className="p-2 bg-well hover:bg-orange-500/20 border border-white/5 hover:border-orange-500/30 text-zinc-400 hover:text-orange-500 rounded-xl transition-colors cursor-pointer"
-                          title="Refund/Return"
+                          title="Refund"
                         >
                           <RefreshCcw size={16} />
                         </button>
                         <button
                           onClick={() => showAlert("Seller payouts are automatically processed and completed via Stripe Connect once the order delivery status changes to 'Delivered'.", "info")}
                           className="p-2 bg-well hover:bg-green-500/20 border border-white/5 hover:border-green-500/30 text-zinc-400 hover:text-green-500 rounded-xl transition-colors cursor-pointer"
-                          title="Payout Info"
+                          title="Payout"
                         >
                           <DollarSign size={16} />
                         </button>

@@ -147,7 +147,7 @@ export default function TradesPage() {
                 </tr>
               ) : trades.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-6 py-12 text-center text-zinc-500">No trades here.</td>
+                  <td colSpan={6} className="px-6 py-12 text-center text-zinc-500">No trades here</td>
                 </tr>
               ) : (
                 trades.map((t) => (
@@ -243,7 +243,7 @@ function TradeDrawer({
       <div className="relative w-full max-w-2xl h-full overflow-y-auto bg-[#0c0c0c] border-l border-white/10 p-4 sm:p-6 md:p-8 space-y-6">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-semibold text-white">Trade {trade?.tradeCode || ""}</h2>
+            <h2 className="text-2xl font-medium tabular-nums text-zinc-50">Trade {trade?.tradeCode || ""}</h2>
             {trade && (
               <p className="text-zinc-500 text-sm mt-1">
                 Accepted {fmtDate(trade.acceptedAt)}
@@ -333,7 +333,7 @@ function TradeDrawer({
                   setTrade(t);
                   setCancelOpen(false);
                   onChanged();
-                  showAlert("Trade cancelled and refunds issued.", "success");
+                  showAlert("Trade cancelled and refunds issued", "success");
                 }}
                 showAlert={showAlert}
               />

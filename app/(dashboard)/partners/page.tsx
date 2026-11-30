@@ -428,7 +428,7 @@ const fallbackCopy = (text: string) => {
                     </td>
                     <td className="py-4 px-4 text-right relative">
                       <div className="flex items-center justify-end gap-2 relative partner-dropdown-container">
-                        {/* Primary View Details Button */}
+                        {/* Primary View details Button */}
                         <button
                           onClick={() => handleOpenDetails(partner)}
                           className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-accent/10 hover:bg-accent/20 text-accent-fg border border-accent/20 text-xs font-semibold transition-colors hover:scale-105"

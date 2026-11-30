@@ -205,7 +205,7 @@ export default function VerificationChatModal({ request, onClose }: Verification
         <div className="p-5 border-b border-white/5 flex items-center justify-between bg-well shrink-0">
           <div className="flex items-center gap-3">
             <div className="relative">
-              <div className="w-11 h-11 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent-fg font-semibold text-sm">
+              <div className="w-11 h-11 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-zinc-400 font-semibold text-sm">
                 {request.name.slice(0, 2).toUpperCase()}
               </div>
               <div className="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-green-500 rounded-full border-2 border-surface" />
@@ -317,7 +317,7 @@ export default function VerificationChatModal({ request, onClose }: Verification
           <button
             type="submit"
             disabled={!inputText.trim() || sending}
-            className="px-4 py-2.5 bg-accent hover:bg-accent-hover disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors active:scale-95 cursor-pointer"
+            className="px-4 py-2.5 bg-accent hover:bg-accent-hover disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors active:scale-[0.97] cursor-pointer"
           >
             {sending ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />}
             <span>Send</span>

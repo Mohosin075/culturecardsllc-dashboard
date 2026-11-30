@@ -38,7 +38,7 @@ import { useAlert } from "@/app/context/AlertContext";
 import ErrorState from "@/app/components/ErrorState";
 import Pagination from "@/app/components/Pagination";
 
-// Dynamic Category Icon Engine mapping keywords in names to gorgeous Lucide icons
+// Picks a line icon from keywords in the category name
 const getIconForCategory = (name: string) => {
   const n = name.toLowerCase();
   if (n.includes("shoe") || n.includes("sneaker") || n.includes("foot") || n.includes("kick")) return Footprints;
@@ -57,17 +57,9 @@ const getIconForCategory = (name: string) => {
   return Cards; // Default fallback icon
 };
 
-// Generates translucent colors for icon background based on category index or ID
-const getIconColors = (index: number) => {
-  const schemes = [
-    { bg: "bg-accent/10", border: "border-accent/20", text: "text-accent-fg" },
-    { bg: "bg-purple-500/10", border: "border-purple-500/20", text: "text-purple-400" },
-    { bg: "bg-emerald-500/10", border: "border-emerald-500/20", text: "text-emerald-400" },
-    { bg: "bg-amber-500/10", border: "border-amber-500/20", text: "text-amber-400" },
-    { bg: "bg-rose-500/10", border: "border-rose-500/20", text: "text-rose-400" },
-    { bg: "bg-cyan-500/10", border: "border-cyan-500/20", text: "text-cyan-400" },
-  ];
-  return schemes[index % schemes.length];
+// Neutral icon tile shared by every category card
+const getIconColors = (_index: number) => {
+  return { bg: "bg-white/[0.04]", border: "border-white/[0.06]", text: "text-zinc-400" };
 };
 
 export default function CategoriesPage() {
@@ -149,10 +141,10 @@ export default function CategoriesPage() {
     try {
       if (modalMode === "add") {
         await dispatch(addCategory({ name: formData.name, description: formData.description, parent: formData.parent || undefined })).unwrap();
-        showAlert(formData.parent ? "Subcategory added successfully." : "Category added successfully.", "success");
+        showAlert(formData.parent ? "Subcategory added" : "Category added", "success");
       } else if (modalMode === "edit" && editId) {
         await dispatch(editCategory({ id: editId, description: formData.description })).unwrap();
-        showAlert("Category updated successfully.", "success");
+        showAlert("Category updated", "success");
       }
       setModalOpen(false);
     } catch (error: any) {
@@ -168,12 +160,12 @@ export default function CategoriesPage() {
       async () => {
         try {
           await dispatch(deleteCategory(id)).unwrap();
-          showAlert("Category deleted successfully.", "success");
+          showAlert("Category deleted", "success");
         } catch (error: any) {
           showAlert(error?.message || "Failed to delete category", "error");
         }
       },
-      "Delete Category"
+      "Delete category"
     );
   };
 
@@ -190,7 +182,7 @@ export default function CategoriesPage() {
         </div>
 
         {/* Stats Summary Grid Skeleton */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {[...Array(4)].map((_, i) => (
             <div key={i} className="h-24 bg-zinc-900 border border-white/5 rounded-xl"></div>
           ))}
@@ -216,70 +208,62 @@ export default function CategoriesPage() {
   return (
     <div className="space-y-6 sm:space-y-8 pb-12">
       {/* Header Section */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-white/5 pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 ">
         <div>
           <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight flex items-center gap-3">
-            Categories Management
+            Categories
           </h1>
           <p className="text-zinc-500 text-sm mt-1.5 leading-relaxed">
-            Configure, manage, and edit product categorization details for the listing platform.
+            What sellers list under and how collectors browse
           </p>
         </div>
         <button
           onClick={handleAddClick}
-          className="bg-accent hover:bg-accent-hover active:scale-95 text-white px-5 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer border border-accent/20 shrink-0 self-start sm:self-auto"
+          className="bg-accent hover:bg-accent-hover active:scale-[0.97] text-white h-10 px-4 rounded-lg text-sm font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer shrink-0 self-start sm:self-auto"
         >
           <Plus size={18} />
-          Add Category
+          Add category
         </button>
       </div>
 
       {/* Statistics Cards Summary Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Card 1: Total Categories */}
-        <div className="bg-surface border border-white/5 rounded-xl p-5 flex items-center justify-between">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        {/* Card 1: Categories */}
+        <div className="bg-surface border border-white/5 rounded-xl p-4 sm:p-5 flex items-start justify-between gap-3">
           <div className="space-y-1">
-            <span className="text-xs font-semibold text-zinc-500 capitalize">Total Categories</span>
-            <p className="text-2xl font-semibold text-white font-mono">{totalCategoriesCount}</p>
+            <span className="text-xs text-zinc-400">Categories</span>
+            <p className="text-2xl font-medium tabular-nums text-zinc-50">{totalCategoriesCount}</p>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-zinc-900 border border-white/5 flex items-center justify-center text-zinc-400">
-            <Hash size={18} />
-          </div>
+          <Hash size={16} className="shrink-0 text-zinc-600" />
         </div>
 
         {/* Card 2: Total Listings */}
-        <div className="bg-surface border border-white/5 rounded-xl p-5 flex items-center justify-between">
+        <div className="bg-surface border border-white/5 rounded-xl p-4 sm:p-5 flex items-start justify-between gap-3">
           <div className="space-y-1">
-            <span className="text-xs font-semibold text-zinc-500 capitalize">Total Listings</span>
-            <p className="text-2xl font-semibold text-accent-fg font-mono">{totalListingsCount}</p>
+            <span className="text-xs text-zinc-400">Listings</span>
+            <p className="text-2xl font-medium tabular-nums text-zinc-50">{totalListingsCount}</p>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent-fg">
-            <Database size={18} />
-          </div>
+          <Database size={16} className="shrink-0 text-zinc-600" />
         </div>
 
-        {/* Card 3: Popular Category */}
-        <div className="bg-surface border border-white/5 rounded-xl p-5 flex items-center justify-between">
+        {/* Card 3: Most listed */}
+        <div className="bg-surface border border-white/5 rounded-xl p-4 sm:p-5 flex items-start justify-between gap-3">
           <div className="space-y-1 min-w-0 flex-1">
-            <span className="text-xs font-semibold text-zinc-500 capitalize block truncate">Popular Category</span>
-            <p className="text-sm font-semibold text-emerald-400 truncate mt-1">
+            <span className="text-xs text-zinc-400 block truncate">Most listed</span>
+            <p className="text-sm font-medium text-zinc-100 truncate mt-1">
               {topCategory ? `${topCategory.name} (${topCategory.count || 0})` : "N/A"}
             </p>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0 ml-2">
-            <Trophy size={18} />
-          </div>
+          <Trophy size={16} className="shrink-0 text-zinc-600" />
         </div>
 
-        {/* Card 4: Unused Categories */}
-        <div className="bg-surface border border-white/5 rounded-xl p-5 flex items-center justify-between">
+        {/* Card 4: Empty categories */}
+        <div className="bg-surface border border-white/5 rounded-xl p-4 sm:p-5 flex items-start justify-between gap-3">
           <div className="space-y-1">
-            <span className="text-xs font-semibold text-zinc-500 capitalize">Unused Categories</span>
-            <p className="text-2xl font-semibold text-red-400 font-mono">{unusedCategoriesCount}</p>
+            <span className="text-xs text-zinc-400">Empty categories</span>
+            <p className="text-2xl font-medium tabular-nums text-zinc-50">{unusedCategoriesCount}</p>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400">
-            <EyeOff size={18} />
-          </div>
+          <EyeOff size={16} className="shrink-0 text-zinc-600" />
         </div>
       </div>
 
@@ -290,10 +274,10 @@ export default function CategoriesPage() {
         </span>
         <input
           type="text"
-          placeholder="Search categories by name, keywords, description..."
+          placeholder="Search categories"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full bg-surface hover:bg-[#151518]/60 focus:bg-well border border-white/5 focus:border-accent/50 focus:outline-none transition-colors py-3.5 pl-12 pr-4 rounded-xl text-sm text-zinc-200 placeholder-zinc-500 focus:ring-1 focus:ring-accent/20 shadow-inner"
+          className="w-full bg-surface hover:bg-surface focus:bg-well border border-white/5 focus:border-accent/50 focus:outline-none transition-colors h-11 pl-11 pr-4 rounded-lg text-sm text-zinc-200 placeholder-zinc-500"
         />
       </div>
 
@@ -301,18 +285,17 @@ export default function CategoriesPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
         {filteredCategories.length === 0 ? (
           <div className="col-span-full relative overflow-hidden bg-surface border border-white/5 rounded-2xl p-16 text-center flex flex-col items-center justify-center space-y-5">
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-accent/5 rounded-full blur-3xl" />
             
             <div className="w-16 h-16 rounded-xl bg-zinc-900 border border-white/5 flex items-center justify-center text-zinc-500 relative z-10">
               <Cards size={28} className="text-zinc-600" />
             </div>
             
             <div className="space-y-2 relative z-10">
-              <h3 className="text-lg font-semibold text-zinc-200">No Categories Found</h3>
+              <h3 className="text-lg font-semibold text-zinc-200">No categories</h3>
               <p className="text-sm text-zinc-500 max-w-sm mx-auto leading-relaxed">
                 {searchQuery 
                   ? `No categories match the search query "${searchQuery}".`
-                  : "There are no product categories configured yet. Click \"Add Category\" to get started."}
+                  : "There are no product categories configured yet. Click \"Add category\" to get started."}
               </p>
             </div>
 
@@ -321,7 +304,7 @@ export default function CategoriesPage() {
                 onClick={() => setSearchQuery("")}
                 className="relative z-10 text-xs text-accent-fg hover:text-zinc-100 font-semibold cursor-pointer"
               >
-                Clear Search Query
+                Clear search
               </button>
             )}
           </div>
@@ -333,27 +316,26 @@ export default function CategoriesPage() {
               return (
                 <div 
                   key={category.id} 
-                  className="group relative bg-surface hover:bg-[#161619]/40 border border-white/5 hover:border-white/12 rounded-xl p-4 sm:p-6 transition-colors duration-300 flex flex-col justify-between hover:shadow-[0_4px_25px_-5px_rgba(0,0,0,0.4)]"
+                  className="group relative bg-surface hover:bg-surface border border-white/5 hover:border-white/12 rounded-xl p-4 sm:p-6 transition-colors duration-300 flex flex-col justify-between "
                 >
                   <div className="space-y-4">
                     {/* Category Card Header */}
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex items-center gap-4 min-w-0">
                         {/* Custom Category Icon Box */}
-                        <div className={`w-12 h-12 ${colorConfig.bg} ${colorConfig.border} border rounded-xl flex items-center justify-center ${colorConfig.text} shrink-0 shadow-inner group-hover:scale-105 transition-transform duration-300`}>
-                          <Icon size={22} />
+                        <div className={`w-10 h-10 ${colorConfig.bg} ${colorConfig.border} border rounded-xl flex items-center justify-center ${colorConfig.text} shrink-0 transition-transform duration-300`}>
+                          <Icon size={18} />
                         </div>
                         <div className="min-w-0">
-                          <h2 className="text-lg font-semibold text-zinc-100 group-hover:text-white transition-colors truncate">
+                          <h2 className="text-base font-medium text-zinc-100 truncate">
                             {category.name}
                           </h2>
                           <div className="flex flex-wrap items-center gap-2 mt-1">
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-400 text-xs font-semibold">
-                              <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+                            <span className="text-xs text-zinc-500 tabular-nums">
                               {category.count || 0} listings
                             </span>
                             {category.parentId && (
-                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-purple-500/10 text-purple-300 text-xs font-semibold">
+                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/[0.04] text-zinc-400 text-xs">
                                 Under {nameById.get(category.parentId) || "parent"}
                               </span>
                             )}
@@ -365,24 +347,24 @@ export default function CategoriesPage() {
                       <div className="flex gap-1.5 shrink-0 opacity-80 group-hover:opacity-100 transition-opacity">
                         <button
                           onClick={() => handleEditClick(category)}
-                          className="w-8 h-8 rounded-lg bg-zinc-900/60 hover:bg-accent-hover/20 border border-white/5 hover:border-accent/30 text-zinc-400 hover:text-zinc-100 flex items-center justify-center transition-colors cursor-pointer active:scale-90"
-                          title="Edit Category"
+                          className="w-8 h-8 rounded-lg bg-zinc-900/60 hover:bg-accent-hover/20 border border-white/5 hover:border-accent/30 text-zinc-400 hover:text-zinc-100 flex items-center justify-center transition-colors cursor-pointer active:scale-[0.97]"
+                          title="Edit category"
                         >
                           <Edit2 size={13} />
                         </button>
                         <button
                           onClick={() => handleDeleteCategory(category.id)}
-                          className="w-8 h-8 rounded-lg bg-zinc-900/60 hover:bg-red-500/20 border border-white/5 hover:border-red-500/30 text-zinc-400 hover:text-red-400 flex items-center justify-center transition-colors cursor-pointer active:scale-90"
-                          title="Delete Category"
+                          className="w-8 h-8 rounded-lg bg-zinc-900/60 hover:bg-white/[0.04] border border-white/5 hover:border-white/[0.06] text-zinc-400 hover:text-red-400 flex items-center justify-center transition-colors cursor-pointer active:scale-[0.97]"
+                          title="Delete category"
                         >
                           <Trash2 size={13} />
                         </button>
                       </div>
                     </div>
 
-                    {/* Category Description */}
+                    {/* Description */}
                     {category.description && (
-                      <p className="text-sm text-zinc-400 leading-relaxed font-medium pl-1 line-clamp-3">
+                      <p className="text-sm text-zinc-400 leading-relaxed line-clamp-3">
                         {category.description}
                       </p>
                     )}
@@ -419,7 +401,7 @@ export default function CategoriesPage() {
           <div className="relative w-full max-w-md bg-raised border border-white/10 rounded-2xl shadow-2xl p-4 sm:p-6 space-y-6 animate-in fade-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between border-b border-white/5 pb-4">
               <h3 className="text-xl font-semibold text-white">
-                {modalMode === "add" ? (formData.parent ? "Create Subcategory" : "Create Category") : "Modify Category"}
+                {modalMode === "add" ? (formData.parent ? "Create subcategory" : "Create category") : "Modify Category"}
               </h3>
               <button 
                 onClick={() => setModalOpen(false)}
@@ -432,25 +414,25 @@ export default function CategoriesPage() {
             
             <form onSubmit={handleModalSubmit} className="space-y-5">
               <div className="space-y-2">
-                <label className="text-xs font-semibold text-zinc-400 capitalize">Category Name</label>
+                <label className="text-xs font-semibold text-zinc-400 capitalize">Name</label>
                 <input
                   type="text"
                   placeholder="e.g. Sports Memorabilia"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   disabled={isSubmitting || modalMode === "edit"}
-                  className="w-full bg-well border border-white/10 rounded-xl py-3 px-4 text-zinc-200 focus:outline-none focus:border-accent transition-colors focus:ring-1 focus:ring-accent/20 disabled:opacity-50 text-sm font-medium"
+                  className="w-full bg-well border border-white/10 rounded-xl py-3 px-4 text-zinc-200 focus:outline-none focus:border-accent transition-colors disabled:opacity-50 text-sm font-medium"
                   autoFocus
                 />
                 {modalMode === "edit" && (
                   <p className="text-xs text-zinc-500 mt-1 leading-relaxed">
-                    Note: To preserve listing integrations, category names cannot be edited once created.
+                    Names can't be changed after the category is created, so existing listings stay linked.
                   </p>
                 )}
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-semibold text-zinc-400 capitalize">Parent Category</label>
+                <label className="text-xs font-semibold text-zinc-400 capitalize">Parent category</label>
                 <select
                   value={formData.parent}
                   onChange={(e) => setFormData({ ...formData, parent: e.target.value })}
@@ -474,9 +456,9 @@ export default function CategoriesPage() {
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-semibold text-zinc-400 capitalize">Category Description</label>
+                <label className="text-xs font-semibold text-zinc-400 capitalize">Description</label>
                 <textarea
-                  placeholder="Provide a description explaining what product types belong to this category..."
+                  placeholder="What belongs in this category"
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   disabled={isSubmitting}
@@ -490,16 +472,16 @@ export default function CategoriesPage() {
                   type="button"
                   onClick={() => setModalOpen(false)}
                   disabled={isSubmitting}
-                  className="px-4 py-2.5 bg-zinc-900/60 hover:bg-zinc-800 border border-white/5 text-zinc-400 hover:text-zinc-200 rounded-xl text-xs font-semibold transition-colors active:scale-95 disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2.5 bg-zinc-900/60 hover:bg-zinc-800 border border-white/5 text-zinc-400 hover:text-zinc-200 rounded-xl text-xs font-semibold transition-colors active:scale-[0.97] disabled:opacity-50 cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting || !formData.name.trim()}
-                  className="px-5 py-2.5 bg-accent hover:bg-accent-hover text-white rounded-xl text-xs font-semibold transition-colors active:scale-95 flex items-center justify-center min-w-[100px] disabled:opacity-50 cursor-pointer"
+                  className="px-5 py-2.5 bg-accent hover:bg-accent-hover text-white rounded-xl text-xs font-semibold transition-colors active:scale-[0.97] flex items-center justify-center min-w-[100px] disabled:opacity-50 cursor-pointer"
                 >
-                  {isSubmitting ? <Loader2 size={16} className="animate-spin" /> : (modalMode === "add" ? "Create Category" : "Save Changes")}
+                  {isSubmitting ? <Loader2 size={16} className="animate-spin" /> : (modalMode === "add" ? "Create category" : "Save changes")}
                 </button>
               </div>
             </form>

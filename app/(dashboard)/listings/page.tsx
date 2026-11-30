@@ -51,9 +51,9 @@ export default function ListingsPage() {
       "Are you sure you want to delete this listing? This action cannot be undone.",
       () => {
         dispatch(deleteListing(productId));
-        showAlert("Listing deleted successfully.", "success");
+        showAlert("Listing deleted", "success");
       },
-      "Delete Listing"
+      "Delete listing"
     );
   };
 
@@ -118,7 +118,7 @@ export default function ListingsPage() {
     <div className="space-y-6">
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight">Listings Management</h1>
+        <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight">Listings</h1>
       </div>
 
       <div className="flex gap-4 items-center">
@@ -126,7 +126,7 @@ export default function ListingsPage() {
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500" size={18} />
           <input
             type="text"
-            placeholder="Search listings by item, seller, or category..."
+            placeholder="Search listings"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full bg-surface border border-white/5 rounded-xl py-3 pl-12 pr-4 text-zinc-300 focus:outline-none focus:border-accent transition-colors"
@@ -246,7 +246,7 @@ export default function ListingsPage() {
               <tr className="border-b border-white/5 text-zinc-500 text-sm">
                 <th className="px-6 py-4 font-medium text-xs capitalize">Listing ID</th>
                 <th className="px-6 py-4 font-medium text-xs capitalize">Seller</th>
-                <th className="px-6 py-4 font-medium text-xs capitalize">Item Name</th>
+                <th className="px-6 py-4 font-medium text-xs capitalize">Item</th>
                 <th className="px-6 py-4 font-medium text-xs capitalize">Price</th>
                 <th className="px-6 py-4 font-medium text-xs capitalize">Category</th>
                 <th className="px-6 py-4 font-medium text-xs capitalize">Views</th>
@@ -301,14 +301,14 @@ export default function ListingsPage() {
                       <button
                         onClick={() => setSelectedListing(item)}
                         className="p-2 bg-well hover:bg-accent/20 border border-white/5 hover:border-accent/30 text-zinc-400 hover:text-white rounded-xl transition-colors cursor-pointer"
-                        title="View Listing Details"
+                        title="View details"
                       >
                         <Eye size={16} />
                       </button>
                       <button
                         onClick={() => handleDeleteListing(item.id)}
                         className="p-2 bg-well hover:bg-red-500/20 border border-white/5 hover:border-red-500/30 text-zinc-400 hover:text-red-500 rounded-xl transition-colors cursor-pointer"
-                        title="Delete Listing"
+                        title="Delete listing"
                       >
                         <Trash2 size={16} />
                       </button>
@@ -319,7 +319,7 @@ export default function ListingsPage() {
                             ? "bg-yellow-500/10 border-yellow-500/20 text-yellow-500 hover:bg-yellow-500/20"
                             : "hover:bg-yellow-500/20 hover:border-yellow-500/30 text-zinc-400 hover:text-yellow-500"
                         }`}
-                        title="Toggle Boost"
+                        title="Toggle boost"
                       >
                         <Star size={16} className={item.boosted ? "fill-yellow-500" : ""} />
                       </button>

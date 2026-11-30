@@ -41,7 +41,7 @@ export default function RefundsPage() {
       async () => {
         try {
           await dispatch(approveRefund({ id: request.id })).unwrap();
-          showAlert("Refund approved and sent to Stripe.", "success");
+          showAlert("Refund approved and sent to Stripe", "success");
         } catch (err: any) {
           showAlert(err?.message || "Failed to approve the refund.", "error");
         }
@@ -57,7 +57,7 @@ export default function RefundsPage() {
       async (note) => {
         try {
           await dispatch(rejectRefund({ id: request.id, note })).unwrap();
-          showAlert("Refund request rejected.", "info");
+          showAlert("Refund request rejected", "info");
         } catch (err: any) {
           showAlert(err?.message || "Failed to reject the request.", "error");
         }
@@ -86,7 +86,7 @@ export default function RefundsPage() {
   return (
     <div className="space-y-6 sm:space-y-8 pb-12">
       <div>
-        <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight">Refund Requests</h1>
+        <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight">Refund requests</h1>
         <p className="text-zinc-500 text-sm mt-1">
           Approving a refund reverses the charge on the seller&apos;s Stripe
           account. The money comes out of their balance, not ARIES&apos;s.
@@ -197,7 +197,7 @@ export default function RefundsPage() {
                   <button
                     type="button"
                     onClick={() => handleApprove(request)}
-                    className="flex-1 bg-green-600 hover:bg-green-500 text-white py-2.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-colors active:scale-95 cursor-pointer"
+                    className="flex-1 bg-green-600 hover:bg-green-500 text-white py-2.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-colors active:scale-[0.97] cursor-pointer"
                   >
                     <Check size={18} />
                     Approve
@@ -205,7 +205,7 @@ export default function RefundsPage() {
                   <button
                     type="button"
                     onClick={() => handleReject(request)}
-                    className="flex-1 bg-red-600 hover:bg-red-500 text-white py-2.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-colors active:scale-95 cursor-pointer"
+                    className="flex-1 bg-red-600 hover:bg-red-500 text-white py-2.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-colors active:scale-[0.97] cursor-pointer"
                   >
                     <X size={18} />
                     Reject

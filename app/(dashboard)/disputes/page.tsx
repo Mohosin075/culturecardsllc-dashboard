@@ -227,7 +227,7 @@ export default function DisputesPage() {
       async () => {
         try {
           await dispatch(resolveDispute(disputeId)).unwrap();
-          showAlert("Dispute resolved successfully.", "success");
+          showAlert("Dispute resolved", "success");
         } catch (err: any) {
           showAlert(err?.message || "Failed to resolve dispute.", "error");
         }
@@ -246,7 +246,7 @@ export default function DisputesPage() {
             id: disputeId, 
             reason: reason || "Dispute rejected by moderator" 
           })).unwrap();
-          showAlert("Dispute rejected successfully.", "success");
+          showAlert("Dispute rejected", "success");
         } catch (err: any) {
           showAlert(err?.message || "Failed to reject dispute.", "error");
         }
@@ -278,13 +278,13 @@ export default function DisputesPage() {
             {loading && <Loader2 className="animate-spin text-accent-fg" size={20} />}
           </h1>
           <p className="text-zinc-500 text-sm mt-1">
-            Review user-reported cases, audit transaction trade evidence, and moderate chat support channels.
+            Cases opened by buyers and sellers, with evidence and chat
           </p>
         </div>
       </div>
 
       {/* Dynamic Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {stats.map((stat, idx) => (
           <div
             key={idx}
@@ -292,11 +292,9 @@ export default function DisputesPage() {
           >
             <div className="space-y-2">
               <p className="text-zinc-500 text-xs font-semibold capitalize">{stat.name}</p>
-              <h3 className="text-2xl font-semibold text-white tracking-tight">{stat.value}</h3>
+              <h3 className="text-2xl font-medium tabular-nums text-zinc-50 tracking-tight">{stat.value}</h3>
             </div>
-            <div className={`w-10 h-10 rounded-lg bg-well border border-white/[0.06] text-zinc-400 flex items-center justify-center shrink-0`}>
-              <stat.icon size={18} />
-            </div>
+            <stat.icon size={16} className="shrink-0 text-zinc-600" />
           </div>
         ))}
       </div>
@@ -307,7 +305,7 @@ export default function DisputesPage() {
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500" size={18} />
           <input
             type="text"
-            placeholder="Search disputes by ID, user, target, description..."
+            placeholder="Search disputes"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full bg-surface border border-white/5 rounded-xl py-3 pl-12 pr-4 text-zinc-300 focus:outline-none focus:border-accent transition-colors"
@@ -346,7 +344,7 @@ export default function DisputesPage() {
                     }}
                     className="text-[11px] text-accent-fg hover:underline font-semibold"
                   >
-                    Clear All
+                    Clear all
                   </button>
                 </div>
 
@@ -403,9 +401,9 @@ export default function DisputesPage() {
               <Clock size={32} />
             </div>
             <div className="space-y-1">
-              <h3 className="text-lg font-semibold text-zinc-200">No Disputes Found</h3>
+              <h3 className="text-lg font-semibold text-zinc-200">No disputes</h3>
               <p className="text-sm text-zinc-500 max-w-sm">
-                There are currently no active disputes or support tickets matching your filters.
+                No disputes match these filters
               </p>
             </div>
           </div>
@@ -445,25 +443,25 @@ export default function DisputesPage() {
                 {/* Info Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="p-4 bg-well border border-white/5 rounded-xl space-y-3">
-                    <p className="text-xs font-semibold text-zinc-500 capitalize">Users Involved:</p>
-                    <div className="flex gap-4">
+                    <p className="text-xs text-zinc-400">People</p>
+                    <div className="flex flex-wrap gap-x-4 gap-y-2">
                       {dispute.users?.map((user: any, i: number) => (
-                        <div key={i} className="flex items-center gap-2">
+                        <div key={i} className="flex min-w-0 items-center gap-2">
                           <div className={`w-6 h-6 rounded-full ${user.color || 'bg-blue-500'} flex items-center justify-center text-[11px] font-semibold text-white`}>
                             {user.initial || user.name?.charAt(0)}
                           </div>
-                          <span className="text-sm font-semibold text-zinc-300">{user.name}</span>
+                          <span className="text-sm font-medium text-zinc-300 truncate">{user.name}</span>
                         </div>
                       ))}
                     </div>
                   </div>
                   <div className="p-4 bg-well border border-white/5 rounded-xl space-y-3">
-                    <div className="flex justify-between items-center text-sm">
-                      <span className="text-zinc-500 text-xs font-semibold">Order/Trade ID:</span>
-                      <span className="text-zinc-200 font-mono font-semibold">{dispute.targetId}</span>
+                    <div className="flex justify-between items-center gap-3 text-sm">
+                      <span className="text-zinc-500 text-xs font-semibold">Order or trade</span>
+                      <span className="text-zinc-200 font-mono truncate min-w-0">{dispute.targetId}</span>
                     </div>
-                    <div className="flex justify-between items-center text-sm">
-                      <span className="text-zinc-500 text-xs font-semibold">Issue Type:</span>
+                    <div className="flex justify-between items-center gap-3 text-sm">
+                      <span className="text-zinc-500 text-xs font-semibold">Issue</span>
                       <span className="text-zinc-200 font-semibold">{dispute.issueType}</span>
                     </div>
                   </div>
@@ -471,7 +469,7 @@ export default function DisputesPage() {
 
                 {/* Description */}
                 <div className="p-4 bg-well border border-white/5 rounded-xl">
-                  <p className="text-xs font-semibold text-zinc-500 capitalize mb-2">Description:</p>
+                  <p className="text-xs text-zinc-400 mb-2">Description:</p>
                   <p className="text-sm text-zinc-400 leading-relaxed">{dispute.description}</p>
                 </div>
 
@@ -480,17 +478,17 @@ export default function DisputesPage() {
                   <div className="flex flex-wrap gap-2 sm:gap-3">
                     <button 
                       onClick={() => setSelectedDispute(dispute)}
-                      className="flex items-center gap-2 bg-accent hover:bg-accent-hover text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors active:scale-95 cursor-pointer"
+                      className="flex items-center gap-2 bg-accent hover:bg-accent-hover text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors active:scale-[0.97] cursor-pointer"
                     >
                       <Eye size={18} />
-                      View Evidence
+                      View evidence
                     </button>
                     <button
                       onClick={() => setActiveChatDispute(dispute)}
                       className="flex items-center gap-2 bg-well hover:bg-accent/20 border border-white/5 hover:border-accent/30 text-zinc-400 hover:text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors cursor-pointer"
                     >
                       <MessageSquare size={18} />
-                      Chat with Users
+                      Open chat
                     </button>
                   </div>
                   {dispute.status !== "Resolved" && dispute.status !== "Rejected" && (
@@ -541,7 +539,7 @@ export default function DisputesPage() {
             <div className="p-4 sm:p-6 space-y-6">
               <div className="flex justify-between items-start">
                 <div>
-                  <h2 className="text-2xl font-semibold text-white">{selectedDispute.id} - Evidence</h2>
+                  <h2 className="text-2xl font-medium tabular-nums text-zinc-50">{selectedDispute.id} - Evidence</h2>
                   <p className="text-sm text-zinc-500 mt-1">{selectedDispute.issueType}</p>
                 </div>
                 <button 
@@ -554,14 +552,14 @@ export default function DisputesPage() {
 
               <div className="space-y-4">
                 <div className="space-y-2">
-                  <p className="text-xs font-semibold text-zinc-500 capitalize">Description:</p>
+                  <p className="text-xs text-zinc-400">Description:</p>
                   <div className="p-4 bg-well border border-white/5 rounded-xl text-sm text-zinc-300 leading-relaxed">
                     {selectedDispute.description}
                   </div>
                 </div>
 
                 <div className="space-y-3">
-                  <p className="text-xs font-semibold text-zinc-500 capitalize">Submitted Evidence:</p>
+                  <p className="text-xs text-zinc-400">Evidence</p>
                   <div className="space-y-2">
                     <div className="flex items-center gap-3 p-4 bg-well border border-white/5 rounded-xl text-zinc-300 hover:border-white/10 transition-colors cursor-pointer group">
                       <FileImage size={20} className="text-accent-fg" />
@@ -572,7 +570,7 @@ export default function DisputesPage() {
                     <div className="flex items-center gap-3 p-4 bg-well border border-white/5 rounded-xl text-zinc-300 hover:border-white/10 transition-colors cursor-pointer group">
                       <FileText size={20} className="text-zinc-500" />
                       <div>
-                        <p className="text-sm font-medium">Communication logs</p>
+                        <p className="text-sm font-medium">Messages</p>
                       </div>
                     </div>
                   </div>
@@ -595,7 +593,7 @@ export default function DisputesPage() {
             {/* Header */}
             <div className="p-4 sm:p-6 border-b border-white/5 flex justify-between items-center bg-well">
               <div>
-                <h3 className="text-lg font-semibold text-white">Dispute Moderator Chat</h3>
+                <h3 className="text-lg font-semibold text-white">Dispute chat</h3>
                 <p className="text-xs text-zinc-500 mt-0.5">Dispute ID: {activeChatDispute.id}</p>
               </div>
               <button 
@@ -636,12 +634,12 @@ export default function DisputesPage() {
                 type="text"
                 value={newMessage}
                 onChange={(e) => setNewMessage(e.target.value)}
-                placeholder="Type system alert or moderator message..."
+                placeholder="Write a message"
                 className="flex-1 bg-surface border border-white/5 rounded-xl px-4 py-2.5 text-sm text-zinc-300 focus:outline-none focus:border-accent"
               />
               <button
                 type="submit"
-                className="bg-accent hover:bg-accent-hover text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors active:scale-95 cursor-pointer"
+                className="bg-accent hover:bg-accent-hover text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors active:scale-[0.97] cursor-pointer"
               >
                 Send
               </button>

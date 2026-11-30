@@ -76,7 +76,7 @@ export default function LiveStreamsPage() {
       "Are you sure you want to cancel this scheduled stream?",
       () => {
         dispatch(cancelScheduledStream(id));
-        showAlert("Scheduled stream cancelled successfully.", "success");
+        showAlert("Scheduled stream cancelled", "success");
       },
       "Cancel Scheduled Stream"
     );
@@ -89,7 +89,7 @@ export default function LiveStreamsPage() {
         showAlert("Removed from favorites", "info");
         return prev.filter((item) => item !== id);
       } else {
-        showAlert("Added to favorites!", "success");
+        showAlert("Added to favorites", "success");
         return [...prev, id];
       }
     });
@@ -104,7 +104,7 @@ export default function LiveStreamsPage() {
       "Are you sure you want to flag and report this live stream for review?",
       () => {
         setReportedStreams((prev) => [...prev, id]);
-        showAlert("Stream reported successfully. Admin will review.", "success");
+        showAlert("Stream reported", "success");
       },
       "Report Stream"
     );
@@ -124,7 +124,7 @@ export default function LiveStreamsPage() {
   return (
     <div className="space-y-6 sm:space-y-8 pb-12">
       <div>
-        <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight">Live Auctions</h1>
+        <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight">Live auctions</h1>
         {liveStreams.length > 0 && (
           <div className="flex items-center gap-2 mt-4 text-red-500">
             <Radio size={20} />
@@ -139,7 +139,7 @@ export default function LiveStreamsPage() {
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500" size={18} />
           <input
             type="text"
-            placeholder="Search streams by title or seller..."
+            placeholder="Search streams"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full bg-surface border border-white/5 rounded-xl py-3 pl-12 pr-4 text-zinc-300 focus:outline-none focus:border-accent transition-colors"
@@ -177,7 +177,7 @@ export default function LiveStreamsPage() {
                     }}
                     className="text-[11px] text-accent-fg hover:underline font-semibold"
                   >
-                    Clear All
+                    Clear all
                   </button>
                 </div>
 
@@ -209,12 +209,12 @@ export default function LiveStreamsPage() {
       {/* Currently Live Grid */}
       {filteredLiveStreams.length === 0 ? (
         <div className="flex flex-col items-center justify-center p-16 bg-surface border border-white/5 rounded-2xl text-center space-y-4 max-w-xl mx-auto animate-in fade-in zoom-in-95 duration-200">
-          <div className="w-16 h-16 rounded-xl bg-white/5 flex items-center justify-center text-zinc-400 border border-white/10 shadow-inner">
+          <div className="w-16 h-16 rounded-xl bg-white/5 flex items-center justify-center text-zinc-400 border border-white/10">
             <Radio size={28} className="text-zinc-500" />
           </div>
           <div className="space-y-1">
             <h3 className="text-xl font-semibold text-white">
-              {liveStreams.length > 0 ? "No Matching Streams" : "No Live Auctions"}
+              {liveStreams.length > 0 ? "No matching streams" : "No Live auctions"}
             </h3>
             <p className="text-zinc-500 text-sm max-w-sm">
               {liveStreams.length > 0
@@ -229,7 +229,7 @@ export default function LiveStreamsPage() {
             <div key={stream.id} className="bg-surface border border-white/5 rounded-xl overflow-hidden group">
               {/* Thumbnail Placeholder */}
               <div className={`aspect-video w-full relative ${stream.thumbnail ?? 'bg-raised'} flex items-center justify-center`}>
-                <Radio size={48} className="text-white/20 group-hover:scale-110 transition-transform duration-500" />
+                <Radio size={48} className="text-white/20 transition-transform duration-500" />
                 <div className="absolute top-3 left-3 bg-red-600 text-white text-[11px] font-semibold px-2 py-1 rounded flex items-center gap-1 capitalize">
                   <div className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
                   Live
@@ -265,13 +265,13 @@ export default function LiveStreamsPage() {
                 <div className="flex gap-2">
                   <button
                     onClick={() => setSelectedLiveStream(stream)}
-                    className="flex-1 bg-accent hover:bg-accent-hover text-white py-2 rounded-xl text-sm font-semibold transition-colors active:scale-95 cursor-pointer"
+                    className="flex-1 bg-accent hover:bg-accent-hover text-white py-2 rounded-xl text-sm font-semibold transition-colors active:scale-[0.97] cursor-pointer"
                   >
-                    View Stream
+                    View stream
                   </button>
                   <button
                     onClick={() => setOverviewStream(stream)}
-                    className="px-3 bg-well hover:bg-white/10 text-zinc-300 border border-white/5 rounded-xl text-sm font-semibold transition-colors active:scale-95 cursor-pointer"
+                    className="px-3 bg-well hover:bg-white/10 text-zinc-300 border border-white/5 rounded-xl text-sm font-semibold transition-colors active:scale-[0.97] cursor-pointer"
                   >
                     Details
                   </button>
@@ -282,7 +282,7 @@ export default function LiveStreamsPage() {
                         ? "bg-red-500/20 text-red-500 border-red-500/30"
                         : "bg-well text-zinc-400 hover:text-red-500 hover:bg-red-500/10 border-white/5 hover:border-red-500/20"
                     }`}
-                    title="Report Live Stream"
+                    title="Report stream"
                   >
                     <Flag size={18} className={reportedStreams.includes(stream.id) ? "fill-red-500" : ""} />
                   </button>
@@ -293,7 +293,7 @@ export default function LiveStreamsPage() {
                         ? "bg-yellow-500/20 text-yellow-500 border-yellow-500/30"
                         : "bg-well text-zinc-400 hover:text-yellow-500 hover:bg-yellow-500/10 border-white/5 hover:border-yellow-500/20"
                     }`}
-                    title="Favorite Live Stream"
+                    title="Favorite"
                   >
                     <Star size={18} className={favoritedStreams.includes(stream.id) ? "fill-yellow-500" : ""} />
                   </button>
@@ -304,21 +304,21 @@ export default function LiveStreamsPage() {
         </div>
       )}
 
-      {/* Scheduled Streams */}
+      {/* Scheduled streams */}
       <div className="space-y-6">
         <div className="flex items-center gap-2 text-accent-fg">
           <Calendar size={20} />
-          <h2 className="text-xl font-semibold capitalize text-xs">Scheduled Streams</h2>
+          <h2 className="text-xl font-semibold capitalize text-xs">Scheduled streams</h2>
         </div>
 
         {filteredScheduledStreams.length === 0 ? (
           <div className="flex flex-col items-center justify-center p-12 bg-surface border border-white/5 rounded-2xl text-center space-y-4 max-w-xl mx-auto animate-in fade-in zoom-in-95 duration-200">
-            <div className="w-16 h-16 rounded-xl bg-white/5 flex items-center justify-center text-zinc-400 border border-white/10 shadow-inner">
+            <div className="w-16 h-16 rounded-xl bg-white/5 flex items-center justify-center text-zinc-400 border border-white/10">
               <Calendar size={28} className="text-zinc-500" />
             </div>
             <div className="space-y-1">
               <h3 className="text-xl font-semibold text-white">
-                {scheduledStreams.length > 0 ? "No Matching Streams" : "No Scheduled Streams"}
+                {scheduledStreams.length > 0 ? "No matching streams" : "No scheduled streams"}
               </h3>
               <p className="text-zinc-500 text-sm max-w-sm">
                 {scheduledStreams.length > 0
@@ -333,11 +333,11 @@ export default function LiveStreamsPage() {
               <table className="w-full min-w-[720px] whitespace-nowrap text-left">
                 <thead>
                   <tr className="border-b border-white/5 text-zinc-500 text-xs capitalize">
-                    <th className="px-6 py-4 font-medium">Stream ID</th>
+                    <th className="px-6 py-4 font-medium">Stream</th>
                     <th className="px-6 py-4 font-medium">Title</th>
                     <th className="px-6 py-4 font-medium">Seller</th>
                     <th className="px-6 py-4 font-medium">Category</th>
-                    <th className="px-6 py-4 font-medium">Scheduled Time</th>
+                    <th className="px-6 py-4 font-medium">Scheduled for</th>
                     <th className="px-6 py-4 font-medium">Actions</th>
                   </tr>
                 </thead>
@@ -365,7 +365,7 @@ export default function LiveStreamsPage() {
                             onClick={() => setSelectedStream(stream)}
                             className="bg-accent/10 hover:bg-accent text-accent-fg hover:text-white px-4 py-1.5 rounded-lg text-xs font-semibold transition-colors border border-accent/20 cursor-pointer"
                           >
-                            View Details
+                            View details
                           </button>
                           <button
                             onClick={() => handleCancelStream(stream.id)}

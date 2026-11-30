@@ -185,7 +185,7 @@ export default function ListingDetailsModal({ listing, onClose }: ListingDetails
         <div className="p-4 border-t border-white/5 bg-well flex justify-end">
           <button
             onClick={onClose}
-            className="px-6 py-2.5 bg-zinc-900 hover:bg-zinc-800 border border-white/5 text-zinc-300 rounded-xl text-sm font-semibold transition-colors active:scale-95 cursor-pointer"
+            className="px-6 py-2.5 bg-zinc-900 hover:bg-zinc-800 border border-white/5 text-zinc-300 rounded-xl text-sm font-semibold transition-colors active:scale-[0.97] cursor-pointer"
           >
             Close Details
           </button>

@@ -27,7 +27,7 @@ import {
   Link2,
   RemoveFormatting,
   RotateCcw,
-  Sparkles
+  Info,
 } from "lucide-react";
 import { api, LegalDocType } from "@/app/lib/api";
 import { useAlert } from "@/app/context/AlertContext";
@@ -170,7 +170,7 @@ export default function LegalDocumentsPage() {
       setLastSaved(new Date().toLocaleString());
       setHasChanges(false);
       showAlert(
-        `${docLabel(activeDoc)} saved to database successfully!`,
+        `${docLabel(activeDoc)} saved`,
         "success"
       );
     } catch (err: any) {
@@ -191,15 +191,9 @@ export default function LegalDocumentsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold capitalize bg-accent/10 text-accent-fg border border-accent/20">
-              MongoDB Stored
-            </span>
-            <span className="text-xs text-zinc-500">• Instant Live Updates</span>
-          </div>
-          <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight">Legal Document Editor</h1>
+          <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight">Terms & privacy</h1>
           <p className="text-sm text-zinc-400 mt-1">
-            Edits are stored directly in the database. The public web pages and mobile app will update instantly.
+            Changes go live on the website and in the app as soon as you save
           </p>
         </div>
 
@@ -211,7 +205,7 @@ export default function LegalDocumentsPage() {
             rel="noopener noreferrer"
             className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-200 text-sm font-medium border border-white/10 transition-colors"
           >
-            <span>View Live URL</span>
+            <span>View live page</span>
             <ExternalLink size={15} className="text-accent-fg" />
           </a>
 
@@ -227,12 +221,12 @@ export default function LegalDocumentsPage() {
             {saving ? (
               <>
                 <Loader2 size={16} className="animate-spin" />
-                <span>Saving to Database...</span>
+                <span>Saving…</span>
               </>
             ) : (
               <>
                 <Save size={16} />
-                <span>Save Changes</span>
+                <span>Save changes</span>
               </>
             )}
           </button>
@@ -273,7 +267,7 @@ export default function LegalDocumentsPage() {
 
           {hasChanges && (
             <span className="px-2.5 py-1 bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded-full text-xs font-semibold">
-              Unsaved Changes
+              Unsaved changes
             </span>
           )}
 
@@ -287,7 +281,7 @@ export default function LegalDocumentsPage() {
               }`}
             >
               <Edit3 size={14} />
-              <span>Visual Editor</span>
+              <span>Visual</span>
             </button>
             <button
               onClick={() => setEditorTab("html")}
@@ -298,7 +292,7 @@ export default function LegalDocumentsPage() {
               }`}
             >
               <Code2 size={14} />
-              <span>HTML Source</span>
+              <span>HTML</span>
             </button>
             <button
               onClick={() => setEditorTab("preview")}
@@ -315,7 +309,7 @@ export default function LegalDocumentsPage() {
 
           <button
             onClick={() => loadDocument(activeDoc)}
-            title="Reload from MongoDB"
+            title="Reload"
             className="p-2 rounded-xl text-zinc-400 hover:text-white bg-white/5 hover:bg-white/10 border border-white/5 transition-colors"
           >
             <RefreshCw size={15} className={loading ? "animate-spin text-accent-fg" : ""} />
@@ -475,7 +469,7 @@ export default function LegalDocumentsPage() {
           {loading ? (
             <div className="h-full flex flex-col items-center justify-center py-32 gap-3 text-zinc-400">
               <Loader2 className="animate-spin text-accent-fg" size={36} />
-              <p className="text-sm font-medium">Loading document from database...</p>
+              <p className="text-sm font-medium">Loading document…</p>
             </div>
           ) : editorTab === "visual" ? (
             <div className="min-h-[550px]">
@@ -492,27 +486,27 @@ export default function LegalDocumentsPage() {
           ) : editorTab === "html" ? (
             <div className="space-y-2">
               <div className="text-xs text-zinc-500 px-1">
-                Direct HTML Source Mode. You can paste custom HTML, classes, or edit tags directly.
+                Direct HTML Mode. You can paste custom HTML, classes, or edit tags directly.
               </div>
               <textarea
                 value={content}
                 onChange={handleHtmlChange}
-                placeholder="Paste or write HTML markup here..."
+                placeholder="Paste or write HTML"
                 className="w-full min-h-[550px] p-5 rounded-xl bg-black/60 border border-white/10 text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-accent font-mono text-sm leading-relaxed custom-scrollbar resize-y transition-colors"
               />
             </div>
           ) : (
             /* Live Preview Mode */
-            <div className="bg-slate-50 text-slate-900 rounded-xl p-5 sm:p-8 max-w-4xl mx-auto shadow-inner border border-slate-200">
+            <div className="bg-slate-50 text-slate-900 rounded-xl p-5 sm:p-8 max-w-4xl mx-auto border border-slate-200">
               <div className="text-center pb-8 border-b border-slate-200 mb-8">
                 <span className="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-semibold rounded-full capitalize">
-                  Live Public Preview
+                  Preview
                 </span>
                 <h1 className="text-3xl font-semibold text-slate-900 mt-3 mb-2">
                   {docLabel(activeDoc)}
                 </h1>
                 <p className="text-xs text-slate-500">
-                  AREIS LLC • Live Preview Simulation
+                  Preview
                 </p>
               </div>
 
@@ -535,18 +529,18 @@ export default function LegalDocumentsPage() {
           </div>
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-green-500" />
-            <span className="text-zinc-400">Database Synced</span>
+            <span className="text-zinc-400">Saved</span>
           </div>
         </div>
       </div>
 
       {/* Help & Documentation Banner */}
-      <div className="flex items-start gap-4 bg-accent/[0.06] border border-accent/20 rounded-xl p-4 sm:p-6 text-sm">
-        <Sparkles size={24} className="text-accent-fg shrink-0 mt-0.5" />
+      <div className="flex items-start gap-3 bg-surface border border-white/[0.06] rounded-xl p-4 sm:p-5 text-sm">
+        <Info size={16} className="text-zinc-500 shrink-0 mt-0.5" />
         <div className="space-y-1.5">
-          <h3 className="font-semibold text-white text-base">Industry Standard Legal Architecture</h3>
-          <p className="text-zinc-400 text-xs leading-relaxed">
-            Legal policies are maintained directly inside MongoDB for instant administrative updates without needing server deployments. When you click <strong className="text-zinc-200">Save Changes</strong>, the live web routes (<code className="text-accent-fg bg-accent/15 px-1.5 py-0.5 rounded text-[11px]">{publicUrl}</code>) and mobile app API (<code className="text-accent-fg bg-accent/15 px-1.5 py-0.5 rounded text-[11px]">/api/v1/public/{activeDoc}</code>) immediately render the updated policy with a dynamically generated Table of Contents.
+          <h3 className="font-medium text-zinc-100 text-sm">Where these documents appear</h3>
+          <p className="text-zinc-400 text-[13px] leading-relaxed">
+            After you click <strong className="text-zinc-200">Save changes</strong>, the website (<code className="text-accent-fg bg-accent/15 px-1.5 py-0.5 rounded text-[11px]">{publicUrl}</code>) and the app (<code className="text-accent-fg bg-accent/15 px-1.5 py-0.5 rounded text-[11px]">/api/v1/public/{activeDoc}</code>) show the new version with a table of contents built from your headings.
           </p>
         </div>
       </div>

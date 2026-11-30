@@ -91,7 +91,7 @@ export default function SellerVerificationPage() {
       async () => {
         try {
           await dispatch(approveVerification(id)).unwrap();
-          showAlert("Verification request approved successfully.", "success");
+          showAlert("Seller approved", "success");
         } catch (err: any) {
           showAlert(err?.message || "Failed to approve verification request.", "error");
         }
@@ -107,7 +107,7 @@ export default function SellerVerificationPage() {
       async (reason) => {
         try {
           await dispatch(rejectVerification({ id, reason })).unwrap();
-          showAlert("Verification request rejected.", "info");
+          showAlert("Request rejected", "info");
         } catch (err: any) {
           showAlert(err?.message || "Failed to reject verification request.", "error");
         }
@@ -135,7 +135,7 @@ export default function SellerVerificationPage() {
   return (
     <div className="space-y-6 sm:space-y-8 pb-12">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight">Seller Verification Requests</h1>
+        <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight">Seller verification</h1>
         
         {/* Status Filter Tabs */}
         <div className="flex items-center gap-1.5 p-1 bg-well border border-white/5 rounded-xl w-fit">
@@ -148,7 +148,7 @@ export default function SellerVerificationPage() {
                 : "text-zinc-400 hover:text-white"
             }`}
           >
-            <span>Ready for Review</span>
+            <span>Ready for review</span>
             <span className={`px-1.5 py-0.5 rounded-md text-[11px] ${
               activeTab === "pending_approval" ? "bg-white/20 text-white" : "bg-white/5 text-zinc-400"
             }`}>
@@ -165,7 +165,7 @@ export default function SellerVerificationPage() {
                 : "text-zinc-400 hover:text-white"
             }`}
           >
-            <span>Stripe Incomplete</span>
+            <span>Stripe incomplete</span>
             <span className={`px-1.5 py-0.5 rounded-md text-[11px] ${
               activeTab === "stripe_pending" ? "bg-amber-500/30 text-amber-300" : "bg-white/5 text-zinc-400"
             }`}>
@@ -198,7 +198,7 @@ export default function SellerVerificationPage() {
           <div>
             <p className="font-semibold text-amber-300">Applicants completing Stripe onboarding</p>
             <p className="text-zinc-400 mt-0.5">
-              These sellers have started their application, but have not yet completed their Stripe identity or bank payout verification. Once they finish Stripe, they will automatically move to <strong>Ready for Review</strong>. You can chat with them to provide assistance.
+              These sellers have started their application, but have not yet completed their Stripe identity or bank payout verification. Once they finish Stripe, they will automatically move to <strong>Ready for review</strong>. You can chat with them to provide assistance.
             </p>
           </div>
         </div>
@@ -206,7 +206,7 @@ export default function SellerVerificationPage() {
 
       {filteredRequests.length === 0 ? (
         <div className="flex flex-col items-center justify-center p-16 bg-surface border border-white/5 rounded-2xl text-center space-y-4 max-w-xl mx-auto mt-12 animate-in fade-in zoom-in-95 duration-200">
-          <div className="w-16 h-16 rounded-xl bg-white/5 flex items-center justify-center text-zinc-400 border border-white/10 shadow-inner">
+          <div className="w-16 h-16 rounded-xl bg-white/5 flex items-center justify-center text-zinc-400 border border-white/10">
             <Check size={28} className="text-green-500" />
           </div>
           <div className="space-y-1">
@@ -215,7 +215,7 @@ export default function SellerVerificationPage() {
                 ? "No Applications Pending Review"
                 : activeTab === "stripe_pending"
                 ? "No Incomplete Applications"
-                : "All Caught Up!"}
+                : "All caught up"}
             </h3>
             <p className="text-zinc-500 text-sm max-w-sm">
               {activeTab === "pending_approval"
@@ -265,7 +265,7 @@ export default function SellerVerificationPage() {
 
               {/* Stripe Connect status */}
               <div className="space-y-3 flex-1">
-                <p className="text-xs font-semibold text-zinc-500 capitalize">Stripe Connect</p>
+                <p className="text-xs text-zinc-400">Stripe Connect</p>
                 <div className="space-y-2 p-3 bg-well border border-white/5 rounded-xl">
                   <StatusRow label="Account connected" ok={Boolean(request.stripe?.connected)} />
                   <StatusRow label="Stripe details submitted" ok={Boolean(request.stripe?.detailsSubmitted)} />
@@ -325,7 +325,7 @@ export default function SellerVerificationPage() {
                           className="w-full flex items-center justify-between p-3 bg-well border border-white/5 hover:border-accent/40 hover:bg-accent/5 rounded-xl text-zinc-300 transition-colors cursor-pointer group text-left"
                         >
                           <div className="flex items-center gap-3">
-                            <FileText size={16} className="text-accent-fg group-hover:scale-110 transition-transform" />
+                            <FileText size={16} className="text-accent-fg transition-transform" />
                             <span className="text-sm font-medium group-hover:text-white transition-colors">{docTitle}</span>
                           </div>
                           <div className="flex items-center gap-1 text-xs text-zinc-500 group-hover:text-zinc-100 transition-colors">
@@ -354,7 +354,7 @@ export default function SellerVerificationPage() {
                       ? "Approve this seller"
                       : "This seller has not finished Stripe onboarding yet"
                   }
-                  className="flex-1 bg-green-600 hover:bg-green-500 disabled:bg-zinc-800 disabled:text-zinc-600 disabled:cursor-not-allowed disabled:shadow-none text-white py-2.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-colors active:scale-95 disabled:active:scale-100 cursor-pointer"
+                  className="flex-1 bg-green-600 hover:bg-green-500 disabled:bg-zinc-800 disabled:text-zinc-600 disabled:cursor-not-allowed disabled:shadow-none text-white py-2.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-colors active:scale-[0.97] disabled:active:scale-100 cursor-pointer"
                 >
                   <Check size={18} />
                   Approve
@@ -362,7 +362,7 @@ export default function SellerVerificationPage() {
                 <button
                   type="button"
                   onClick={() => handleReject(request.id)}
-                  className="flex-1 bg-red-600 hover:bg-red-500 text-white py-2.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-colors active:scale-95 cursor-pointer"
+                  className="flex-1 bg-red-600 hover:bg-red-500 text-white py-2.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-colors active:scale-[0.97] cursor-pointer"
                 >
                   <X size={18} />
                   Reject
@@ -371,7 +371,7 @@ export default function SellerVerificationPage() {
                   type="button"
                   onClick={() => setChatRequest(request)}
                   className="p-2.5 bg-well hover:bg-accent/20 border border-white/5 hover:border-accent/30 text-zinc-400 hover:text-white rounded-xl transition-colors cursor-pointer"
-                  title="Chat with Applicant"
+                  title="Chat with applicant"
                 >
                   <MessageSquare size={18} />
                 </button>

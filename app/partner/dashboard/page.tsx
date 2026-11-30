@@ -168,7 +168,7 @@ function PartnerDashboardContent() {
           sessionStorage.setItem(`partner_otp_${token}`, res.otpToken);
         }
         setOtpRequired(false);
-        showToast("Identity verified successfully!");
+        showToast("Signed in");
         fetchDashboard();
       }
     } catch (err: any) {
@@ -252,7 +252,7 @@ function PartnerDashboardContent() {
     if (!data?.partnerInfo.promoCode) return;
     copyToClipboard(data.partnerInfo.promoCode);
     setCopiedCode(true);
-    showToast(`Promo code '${data.partnerInfo.promoCode}' copied to clipboard!`);
+    showToast(`Promo code ${data.partnerInfo.promoCode} copied`);
     setTimeout(() => setCopiedCode(false), 2500);
   };
 
@@ -260,7 +260,7 @@ function PartnerDashboardContent() {
     if (typeof window !== "undefined") {
       copyToClipboard(window.location.href);
       setCopiedLink(true);
-      showToast("Private partner portal link copied to clipboard!");
+      showToast("Portal link copied");
       setTimeout(() => setCopiedLink(false), 2500);
     }
   };
@@ -271,7 +271,7 @@ function PartnerDashboardContent() {
     const info = `Bank: ${b.bankName || 'N/A'}, Holder: ${b.accountHolderName || 'N/A'}, Routing: ${b.routingNumber || 'N/A'}, Account: ${b.accountNumber}`;
     copyToClipboard(info);
     setCopiedBankInfo(true);
-    showToast("Bank details copied to clipboard!");
+    showToast("Bank details copied");
     setTimeout(() => setCopiedBankInfo(false), 2500);
   };
 
@@ -285,7 +285,7 @@ function PartnerDashboardContent() {
     try {
       await api.partners.updateBankDetails(token, bankForm);
       setBankSuccess(true);
-      showToast("Bank payout information saved securely!");
+      showToast("Bank details saved");
       setBankForm({ accountHolderName: "", bankName: "", routingNumber: "", accountNumber: "" });
       await fetchDashboard();
     } catch (err: any) {
@@ -452,7 +452,7 @@ function PartnerDashboardContent() {
               }`}
             >
               {copiedLink ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
-              <span>{copiedLink ? "Link Copied!" : "Portal Link"}</span>
+              <span>{copiedLink ? "Copied" : "Portal link"}</span>
             </button>
           </div>
         </div>
@@ -490,7 +490,7 @@ function PartnerDashboardContent() {
               {copiedCode ? (
                 <>
                   <Check size={14} />
-                  <span>Copied!</span>
+                  <span>Copied</span>
                 </>
               ) : (
                 <>
@@ -695,7 +695,7 @@ function PartnerDashboardContent() {
                 title="Click to copy bank details"
               >
                 {copiedBankInfo ? <Check size={14} /> : <Copy size={13} />}
-                <span>{copiedBankInfo ? "Bank Details Copied!" : `Current: ${partnerInfo.bankDetails.accountNumber}`}</span>
+                <span>{copiedBankInfo ? "Copied" : `Current: ${partnerInfo.bankDetails.accountNumber}`}</span>
               </button>
             )}
           </div>

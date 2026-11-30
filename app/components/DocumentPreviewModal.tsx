@@ -65,7 +65,7 @@ export default function DocumentPreviewModal({
         {/* Header */}
         <div className="p-5 border-b border-white/5 flex items-center justify-between bg-well shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent-fg">
+            <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-zinc-400">
               <FileText size={20} />
             </div>
             <div>
@@ -298,7 +298,7 @@ export default function DocumentPreviewModal({
 
                   <div className="text-[11px] text-zinc-500 flex justify-between items-center">
                     <span>Format: Official Digital Submission</span>
-                    <span className="text-accent-fg font-semibold">Ready for Review</span>
+                    <span className="text-accent-fg font-semibold">Ready for review</span>
                   </div>
                 </div>
               )}
@@ -319,7 +319,7 @@ export default function DocumentPreviewModal({
                 onReject(request.id);
                 onClose();
               }}
-              className="px-5 py-2.5 bg-red-600/10 hover:bg-red-600 text-red-500 hover:text-white border border-red-500/20 rounded-xl font-semibold text-xs flex items-center gap-2 transition-colors active:scale-95 cursor-pointer"
+              className="px-5 py-2.5 bg-red-600/10 hover:bg-red-600 text-red-500 hover:text-white border border-red-500/20 rounded-xl font-semibold text-xs flex items-center gap-2 transition-colors active:scale-[0.97] cursor-pointer"
             >
               <AlertTriangle size={15} />
               Reject Request
@@ -330,7 +330,7 @@ export default function DocumentPreviewModal({
                 onApprove(request.id);
                 onClose();
               }}
-              className="px-5 py-2.5 bg-green-600 hover:bg-green-500 text-white rounded-xl font-semibold text-xs flex items-center gap-2 transition-colors active:scale-95 cursor-pointer"
+              className="px-5 py-2.5 bg-green-600 hover:bg-green-500 text-white rounded-xl font-semibold text-xs flex items-center gap-2 transition-colors active:scale-[0.97] cursor-pointer"
             >
               <Check size={15} />
               Approve Verification

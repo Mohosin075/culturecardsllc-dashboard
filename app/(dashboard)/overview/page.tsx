@@ -41,6 +41,19 @@ const getIconByName = (name: string) => {
   return iconMap[name.toLowerCase()] || Users;
 };
 
+// Each stat card's icon tint carries meaning: brand for people, green for money,
+// red only while something is live, orange only while disputes are waiting.
+const getTone = (stat: any) => {
+  const name = String(stat.name || "").toLowerCase();
+  const n = Number(String(stat.value ?? "").replace(/[^0-9.-]/g, "")) || 0;
+  if (name.includes("live")) return { tile: n > 0 ? "bg-red-500/15 text-red-400" : "bg-white/[0.05] text-zinc-500" };
+  if (name.includes("dispute")) return { tile: n > 0 ? "bg-orange-500/15 text-orange-400" : "bg-white/[0.05] text-zinc-500" };
+  if (name.includes("revenue")) return { tile: "bg-emerald-500/15 text-emerald-400" };
+  if (name.includes("trade")) return { tile: "bg-sky-500/15 text-sky-400" };
+  if (name.includes("seller")) return { tile: "bg-amber-400/15 text-amber-300" };
+  return { tile: "bg-accent/20 text-accent-fg" };
+};
+
 const COLORS = ["#8B9BFF", "#FFB800"];
 // ARIES brand palette, one hue per bar
 const BAR_COLORS = ["#8B9BFF", "#FFB800", "#22C55E", "#BD8BFF", "#38BDF8", "#FB7185"];
@@ -89,7 +102,9 @@ export default function OverviewPage() {
             <div key={stat.name} className="flex min-h-[112px] flex-col justify-between gap-4 rounded-xl border border-white/[0.06] bg-surface p-4 sm:p-5">
               <div className="flex items-start justify-between gap-2">
                 <p className="text-[13px] leading-5 text-zinc-400">{stat.name}</p>
-                <Icon size={16} className="mt-0.5 shrink-0 text-zinc-600" />
+                <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${getTone(stat).tile}`}>
+                  <Icon size={16} />
+                </span>
               </div>
               <p className="text-2xl font-medium tabular-nums text-zinc-50 sm:text-[28px] leading-none">{stat.value}</p>
             </div>

@@ -92,11 +92,11 @@ export default function TipsPage() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {cards.map((c) => (
           <div key={c.label} className="bg-surface border border-white/5 rounded-xl p-5 space-y-1">
-            <span className="text-xs font-semibold text-zinc-500 capitalize">{c.label}</span>
-            <p className="text-2xl font-semibold text-white font-mono">{c.value}</p>
+            <span className="text-xs text-zinc-400">{c.label}</span>
+            <p className="text-2xl font-medium tabular-nums text-zinc-50">{c.value}</p>
           </div>
         ))}
       </div>
@@ -127,7 +127,7 @@ export default function TipsPage() {
       ) : !data || data.tips.length === 0 ? (
         <div className="bg-surface border border-white/5 rounded-2xl p-16 text-center space-y-3">
           <HandCoins className="mx-auto text-zinc-600" size={28} />
-          <p className="text-zinc-400 text-sm">No tips match this filter yet.</p>
+          <p className="text-zinc-400 text-sm">No tips match this filter yet</p>
         </div>
       ) : (
         <div className="bg-surface border border-white/5 rounded-xl overflow-x-auto">

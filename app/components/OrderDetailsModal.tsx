@@ -105,7 +105,7 @@ export default function OrderDetailsModal({ order, onClose }: OrderDetailsModalP
               <div className="grid grid-cols-2 gap-4">
                 <div className="p-5 bg-well border border-white/5 rounded-xl">
                   <span className="text-[11px] text-zinc-500 font-semibold capitalize block">Total Paid</span>
-                  <span className="text-2xl font-semibold text-green-500 block mt-1.5">{order.totalPrice}</span>
+                  <span className="text-2xl font-medium tabular-nums text-zinc-50 block mt-1.5">{order.totalPrice}</span>
                 </div>
                 <div className="p-5 bg-well border border-white/5 rounded-xl flex flex-col justify-center">
                   <span className="text-[11px] text-zinc-500 font-semibold capitalize block">Status</span>
@@ -126,7 +126,7 @@ export default function OrderDetailsModal({ order, onClose }: OrderDetailsModalP
               </div>
 
               <div className="p-4 bg-zinc-900/50 border border-white/5 rounded-xl">
-                <span className="text-[11px] text-zinc-500 font-semibold capitalize block">Delivery Date</span>
+                <span className="text-[11px] text-zinc-500 font-semibold capitalize block">Delivery</span>
                 <span className="text-sm font-semibold text-zinc-300 block mt-1">
                   {order.deliveryDate && order.deliveryDate !== "-" ? order.deliveryDate : "Pending shipment dispatch"}
                 </span>
@@ -229,7 +229,7 @@ export default function OrderDetailsModal({ order, onClose }: OrderDetailsModalP
         <div className="p-4 border-t border-white/5 bg-well flex justify-end">
           <button
             onClick={onClose}
-            className="px-6 py-2.5 bg-zinc-900 hover:bg-zinc-800 border border-white/5 text-zinc-300 rounded-xl text-sm font-semibold transition-colors active:scale-95 cursor-pointer"
+            className="px-6 py-2.5 bg-zinc-900 hover:bg-zinc-800 border border-white/5 text-zinc-300 rounded-xl text-sm font-semibold transition-colors active:scale-[0.97] cursor-pointer"
           >
             Close Invoice
           </button>

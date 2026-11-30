@@ -285,13 +285,13 @@ export default function UserProfileModal({
               <div className="grid grid-cols-2 gap-4">
                 <div className="p-5 bg-zinc-900/50 border border-white/5 rounded-xl flex flex-col items-center justify-center text-center">
                   <span className="text-[11px] text-zinc-500 font-semibold capitalize block">Completed Transactions</span>
-                  <span className="text-3xl font-semibold text-white block mt-1.5">{user.transactions}</span>
+                  <span className="text-2xl font-medium tabular-nums text-zinc-50 block mt-1.5">{user.transactions}</span>
                 </div>
                 <div className="p-5 bg-zinc-900/50 border border-white/5 rounded-xl flex flex-col items-center justify-center text-center">
                   <span className="text-[11px] text-zinc-500 font-semibold capitalize block">User Rating</span>
                   <div className="flex items-center gap-1.5 mt-1.5">
                     <Star size={20} className="text-yellow-500 fill-yellow-500" />
-                    <span className="text-3xl font-semibold text-yellow-500">{user.rating}</span>
+                    <span className="text-2xl font-medium tabular-nums text-zinc-50">{user.rating}</span>
                     <span className="text-zinc-500 text-sm mt-2">/ 5.0</span>
                   </div>
                 </div>
@@ -414,7 +414,7 @@ export default function UserProfileModal({
         <div className="p-4 border-t border-white/5 bg-well flex justify-end">
           <button
             onClick={onClose}
-            className="px-6 py-2.5 bg-zinc-900 hover:bg-zinc-800 border border-white/5 text-zinc-300 rounded-xl text-sm font-semibold transition-colors active:scale-95 cursor-pointer"
+            className="px-6 py-2.5 bg-zinc-900 hover:bg-zinc-800 border border-white/5 text-zinc-300 rounded-xl text-sm font-semibold transition-colors active:scale-[0.97] cursor-pointer"
           >
             Close Profile
           </button>

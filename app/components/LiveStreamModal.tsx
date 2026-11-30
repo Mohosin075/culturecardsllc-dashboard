@@ -368,7 +368,7 @@ export default function LiveStreamModal({
               <button
                 type="button"
                 onClick={handleLike}
-                className="p-2.5 bg-red-600/20 hover:bg-red-600 text-red-500 hover:text-white border border-red-500/30 rounded-xl transition-colors cursor-pointer flex items-center gap-2 text-xs font-semibold active:scale-95"
+                className="p-2.5 bg-red-600/20 hover:bg-red-600 text-red-500 hover:text-white border border-red-500/30 rounded-xl transition-colors cursor-pointer flex items-center gap-2 text-xs font-semibold active:scale-[0.97]"
               >
                 <Heart size={16} className="fill-current" />
                 Like

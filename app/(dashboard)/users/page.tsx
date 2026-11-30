@@ -68,7 +68,7 @@ export default function UsersPage() {
 
   const handleRemoveSellerAccess = (userId: string) => {
     showPrompt(
-      "Remove Seller Access",
+      "Remove seller access",
       "Enter a reason. This moves the account to Buyer, hides active sale listings, and ends live or scheduled shows.",
       async (reason) => {
         try {
@@ -87,7 +87,7 @@ export default function UsersPage() {
       "Are you sure you want to delete this user account? All associated data will be deleted.",
       () => {
         dispatch(deleteUser(userId));
-        showAlert("User deleted successfully.", "success");
+        showAlert("User deleted", "success");
       },
       "Delete User"
     );
@@ -138,7 +138,7 @@ export default function UsersPage() {
     <div className="space-y-6">
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight">Users Management</h1>
+        <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight">Users</h1>
       </div>
 
       {/* Search and Filter */}
@@ -147,7 +147,7 @@ export default function UsersPage() {
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500" size={18} />
           <input
             type="text"
-            placeholder="Search users by name, username, or email..."
+            placeholder="Search users"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full bg-surface border border-white/5 rounded-xl pl-11 pr-4 py-3 text-sm text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-accent transition-colors"
@@ -188,7 +188,7 @@ export default function UsersPage() {
                       }}
                       className="text-[11px] text-accent-fg hover:underline font-semibold"
                     >
-                      Reset All
+                      Reset
                     </button>
                   )}
                 </div>
@@ -338,7 +338,7 @@ export default function UsersPage() {
 
                       {openDropdownId === user.userId && (
                         <div className="absolute right-0 mt-2 w-48 bg-raised border border-white/10 rounded-xl shadow-2xl py-1.5 z-50 animate-in fade-in zoom-in-95 duration-150">
-                          {/* View Profile */}
+                          {/* View profile */}
                           <button
                             onClick={() => {
                               setSelectedUser(user);
@@ -347,7 +347,7 @@ export default function UsersPage() {
                             className="w-full flex items-center gap-2.5 px-4 py-2.5 text-xs font-medium text-zinc-300 hover:text-white hover:bg-white/5 transition-colors text-left cursor-pointer"
                           >
                             <Eye size={14} className="text-zinc-400" />
-                            <span>View Profile</span>
+                            <span>View profile</span>
                           </button>
 
                           {user.role.split(/[\/&]/).some((role) => role.trim().toLowerCase() === "seller") && (
@@ -359,7 +359,7 @@ export default function UsersPage() {
                               className="w-full flex items-center gap-2.5 px-4 py-2.5 text-xs font-medium text-amber-400 hover:bg-amber-500/10 text-left cursor-pointer"
                             >
                               <UserMinus size={14} />
-                              <span>Remove Seller Access</span>
+                              <span>Remove seller access</span>
                             </button>
                           )}
 
@@ -376,7 +376,7 @@ export default function UsersPage() {
                             }`}
                           >
                             <Sparkles size={14} className={user.isCelebrity ? "fill-amber-400 text-amber-400" : "text-zinc-400"} />
-                            <span>{user.isCelebrity ? "Remove Celebrity" : "Make Celebrity / VIP"}</span>
+                            <span>{user.isCelebrity ? "Remove VIP" : "Mark as VIP"}</span>
                           </button>
 
                           {/* Toggle Status */}
@@ -394,19 +394,19 @@ export default function UsersPage() {
                             {user.status === "Active" ? (
                               <>
                                 <UserMinus size={14} className="text-zinc-400" />
-                                <span>Suspend Account</span>
+                                <span>Suspend account</span>
                               </>
                             ) : (
                               <>
                                 <UserCheck size={14} className="text-green-400" />
-                                <span>Activate Account</span>
+                                <span>Activate account</span>
                               </>
                             )}
                           </button>
 
                           <div className="h-px bg-white/5 my-1" />
 
-                          {/* Delete Account */}
+                          {/* Delete account */}
                           <button
                             onClick={() => {
                               setOpenDropdownId(null);
@@ -415,7 +415,7 @@ export default function UsersPage() {
                             className="w-full flex items-center gap-2.5 px-4 py-2.5 text-xs font-medium text-red-400 hover:bg-red-500/10 transition-colors text-left cursor-pointer"
                           >
                             <Trash2 size={14} className="text-red-400" />
-                            <span>Delete Account</span>
+                            <span>Delete account</span>
                           </button>
                         </div>
                       )}

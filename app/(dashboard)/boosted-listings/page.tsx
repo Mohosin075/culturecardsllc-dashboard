@@ -106,7 +106,7 @@ export default function BoostedListingsPage() {
     showConfirm(
       `Do you want to run a complete subscription validation check for ${item.name} (Boost ID: ${item.id})? This updates live impression counters.`,
       () => {
-        showAlert(`Verification query finished. Subscription status remains Active.`, "success");
+        showAlert(`Checked. The boost is still active`, "success");
       },
       "Verify Promotion Status"
     );
@@ -120,7 +120,7 @@ export default function BoostedListingsPage() {
       async () => {
         try {
           await api.products.update(item.productId!, { isFeatured: false });
-          showAlert("Listing boost terminated successfully.", "success");
+          showAlert("Boost cancelled", "success");
           dispatch(fetchBoostedListings());
         } catch (err: any) {
           showAlert(err?.message || "Failed to terminate boost.", "error");
@@ -153,13 +153,13 @@ export default function BoostedListingsPage() {
             {loading && <Loader2 className="animate-spin text-accent-fg" size={20} />}
           </h1>
           <p className="text-zinc-500 text-sm mt-1">
-            Manage paid listing promotions, track impressions, and monitor boost subscription tiers.
+            Paid boosts, their impressions and when they end
           </p>
         </div>
       </div>
 
       {/* Analytics Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {stats.map((s, idx) => (
           <div
             key={idx}
@@ -167,11 +167,9 @@ export default function BoostedListingsPage() {
           >
             <div className="space-y-2">
               <p className="text-zinc-500 text-xs font-semibold capitalize">{s.name}</p>
-              <h3 className="text-2xl font-semibold text-white tracking-tight">{s.value}</h3>
+              <h3 className="text-2xl font-medium tabular-nums text-zinc-50 tracking-tight">{s.value}</h3>
             </div>
-            <div className={`w-10 h-10 rounded-lg bg-well border border-white/[0.06] text-zinc-400 flex items-center justify-center shrink-0`}>
-              <s.icon size={18} />
-            </div>
+            <s.icon size={16} className="shrink-0 text-zinc-600" />
           </div>
         ))}
       </div>
@@ -182,7 +180,7 @@ export default function BoostedListingsPage() {
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500" size={18} />
           <input
             type="text"
-            placeholder="Search by boost ID, listing title, or seller name..."
+            placeholder="Search boosts"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full bg-surface border border-white/5 rounded-xl py-3 pl-12 pr-4 text-zinc-300 focus:outline-none focus:border-accent transition-colors"
@@ -221,7 +219,7 @@ export default function BoostedListingsPage() {
                     }}
                     className="text-[11px] text-accent-fg hover:underline font-semibold"
                   >
-                    Clear All
+                    Clear all
                   </button>
                 </div>
 
@@ -277,13 +275,13 @@ export default function BoostedListingsPage() {
             <thead>
               <tr className="border-b border-white/5 text-zinc-500 text-sm capitalize">
                 <th className="px-6 py-4 font-medium text-xs">Boost ID</th>
-                <th className="px-6 py-4 font-medium text-xs">Listing Name</th>
+                <th className="px-6 py-4 font-medium text-xs">Listing</th>
                 <th className="px-6 py-4 font-medium text-xs">Seller</th>
-                <th className="px-6 py-4 font-medium text-xs">Boost Level</th>
+                <th className="px-6 py-4 font-medium text-xs">Level</th>
                 <th className="px-6 py-4 font-medium text-center text-xs">Duration</th>
                 <th className="px-6 py-4 font-medium text-xs">Period</th>
                 <th className="px-6 py-4 font-medium text-right text-xs">Impressions</th>
-                <th className="px-6 py-4 font-medium text-right text-xs">Fee Paid</th>
+                <th className="px-6 py-4 font-medium text-right text-xs">Fee</th>
                 <th className="px-6 py-4 font-medium text-center text-xs">Status</th>
                 <th className="px-6 py-4 font-medium text-center text-xs">Actions</th>
               </tr>
@@ -292,7 +290,7 @@ export default function BoostedListingsPage() {
               {filteredBoostedListings.length === 0 ? (
                 <tr>
                   <td colSpan={10} className="px-6 py-12 text-center text-zinc-500 font-medium">
-                    No boosted listings found matching your filters.
+                    No boosts match these filters
                   </td>
                 </tr>
               ) : (
@@ -353,14 +351,14 @@ export default function BoostedListingsPage() {
                         <button 
                           onClick={() => handleVerifyBoost(item)}
                           className="p-2 bg-well hover:bg-accent-hover/20 border border-white/5 hover:border-accent/30 text-zinc-400 hover:text-zinc-100 rounded-xl transition-colors cursor-pointer"
-                          title="Verify Boost Status"
+                          title="Check status"
                         >
                           <CheckCircle2 size={16} />
                         </button>
                         <button 
                           onClick={() => handleRevokeBoost(item)}
                           className="p-2 bg-well hover:bg-red-500/20 border border-white/5 hover:border-red-500/30 text-zinc-400 hover:text-red-500 rounded-xl transition-colors cursor-pointer"
-                          title="Revoke/Cancel Boost"
+                          title="Cancel boost"
                         >
                           <X size={16} />
                         </button>
@@ -397,8 +395,8 @@ export default function BoostedListingsPage() {
             <div className="p-5 sm:p-8 space-y-6">
               <div className="flex justify-between items-start">
                 <div>
-                  <h2 className="text-2xl font-semibold text-white">Promotion Details</h2>
-                  <p className="text-zinc-500 text-sm mt-1">Stripe-backed listing marketing audit</p>
+                  <h2 className="text-2xl font-medium tabular-nums text-zinc-50">Boost details</h2>
+                  <p className="text-zinc-500 text-sm mt-1">Paid with Stripe</p>
                 </div>
                 <span
                   className={`px-3 py-1 rounded-full text-xs font-semibold border ${
@@ -442,15 +440,15 @@ export default function BoostedListingsPage() {
                   <span className="text-sm font-mono text-zinc-300 block">{selectedBoost.id}</span>
                 </div>
                 <div className="p-4 bg-white/[0.02] border border-white/5 rounded-xl space-y-1">
-                  <span className="text-xs text-zinc-500 capitalize font-semibold block">Promotion Fee</span>
+                  <span className="text-xs text-zinc-500 capitalize font-semibold block">Fee</span>
                   <span className="text-sm font-semibold text-[#10b981] block text-lg">{selectedBoost.fee}</span>
                 </div>
                 <div className="p-4 bg-white/[0.02] border border-white/5 rounded-xl space-y-1">
-                  <span className="text-xs text-zinc-500 capitalize font-semibold block">Impressions Count</span>
+                  <span className="text-xs text-zinc-500 capitalize font-semibold block">Impressions</span>
                   <span className="text-sm font-semibold text-white block text-lg">{selectedBoost.impressions}</span>
                 </div>
                 <div className="p-4 bg-white/[0.02] border border-white/5 rounded-xl space-y-1">
-                  <span className="text-xs text-zinc-500 capitalize font-semibold block">Boost Level</span>
+                  <span className="text-xs text-zinc-500 capitalize font-semibold block">Level</span>
                   <span
                     className={`inline-flex items-center gap-1 px-3 py-0.5 rounded-full text-[11px] font-semibold capitalize border mt-1 ${
                       selectedBoost.level === 'Premium' 
@@ -480,15 +478,15 @@ export default function BoostedListingsPage() {
                     setSelectedBoost(null);
                     handleRevokeBoost(tempItem);
                   }}
-                  className="px-5 py-2.5 bg-red-600/10 hover:bg-red-600 border border-red-500/20 hover:border-red-500/30 text-red-500 hover:text-white rounded-xl text-sm font-semibold transition-colors active:scale-95 cursor-pointer"
+                  className="px-5 py-2.5 bg-red-600/10 hover:bg-red-600 border border-red-500/20 hover:border-red-500/30 text-red-500 hover:text-white rounded-xl text-sm font-semibold transition-colors active:scale-[0.97] cursor-pointer"
                 >
-                  Revoke Promotion
+                  Cancel boost
                 </button>
                 <button
                   onClick={() => setSelectedBoost(null)}
-                  className="px-6 py-2.5 bg-zinc-900 hover:bg-zinc-800 border border-white/5 text-zinc-300 rounded-xl text-sm font-semibold transition-colors active:scale-95 cursor-pointer"
+                  className="px-6 py-2.5 bg-zinc-900 hover:bg-zinc-800 border border-white/5 text-zinc-300 rounded-xl text-sm font-semibold transition-colors active:scale-[0.97] cursor-pointer"
                 >
-                  Close Overview
+                  Close
                 </button>
               </div>
             </div>
