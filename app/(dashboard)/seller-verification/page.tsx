@@ -21,11 +21,11 @@ function StatusRow({ label, ok }: { label: string; ok: boolean }) {
     <div className="flex items-center justify-between text-sm">
       <span className="text-zinc-400">{label}</span>
       {ok ? (
-        <span className="flex items-center gap-1 text-green-500 text-[11px] font-bold uppercase tracking-wide">
+        <span className="flex items-center gap-1 text-green-500 text-[11px] font-semibold capitalize">
           <Check size={13} /> Yes
         </span>
       ) : (
-        <span className="flex items-center gap-1 text-zinc-500 text-[11px] font-bold uppercase tracking-wide">
+        <span className="flex items-center gap-1 text-zinc-500 text-[11px] font-semibold capitalize">
           <X size={13} /> No
         </span>
       )}
@@ -124,7 +124,7 @@ export default function SellerVerificationPage() {
   if (loading) {
     return (
       <div className="flex h-[80vh] items-center justify-center">
-        <Loader2 className="animate-spin text-[#155DFC]" size={40} />
+        <Loader2 className="animate-spin text-accent-fg" size={40} />
       </div>
     );
   }
@@ -133,23 +133,23 @@ export default function SellerVerificationPage() {
   }
 
   return (
-    <div className="space-y-8 pb-12">
+    <div className="space-y-6 sm:space-y-8 pb-12">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <h1 className="text-3xl font-semibold text-white">Seller Verification Requests</h1>
+        <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight">Seller Verification Requests</h1>
         
         {/* Status Filter Tabs */}
-        <div className="flex items-center gap-1.5 p-1 bg-black/40 border border-white/5 rounded-2xl w-fit">
+        <div className="flex items-center gap-1.5 p-1 bg-well border border-white/5 rounded-xl w-fit">
           <button
             type="button"
             onClick={() => setActiveTab("pending_approval")}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer flex items-center gap-2 ${
               activeTab === "pending_approval"
-                ? "bg-[#155DFC] text-white shadow-lg shadow-[#155DFC]/20"
+                ? "bg-accent text-white"
                 : "text-zinc-400 hover:text-white"
             }`}
           >
             <span>Ready for Review</span>
-            <span className={`px-1.5 py-0.5 rounded-md text-[10px] ${
+            <span className={`px-1.5 py-0.5 rounded-md text-[11px] ${
               activeTab === "pending_approval" ? "bg-white/20 text-white" : "bg-white/5 text-zinc-400"
             }`}>
               {pendingCount}
@@ -159,14 +159,14 @@ export default function SellerVerificationPage() {
           <button
             type="button"
             onClick={() => setActiveTab("stripe_pending")}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer flex items-center gap-2 ${
               activeTab === "stripe_pending"
                 ? "bg-amber-500/20 text-amber-400 border border-amber-500/30"
                 : "text-zinc-400 hover:text-white"
             }`}
           >
             <span>Stripe Incomplete</span>
-            <span className={`px-1.5 py-0.5 rounded-md text-[10px] ${
+            <span className={`px-1.5 py-0.5 rounded-md text-[11px] ${
               activeTab === "stripe_pending" ? "bg-amber-500/30 text-amber-300" : "bg-white/5 text-zinc-400"
             }`}>
               {stripePendingCount}
@@ -176,14 +176,14 @@ export default function SellerVerificationPage() {
           <button
             type="button"
             onClick={() => setActiveTab("all")}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer flex items-center gap-2 ${
               activeTab === "all"
                 ? "bg-white/10 text-white"
                 : "text-zinc-400 hover:text-white"
             }`}
           >
             <span>All</span>
-            <span className={`px-1.5 py-0.5 rounded-md text-[10px] ${
+            <span className={`px-1.5 py-0.5 rounded-md text-[11px] ${
               activeTab === "all" ? "bg-white/20 text-white" : "bg-white/5 text-zinc-400"
             }`}>
               {allCount}
@@ -193,10 +193,10 @@ export default function SellerVerificationPage() {
       </div>
 
       {activeTab === "stripe_pending" && (
-        <div className="p-4 bg-amber-500/10 border border-amber-500/20 rounded-2xl text-xs text-amber-200/90 leading-relaxed flex items-start gap-3">
+        <div className="p-4 bg-amber-500/10 border border-amber-500/20 rounded-xl text-xs text-amber-200/90 leading-relaxed flex items-start gap-3">
           <span className="text-base">ℹ️</span>
           <div>
-            <p className="font-bold text-amber-300">Applicants completing Stripe onboarding</p>
+            <p className="font-semibold text-amber-300">Applicants completing Stripe onboarding</p>
             <p className="text-zinc-400 mt-0.5">
               These sellers have started their application, but have not yet completed their Stripe identity or bank payout verification. Once they finish Stripe, they will automatically move to <strong>Ready for Review</strong>. You can chat with them to provide assistance.
             </p>
@@ -205,12 +205,12 @@ export default function SellerVerificationPage() {
       )}
 
       {filteredRequests.length === 0 ? (
-        <div className="flex flex-col items-center justify-center p-16 bg-[#111111] border border-white/5 rounded-3xl text-center space-y-4 max-w-xl mx-auto mt-12 animate-in fade-in zoom-in-95 duration-200">
-          <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center text-zinc-400 border border-white/10 shadow-inner">
+        <div className="flex flex-col items-center justify-center p-16 bg-surface border border-white/5 rounded-2xl text-center space-y-4 max-w-xl mx-auto mt-12 animate-in fade-in zoom-in-95 duration-200">
+          <div className="w-16 h-16 rounded-xl bg-white/5 flex items-center justify-center text-zinc-400 border border-white/10 shadow-inner">
             <Check size={28} className="text-green-500" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-xl font-bold text-white">
+            <h3 className="text-xl font-semibold text-white">
               {activeTab === "pending_approval"
                 ? "No Applications Pending Review"
                 : activeTab === "stripe_pending"
@@ -225,16 +225,16 @@ export default function SellerVerificationPage() {
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
           {filteredRequests.map((request: SellerVerificationRequest) => (
-            <div key={request.id} className="bg-[#111111] border border-white/5 rounded-2xl p-6 space-y-6 flex flex-col">
+            <div key={request.id} className="bg-surface border border-white/5 rounded-xl p-4 sm:p-6 space-y-6 flex flex-col">
               {/* Header */}
               <div className="flex justify-between items-start">
                 <div>
-                  <h2 className="text-xl font-bold text-zinc-100">{request.name}</h2>
+                  <h2 className="text-xl font-semibold text-zinc-100">{request.name}</h2>
                   <p className="text-sm text-zinc-500">{request.email}</p>
                 </div>
-                <span className={`text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border ${statusBadgeClass(request.status)}`}>
+                <span className={`text-[11px] font-semibold capitalize px-3 py-1 rounded-full border ${statusBadgeClass(request.status)}`}>
                   {statusLabel(request.status)}
                 </span>
               </div>
@@ -256,8 +256,8 @@ export default function SellerVerificationPage() {
                   <span className="text-zinc-300">{request.submitted}</span>
                 </div>
                 {request.whatTheySell ? (
-                  <div className="p-3 bg-black/40 border border-white/5 rounded-xl space-y-1">
-                    <p className="text-[10px] font-semibold text-zinc-500 uppercase tracking-wider">Intends to sell</p>
+                  <div className="p-3 bg-well border border-white/5 rounded-xl space-y-1">
+                    <p className="text-[11px] font-semibold text-zinc-500 capitalize">Intends to sell</p>
                     <p className="text-sm text-zinc-200 leading-relaxed">{request.whatTheySell}</p>
                   </div>
                 ) : null}
@@ -265,8 +265,8 @@ export default function SellerVerificationPage() {
 
               {/* Stripe Connect status */}
               <div className="space-y-3 flex-1">
-                <p className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Stripe Connect</p>
-                <div className="space-y-2 p-3 bg-black/40 border border-white/5 rounded-xl">
+                <p className="text-xs font-semibold text-zinc-500 capitalize">Stripe Connect</p>
+                <div className="space-y-2 p-3 bg-well border border-white/5 rounded-xl">
                   <StatusRow label="Account connected" ok={Boolean(request.stripe?.connected)} />
                   <StatusRow label="Stripe details submitted" ok={Boolean(request.stripe?.detailsSubmitted)} />
                   <StatusRow label="Charges enabled" ok={Boolean(request.stripe?.chargesEnabled)} />
@@ -294,7 +294,7 @@ export default function SellerVerificationPage() {
 
                   {request.stripe?.outstandingRequirements?.length ? (
                     <div className="pt-2 border-t border-white/5 space-y-1">
-                      <p className="text-[10px] font-semibold text-zinc-500 uppercase tracking-wider">Stripe still needs</p>
+                      <p className="text-[11px] font-semibold text-zinc-500 capitalize">Stripe still needs</p>
                       <ul className="space-y-0.5">
                         {request.stripe.outstandingRequirements.map((req: string, i: number) => (
                           <li key={i} className="text-[11px] text-amber-400/90">• {req}</li>
@@ -305,8 +305,8 @@ export default function SellerVerificationPage() {
                 </div>
 
                 {request.policyAcceptance ? (
-                  <div className="space-y-2 p-3 bg-black/40 border border-white/5 rounded-xl">
-                    <p className="text-[10px] font-semibold text-zinc-500 uppercase tracking-wider">Policies accepted</p>
+                  <div className="space-y-2 p-3 bg-well border border-white/5 rounded-xl">
+                    <p className="text-[11px] font-semibold text-zinc-500 capitalize">Policies accepted</p>
                     <StatusRow label="Seller policy" ok={request.policyAcceptance.sellerPolicy} />
                     <StatusRow label="Terms &amp; conditions" ok={request.policyAcceptance.termsAndConditions} />
                     <StatusRow label="Marketplace rules" ok={request.policyAcceptance.marketplaceRules} />
@@ -322,13 +322,13 @@ export default function SellerVerificationPage() {
                           key={i}
                           type="button"
                           onClick={() => handleOpenDocPreview(request, doc)}
-                          className="w-full flex items-center justify-between p-3 bg-black/40 border border-white/5 hover:border-[#155DFC]/40 hover:bg-[#155DFC]/5 rounded-xl text-zinc-300 transition-all cursor-pointer group text-left"
+                          className="w-full flex items-center justify-between p-3 bg-well border border-white/5 hover:border-accent/40 hover:bg-accent/5 rounded-xl text-zinc-300 transition-colors cursor-pointer group text-left"
                         >
                           <div className="flex items-center gap-3">
-                            <FileText size={16} className="text-blue-500 group-hover:scale-110 transition-transform" />
+                            <FileText size={16} className="text-accent-fg group-hover:scale-110 transition-transform" />
                             <span className="text-sm font-medium group-hover:text-white transition-colors">{docTitle}</span>
                           </div>
-                          <div className="flex items-center gap-1 text-xs text-zinc-500 group-hover:text-blue-400 transition-colors">
+                          <div className="flex items-center gap-1 text-xs text-zinc-500 group-hover:text-zinc-100 transition-colors">
                             <Eye size={14} />
                             <span className="text-[11px] font-semibold">View</span>
                           </div>
@@ -354,7 +354,7 @@ export default function SellerVerificationPage() {
                       ? "Approve this seller"
                       : "This seller has not finished Stripe onboarding yet"
                   }
-                  className="flex-1 bg-green-600 hover:bg-green-500 disabled:bg-zinc-800 disabled:text-zinc-600 disabled:cursor-not-allowed disabled:shadow-none text-white py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-95 disabled:active:scale-100 shadow-lg shadow-green-600/10 cursor-pointer"
+                  className="flex-1 bg-green-600 hover:bg-green-500 disabled:bg-zinc-800 disabled:text-zinc-600 disabled:cursor-not-allowed disabled:shadow-none text-white py-2.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-colors active:scale-95 disabled:active:scale-100 cursor-pointer"
                 >
                   <Check size={18} />
                   Approve
@@ -362,7 +362,7 @@ export default function SellerVerificationPage() {
                 <button
                   type="button"
                   onClick={() => handleReject(request.id)}
-                  className="flex-1 bg-red-600 hover:bg-red-500 text-white py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-95 shadow-lg shadow-red-600/10 cursor-pointer"
+                  className="flex-1 bg-red-600 hover:bg-red-500 text-white py-2.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-colors active:scale-95 cursor-pointer"
                 >
                   <X size={18} />
                   Reject
@@ -370,7 +370,7 @@ export default function SellerVerificationPage() {
                 <button
                   type="button"
                   onClick={() => setChatRequest(request)}
-                  className="p-2.5 bg-black/40 hover:bg-[#155DFC]/20 border border-white/5 hover:border-[#155DFC]/30 text-zinc-400 hover:text-white rounded-xl transition-all cursor-pointer"
+                  className="p-2.5 bg-well hover:bg-accent/20 border border-white/5 hover:border-accent/30 text-zinc-400 hover:text-white rounded-xl transition-colors cursor-pointer"
                   title="Chat with Applicant"
                 >
                   <MessageSquare size={18} />

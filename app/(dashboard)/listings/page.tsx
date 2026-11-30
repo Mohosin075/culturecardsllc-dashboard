@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Search, Filter, Eye, Trash2, Star, Loader2 } from "lucide-react";
+import { Search, Filter, Eye, Trash2, Star, Loader2, Check } from "lucide-react";
 import { useAppDispatch, useAppSelector } from "@/app/store/store";
 import { fetchListings, deleteListing, toggleBoostListing, Listing } from "@/app/store/slices/listingsSlice";
 import { fetchCategories } from "@/app/store/slices/categoriesSlice";
@@ -106,7 +106,7 @@ export default function ListingsPage() {
   if (loading) {
     return (
       <div className="flex h-[80vh] items-center justify-center">
-        <Loader2 className="animate-spin text-[#155DFC]" size={40} />
+        <Loader2 className="animate-spin text-accent-fg" size={40} />
       </div>
     );
   }
@@ -117,8 +117,8 @@ export default function ListingsPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-semibold">Listings Management</h1>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight">Listings Management</h1>
       </div>
 
       <div className="flex gap-4 items-center">
@@ -129,7 +129,7 @@ export default function ListingsPage() {
             placeholder="Search listings by item, seller, or category..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-[#111111] border border-white/5 rounded-xl py-3 pl-12 pr-4 text-zinc-300 focus:outline-none focus:border-[#155DFC] transition-colors"
+            className="w-full bg-surface border border-white/5 rounded-xl py-3 pl-12 pr-4 text-zinc-300 focus:outline-none focus:border-accent transition-colors"
           />
         </div>
 
@@ -137,16 +137,16 @@ export default function ListingsPage() {
         <div className="relative">
           <button
             onClick={() => setIsFilterOpen(!isFilterOpen)}
-            className={`flex items-center gap-2 bg-[#111111] border px-4 py-3 rounded-xl text-zinc-300 hover:bg-white/5 transition-colors cursor-pointer ${
+            className={`flex items-center gap-2 bg-surface border px-4 py-3 rounded-xl text-zinc-300 hover:bg-white/5 transition-colors cursor-pointer ${
               isFilterOpen || categoryFilter !== "All" || statusFilter !== "All" || boostFilter !== "All"
-                ? "border-[#155DFC] text-white"
+                ? "border-accent text-white"
                 : "border-white/5"
             }`}
           >
             <Filter size={18} />
             <span className="font-medium">Filter</span>
             {(categoryFilter !== "All" || statusFilter !== "All" || boostFilter !== "All") && (
-              <span className="w-2 h-2 rounded-full bg-[#155DFC]" />
+              <span className="w-2 h-2 rounded-full bg-accent" />
             )}
           </button>
 
@@ -155,36 +155,38 @@ export default function ListingsPage() {
               {/* Overlay to close popover */}
               <div className="fixed inset-0 z-40" onClick={() => setIsFilterOpen(false)} />
               
-              <div className="absolute right-0 mt-2 w-64 bg-[#111111]/95 border border-white/10 rounded-2xl p-5 shadow-2xl z-50 space-y-4 animate-in fade-in slide-in-from-top-2 duration-150 backdrop-blur-md">
-                <div className="flex justify-between items-center pb-2 border-b border-white/5">
-                  <span className="text-xs font-bold text-white uppercase tracking-wider">Filters</span>
+              <div className="absolute right-0 mt-2 w-[min(20rem,calc(100vw-2rem))] bg-raised border border-white/10 rounded-xl shadow-[0_16px_40px_rgba(0,0,0,0.5)] z-50 animate-in fade-in slide-in-from-top-1 duration-150 overflow-hidden">
+                <div className="flex justify-between items-center h-12 px-4 border-b border-white/[0.06]">
+                  <span className="text-sm font-medium text-zinc-100">Filters</span>
                   <button
                     onClick={() => {
                       setCategoryFilter("All");
                       setStatusFilter("All");
                       setBoostFilter("All");
                     }}
-                    className="text-[10px] text-[#155DFC] hover:underline font-bold"
+                    className="text-[13px] text-accent-fg hover:text-zinc-100 transition-colors"
                   >
-                    Clear All
+                    Clear all
                   </button>
                 </div>
 
-                {/* Category Filter Pills */}
+                <div className="p-4 space-y-5">
+                {/* Category */}
                 <div className="space-y-2">
-                  <label className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider block">Category</label>
-                  <div className="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto pr-1">
+                  <label className="text-xs text-zinc-500 block">Category</label>
+                  <div className="max-h-48 overflow-y-auto custom-scrollbar -mx-1 px-1 space-y-0.5">
                     {categoryFilterOptions.map((cat) => (
                       <button
                         key={cat}
                         onClick={() => setCategoryFilter(cat)}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                        className={`flex w-full h-9 items-center justify-between gap-3 rounded-lg px-3 text-left text-[13px] transition-colors cursor-pointer ${
                           categoryFilter === cat
-                            ? "bg-[#155DFC] text-white shadow-lg shadow-[#155DFC]/20"
-                            : "bg-black/40 text-zinc-400 hover:text-white border border-white/5"
+                            ? "bg-accent/15 text-zinc-50"
+                            : "text-zinc-300 hover:bg-white/[0.05]"
                         }`}
                       >
-                        {cat}
+                        <span className="truncate">{cat === "All" ? "All categories" : cat}</span>
+                        {categoryFilter === cat && <Check size={14} className="shrink-0 text-accent-fg" />}
                       </button>
                     ))}
                   </div>
@@ -192,16 +194,16 @@ export default function ListingsPage() {
 
                 {/* Status Filter Pills */}
                 <div className="space-y-2">
-                  <label className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider block">Status</label>
-                  <div className="flex flex-wrap gap-1.5">
+                  <label className="text-xs text-zinc-500 block">Status</label>
+                  <div className="flex gap-1 rounded-lg bg-well p-1 border border-white/[0.06]">
                     {["All", "Live", "Sold", "Removed"].map((status) => (
                       <button
                         key={status}
                         onClick={() => setStatusFilter(status)}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                        className={`flex-1 h-8 rounded-md px-2 text-[13px] transition-colors cursor-pointer ${
                           statusFilter === status
-                            ? "bg-[#155DFC] text-white shadow-lg shadow-[#155DFC]/20"
-                            : "bg-black/40 text-zinc-400 hover:text-white border border-white/5"
+                            ? "bg-raised text-zinc-50 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+                            : "text-zinc-400 hover:text-zinc-100"
                         }`}
                       >
                         {status}
@@ -212,22 +214,23 @@ export default function ListingsPage() {
 
                 {/* Boost Filter Pills */}
                 <div className="space-y-2">
-                  <label className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider block">Featured Boost</label>
-                  <div className="flex flex-wrap gap-1.5">
+                  <label className="text-xs text-zinc-500 block">Boost</label>
+                  <div className="flex gap-1 rounded-lg bg-well p-1 border border-white/[0.06]">
                     {["All", "Boosted", "Standard"].map((boost) => (
                       <button
                         key={boost}
                         onClick={() => setBoostFilter(boost)}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                        className={`flex-1 h-8 rounded-md px-2 text-[13px] transition-colors cursor-pointer ${
                           boostFilter === boost
-                            ? "bg-[#155DFC] text-white shadow-lg shadow-[#155DFC]/20"
-                            : "bg-black/40 text-zinc-400 hover:text-white border border-white/5"
+                            ? "bg-raised text-zinc-50 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+                            : "text-zinc-400 hover:text-zinc-100"
                         }`}
                       >
                         {boost === "All" ? "All" : boost === "Boosted" ? "Boosted" : "Standard"}
                       </button>
                     ))}
                   </div>
+                </div>
                 </div>
               </div>
             </>
@@ -236,20 +239,20 @@ export default function ListingsPage() {
       </div>
 
       {/* Table Container */}
-      <div className="bg-[#111111] border border-white/5 rounded-2xl overflow-hidden">
+      <div className="bg-surface border border-white/5 rounded-xl overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left">
+          <table className="w-full min-w-[720px] whitespace-nowrap text-left">
             <thead>
               <tr className="border-b border-white/5 text-zinc-500 text-sm">
-                <th className="px-6 py-4 font-medium text-xs uppercase tracking-wider">Listing ID</th>
-                <th className="px-6 py-4 font-medium text-xs uppercase tracking-wider">Seller</th>
-                <th className="px-6 py-4 font-medium text-xs uppercase tracking-wider">Item Name</th>
-                <th className="px-6 py-4 font-medium text-xs uppercase tracking-wider">Price</th>
-                <th className="px-6 py-4 font-medium text-xs uppercase tracking-wider">Category</th>
-                <th className="px-6 py-4 font-medium text-xs uppercase tracking-wider">Views</th>
-                <th className="px-6 py-4 font-medium text-xs uppercase tracking-wider">Status</th>
-                <th className="px-6 py-4 font-medium text-xs uppercase tracking-wider">Boosted</th>
-                <th className="px-6 py-4 font-medium text-xs uppercase tracking-wider">Actions</th>
+                <th className="px-6 py-4 font-medium text-xs capitalize">Listing ID</th>
+                <th className="px-6 py-4 font-medium text-xs capitalize">Seller</th>
+                <th className="px-6 py-4 font-medium text-xs capitalize">Item Name</th>
+                <th className="px-6 py-4 font-medium text-xs capitalize">Price</th>
+                <th className="px-6 py-4 font-medium text-xs capitalize">Category</th>
+                <th className="px-6 py-4 font-medium text-xs capitalize">Views</th>
+                <th className="px-6 py-4 font-medium text-xs capitalize">Status</th>
+                <th className="px-6 py-4 font-medium text-xs capitalize">Boosted</th>
+                <th className="px-6 py-4 font-medium text-xs capitalize">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5">
@@ -262,11 +265,11 @@ export default function ListingsPage() {
                   <td className="px-6 py-4">
                     <span className="text-zinc-200">{item.item}</span>
                   </td>
-                  <td className="px-6 py-4 font-bold text-[#10b981] text-lg">
+                  <td className="px-6 py-4 font-semibold text-[#10b981] text-lg">
                     {item.price}
                   </td>
                   <td className="px-6 py-4">
-                    <span className="bg-[#155DFC]/10 text-[#155DFC] px-3 py-1 rounded-full text-xs font-medium border border-[#155DFC]/20">
+                    <span className="bg-accent/10 text-accent-fg px-3 py-1 rounded-full text-xs font-medium border border-accent/20">
                       {resolveCategoryName(item.category)}
                     </span>
                   </td>
@@ -279,7 +282,7 @@ export default function ListingsPage() {
                         item.status === "Live"
                           ? "bg-green-500/10 text-green-500 border-green-500/20"
                           : item.status === "Sold"
-                          ? "bg-blue-500/10 text-blue-500 border-blue-500/20"
+                          ? "bg-accent/10 text-accent-fg border-accent/20"
                           : "bg-red-500/10 text-red-500 border-red-500/20"
                       }`}
                     >
@@ -297,21 +300,21 @@ export default function ListingsPage() {
                     <div className="flex items-center gap-2 text-zinc-500">
                       <button
                         onClick={() => setSelectedListing(item)}
-                        className="p-2 bg-black/40 hover:bg-[#155DFC]/20 border border-white/5 hover:border-[#155DFC]/30 text-zinc-400 hover:text-white rounded-xl transition-all cursor-pointer"
+                        className="p-2 bg-well hover:bg-accent/20 border border-white/5 hover:border-accent/30 text-zinc-400 hover:text-white rounded-xl transition-colors cursor-pointer"
                         title="View Listing Details"
                       >
                         <Eye size={16} />
                       </button>
                       <button
                         onClick={() => handleDeleteListing(item.id)}
-                        className="p-2 bg-black/40 hover:bg-red-500/20 border border-white/5 hover:border-red-500/30 text-zinc-400 hover:text-red-500 rounded-xl transition-all cursor-pointer"
+                        className="p-2 bg-well hover:bg-red-500/20 border border-white/5 hover:border-red-500/30 text-zinc-400 hover:text-red-500 rounded-xl transition-colors cursor-pointer"
                         title="Delete Listing"
                       >
                         <Trash2 size={16} />
                       </button>
                       <button
                         onClick={() => handleToggleBoost(item.id, item.boosted)}
-                        className={`p-2 bg-black/40 border border-white/5 rounded-xl transition-all cursor-pointer ${
+                        className={`p-2 bg-well border border-white/5 rounded-xl transition-colors cursor-pointer ${
                           item.boosted
                             ? "bg-yellow-500/10 border-yellow-500/20 text-yellow-500 hover:bg-yellow-500/20"
                             : "hover:bg-yellow-500/20 hover:border-yellow-500/30 text-zinc-400 hover:text-yellow-500"

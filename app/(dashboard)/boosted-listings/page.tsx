@@ -51,7 +51,7 @@ export default function BoostedListingsPage() {
       icon: DollarSign,
       color: "text-emerald-400 border-emerald-500/20",
       bgGrad: "from-emerald-500/10 to-teal-500/5",
-      glow: "hover:shadow-[0_0_30px_rgba(16,185,129,0.15)]",
+      glow: "",
     },
     {
       name: "Active Promotions",
@@ -59,7 +59,7 @@ export default function BoostedListingsPage() {
       icon: Award,
       color: "text-indigo-400 border-indigo-500/20",
       bgGrad: "from-indigo-500/10 to-purple-500/5",
-      glow: "hover:shadow-[0_0_30px_rgba(99,102,241,0.15)]",
+      glow: "",
     },
     {
       name: "Total Impressions",
@@ -67,7 +67,7 @@ export default function BoostedListingsPage() {
       icon: Eye,
       color: "text-sky-400 border-sky-500/20",
       bgGrad: "from-sky-500/10 to-blue-500/5",
-      glow: "hover:shadow-[0_0_30px_rgba(14,165,233,0.15)]",
+      glow: "",
     },
     {
       name: "Premium Boost Ratio",
@@ -75,7 +75,7 @@ export default function BoostedListingsPage() {
       icon: Percent,
       color: "text-amber-400 border-amber-500/20",
       bgGrad: "from-amber-500/10 to-orange-500/5",
-      glow: "hover:shadow-[0_0_30px_rgba(245,158,11,0.15)]",
+      glow: "",
     },
   ];
 
@@ -135,7 +135,7 @@ export default function BoostedListingsPage() {
   if (loading && boostedListings.length === 0) {
     return (
       <div className="flex h-[80vh] items-center justify-center">
-        <Loader2 className="animate-spin text-[#155DFC]" size={40} />
+        <Loader2 className="animate-spin text-accent-fg" size={40} />
       </div>
     );
   }
@@ -144,13 +144,13 @@ export default function BoostedListingsPage() {
   }
 
   return (
-    <div className="space-y-8 pb-12 animate-in fade-in duration-300">
+    <div className="space-y-6 sm:space-y-8 pb-12 animate-in fade-in duration-300">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-white flex items-center gap-3">
+          <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight flex items-center gap-3">
             Boosted Listings
-            {loading && <Loader2 className="animate-spin text-[#155DFC]" size={20} />}
+            {loading && <Loader2 className="animate-spin text-accent-fg" size={20} />}
           </h1>
           <p className="text-zinc-500 text-sm mt-1">
             Manage paid listing promotions, track impressions, and monitor boost subscription tiers.
@@ -159,18 +159,18 @@ export default function BoostedListingsPage() {
       </div>
 
       {/* Analytics Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         {stats.map((s, idx) => (
           <div
             key={idx}
-            className={`group bg-gradient-to-br ${s.bgGrad} border border-white/5 p-6 rounded-2xl transition-all duration-300 hover:scale-[1.02] hover:border-white/10 ${s.glow} flex items-center justify-between`}
+            className={`group bg-surface border border-white/5 p-4 sm:p-6 rounded-xl transition-colors duration-300 hover:border-white/10 flex items-center justify-between`}
           >
             <div className="space-y-2">
-              <p className="text-zinc-500 text-xs font-bold uppercase tracking-wider">{s.name}</p>
-              <h3 className="text-2xl font-bold text-white tracking-tight">{s.value}</h3>
+              <p className="text-zinc-500 text-xs font-semibold capitalize">{s.name}</p>
+              <h3 className="text-2xl font-semibold text-white tracking-tight">{s.value}</h3>
             </div>
-            <div className={`w-12 h-12 rounded-xl bg-black/40 border ${s.color} flex items-center justify-center`}>
-              <s.icon size={22} />
+            <div className={`w-10 h-10 rounded-lg bg-well border border-white/[0.06] text-zinc-400 flex items-center justify-center shrink-0`}>
+              <s.icon size={18} />
             </div>
           </div>
         ))}
@@ -185,7 +185,7 @@ export default function BoostedListingsPage() {
             placeholder="Search by boost ID, listing title, or seller name..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-[#111111] border border-white/5 rounded-xl py-3 pl-12 pr-4 text-zinc-300 focus:outline-none focus:border-[#155DFC] transition-colors"
+            className="w-full bg-surface border border-white/5 rounded-xl py-3 pl-12 pr-4 text-zinc-300 focus:outline-none focus:border-accent transition-colors"
           />
         </div>
 
@@ -193,16 +193,16 @@ export default function BoostedListingsPage() {
         <div className="relative">
           <button
             onClick={() => setIsFilterOpen(!isFilterOpen)}
-            className={`flex items-center gap-2 bg-[#111111] border px-4 py-3 rounded-xl text-zinc-300 hover:bg-white/5 transition-colors cursor-pointer ${
+            className={`flex items-center gap-2 bg-surface border px-4 py-3 rounded-xl text-zinc-300 hover:bg-white/5 transition-colors cursor-pointer ${
               isFilterOpen || levelFilter !== "All" || statusFilter !== "All"
-                ? "border-[#155DFC] text-white"
+                ? "border-accent text-white"
                 : "border-white/5"
             }`}
           >
             <Filter size={18} />
             <span className="font-medium">Filter</span>
             {(levelFilter !== "All" || statusFilter !== "All") && (
-              <span className="w-2 h-2 rounded-full bg-[#155DFC]" />
+              <span className="w-2 h-2 rounded-full bg-accent" />
             )}
           </button>
 
@@ -211,15 +211,15 @@ export default function BoostedListingsPage() {
               {/* Overlay to close popover */}
               <div className="fixed inset-0 z-40" onClick={() => setIsFilterOpen(false)} />
               
-              <div className="absolute right-0 mt-2 w-64 bg-[#111111]/95 border border-white/10 rounded-2xl p-5 shadow-2xl z-50 space-y-4 animate-in fade-in slide-in-from-top-2 duration-150 backdrop-blur-md">
+              <div className="absolute right-0 mt-2 w-64 bg-surface border border-white/10 rounded-xl p-5 shadow-2xl z-50 space-y-4 animate-in fade-in slide-in-from-top-2 duration-150 backdrop-blur-md">
                 <div className="flex justify-between items-center pb-2 border-b border-white/5">
-                  <span className="text-xs font-bold text-white uppercase tracking-wider">Filters</span>
+                  <span className="text-xs font-semibold text-white capitalize">Filters</span>
                   <button
                     onClick={() => {
                       setLevelFilter("All");
                       setStatusFilter("All");
                     }}
-                    className="text-[10px] text-[#155DFC] hover:underline font-bold"
+                    className="text-[11px] text-accent-fg hover:underline font-semibold"
                   >
                     Clear All
                   </button>
@@ -227,16 +227,16 @@ export default function BoostedListingsPage() {
 
                 {/* Level Filter Pills */}
                 <div className="space-y-2">
-                  <label className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider block">Level</label>
+                  <label className="text-[11px] text-zinc-500 font-semibold capitalize block">Level</label>
                   <div className="flex flex-wrap gap-1.5">
                     {["All", "Premium", "Standard"].map((level) => (
                       <button
                         key={level}
                         onClick={() => setLevelFilter(level)}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                        className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                           levelFilter === level
-                            ? "bg-[#155DFC] text-white shadow-lg shadow-[#155DFC]/20"
-                            : "bg-black/40 text-zinc-400 hover:text-white border border-white/5"
+                            ? "bg-accent text-white"
+                            : "bg-well text-zinc-400 hover:text-white border border-white/5"
                         }`}
                       >
                         {level}
@@ -247,16 +247,16 @@ export default function BoostedListingsPage() {
 
                 {/* Status Filter Pills */}
                 <div className="space-y-2">
-                  <label className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider block">Status</label>
+                  <label className="text-[11px] text-zinc-500 font-semibold capitalize block">Status</label>
                   <div className="flex flex-wrap gap-1.5">
                     {["All", "Active", "Pending"].map((status) => (
                       <button
                         key={status}
                         onClick={() => setStatusFilter(status)}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                        className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                           statusFilter === status
-                            ? "bg-[#155DFC] text-white shadow-lg shadow-[#155DFC]/20"
-                            : "bg-black/40 text-zinc-400 hover:text-white border border-white/5"
+                            ? "bg-accent text-white"
+                            : "bg-well text-zinc-400 hover:text-white border border-white/5"
                         }`}
                       >
                         {status}
@@ -271,11 +271,11 @@ export default function BoostedListingsPage() {
       </div>
 
       {/* Table Container */}
-      <div className="bg-[#111111] border border-white/5 rounded-2xl overflow-hidden shadow-2xl">
+      <div className="bg-surface border border-white/5 rounded-xl overflow-hidden shadow-2xl">
         <div className="overflow-x-auto">
-          <table className="w-full text-left">
+          <table className="w-full min-w-[720px] whitespace-nowrap text-left">
             <thead>
-              <tr className="border-b border-white/5 text-zinc-500 text-sm uppercase tracking-wider">
+              <tr className="border-b border-white/5 text-zinc-500 text-sm capitalize">
                 <th className="px-6 py-4 font-medium text-xs">Boost ID</th>
                 <th className="px-6 py-4 font-medium text-xs">Listing Name</th>
                 <th className="px-6 py-4 font-medium text-xs">Seller</th>
@@ -304,7 +304,7 @@ export default function BoostedListingsPage() {
                         onClick={() => setSelectedBoost(item)}
                         className="flex items-center gap-2 group/title cursor-pointer"
                       >
-                        <span className="font-semibold text-zinc-200 truncate max-w-[200px] group-hover/title:text-[#155DFC] transition-colors">{item.name}</span>
+                        <span className="font-semibold text-zinc-200 truncate max-w-[200px] group-hover/title:text-accent-fg transition-colors">{item.name}</span>
                         <ArrowUpRight size={12} className="text-zinc-600 group-hover/title:text-white transition-colors" />
                       </div>
                     </td>
@@ -313,10 +313,10 @@ export default function BoostedListingsPage() {
                     </td>
                     <td className="px-6 py-4">
                       <span 
-                        className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border ${
+                        className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-semibold capitalize border ${
                           item.level === 'Premium' 
                             ? 'bg-amber-500/10 text-amber-400 border-amber-500/20' 
-                            : 'bg-blue-500/10 text-blue-400 border-blue-500/20'
+                            : 'bg-accent/10 text-accent-fg border-accent/20'
                         }`}
                       >
                         {item.level === 'Premium' && <Star size={10} className="fill-amber-400" />}
@@ -331,10 +331,10 @@ export default function BoostedListingsPage() {
                         <div key={i}>{date}</div>
                       ))}
                     </td>
-                    <td className="px-6 py-4 text-right font-bold text-white">
+                    <td className="px-6 py-4 text-right font-semibold text-white">
                       {item.impressions}
                     </td>
-                    <td className="px-6 py-4 text-right font-bold text-[#10b981] text-lg">
+                    <td className="px-6 py-4 text-right font-semibold text-[#10b981] text-lg">
                       {item.fee}
                     </td>
                     <td className="px-6 py-4 text-center">
@@ -352,14 +352,14 @@ export default function BoostedListingsPage() {
                       <div className="flex justify-center gap-2">
                         <button 
                           onClick={() => handleVerifyBoost(item)}
-                          className="p-2 bg-black/40 hover:bg-blue-500/20 border border-white/5 hover:border-blue-500/30 text-zinc-400 hover:text-blue-400 rounded-xl transition-all cursor-pointer"
+                          className="p-2 bg-well hover:bg-accent-hover/20 border border-white/5 hover:border-accent/30 text-zinc-400 hover:text-zinc-100 rounded-xl transition-colors cursor-pointer"
                           title="Verify Boost Status"
                         >
                           <CheckCircle2 size={16} />
                         </button>
                         <button 
                           onClick={() => handleRevokeBoost(item)}
-                          className="p-2 bg-black/40 hover:bg-red-500/20 border border-white/5 hover:border-red-500/30 text-zinc-400 hover:text-red-500 rounded-xl transition-all cursor-pointer"
+                          className="p-2 bg-well hover:bg-red-500/20 border border-white/5 hover:border-red-500/30 text-zinc-400 hover:text-red-500 rounded-xl transition-colors cursor-pointer"
                           title="Revoke/Cancel Boost"
                         >
                           <X size={16} />
@@ -393,11 +393,11 @@ export default function BoostedListingsPage() {
             onClick={() => setSelectedBoost(null)}
           />
 
-          <div className="relative w-full max-w-lg bg-[#111111] border border-white/10 rounded-3xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-            <div className="p-8 space-y-6">
+          <div className="relative w-full max-w-lg bg-surface border border-white/10 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div className="p-5 sm:p-8 space-y-6">
               <div className="flex justify-between items-start">
                 <div>
-                  <h2 className="text-2xl font-bold text-white">Promotion Details</h2>
+                  <h2 className="text-2xl font-semibold text-white">Promotion Details</h2>
                   <p className="text-zinc-500 text-sm mt-1">Stripe-backed listing marketing audit</p>
                 </div>
                 <span
@@ -412,7 +412,7 @@ export default function BoostedListingsPage() {
               </div>
 
               {/* Product Card Row */}
-              <div className="flex gap-4 p-4 bg-black/40 border border-white/5 rounded-2xl items-center">
+              <div className="flex gap-4 p-4 bg-well border border-white/5 rounded-xl items-center">
                 {selectedBoost.image ? (
                   <img
                     src={selectedBoost.image}
@@ -425,10 +425,10 @@ export default function BoostedListingsPage() {
                   </div>
                 )}
                 <div className="min-w-0 flex-1">
-                  <h4 className="text-white font-bold text-base truncate">{selectedBoost.name}</h4>
+                  <h4 className="text-white font-semibold text-base truncate">{selectedBoost.name}</h4>
                   <p className="text-zinc-500 text-xs mt-0.5">Seller: {selectedBoost.seller}</p>
                   {selectedBoost.price !== undefined && selectedBoost.price > 0 && (
-                    <p className="text-emerald-400 font-bold text-sm mt-1">
+                    <p className="text-emerald-400 font-semibold text-sm mt-1">
                       Est. Value: ${selectedBoost.price.toLocaleString()}
                     </p>
                   )}
@@ -437,25 +437,25 @@ export default function BoostedListingsPage() {
 
               {/* Promotion Stats Grid */}
               <div className="grid grid-cols-2 gap-4">
-                <div className="p-4 bg-white/[0.02] border border-white/5 rounded-2xl space-y-1">
-                  <span className="text-xs text-zinc-500 uppercase tracking-wider font-semibold block">Boost ID</span>
+                <div className="p-4 bg-white/[0.02] border border-white/5 rounded-xl space-y-1">
+                  <span className="text-xs text-zinc-500 capitalize font-semibold block">Boost ID</span>
                   <span className="text-sm font-mono text-zinc-300 block">{selectedBoost.id}</span>
                 </div>
-                <div className="p-4 bg-white/[0.02] border border-white/5 rounded-2xl space-y-1">
-                  <span className="text-xs text-zinc-500 uppercase tracking-wider font-semibold block">Promotion Fee</span>
-                  <span className="text-sm font-bold text-[#10b981] block text-lg">{selectedBoost.fee}</span>
+                <div className="p-4 bg-white/[0.02] border border-white/5 rounded-xl space-y-1">
+                  <span className="text-xs text-zinc-500 capitalize font-semibold block">Promotion Fee</span>
+                  <span className="text-sm font-semibold text-[#10b981] block text-lg">{selectedBoost.fee}</span>
                 </div>
-                <div className="p-4 bg-white/[0.02] border border-white/5 rounded-2xl space-y-1">
-                  <span className="text-xs text-zinc-500 uppercase tracking-wider font-semibold block">Impressions Count</span>
-                  <span className="text-sm font-bold text-white block text-lg">{selectedBoost.impressions}</span>
+                <div className="p-4 bg-white/[0.02] border border-white/5 rounded-xl space-y-1">
+                  <span className="text-xs text-zinc-500 capitalize font-semibold block">Impressions Count</span>
+                  <span className="text-sm font-semibold text-white block text-lg">{selectedBoost.impressions}</span>
                 </div>
-                <div className="p-4 bg-white/[0.02] border border-white/5 rounded-2xl space-y-1">
-                  <span className="text-xs text-zinc-500 uppercase tracking-wider font-semibold block">Boost Level</span>
+                <div className="p-4 bg-white/[0.02] border border-white/5 rounded-xl space-y-1">
+                  <span className="text-xs text-zinc-500 capitalize font-semibold block">Boost Level</span>
                   <span
-                    className={`inline-flex items-center gap-1 px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border mt-1 ${
+                    className={`inline-flex items-center gap-1 px-3 py-0.5 rounded-full text-[11px] font-semibold capitalize border mt-1 ${
                       selectedBoost.level === 'Premium' 
                         ? 'bg-amber-500/10 text-amber-400 border-amber-500/20' 
-                        : 'bg-blue-500/10 text-blue-400 border-blue-500/20'
+                        : 'bg-accent/10 text-accent-fg border-accent/20'
                     }`}
                   >
                     {selectedBoost.level === 'Premium' && <Star size={8} className="fill-amber-400" />}
@@ -465,8 +465,8 @@ export default function BoostedListingsPage() {
               </div>
 
               {/* Promotion Schedule Timeline */}
-              <div className="p-4 bg-white/[0.02] border border-white/5 rounded-2xl space-y-2">
-                <span className="text-xs text-zinc-500 uppercase tracking-wider font-semibold block">Promotion Period ({selectedBoost.duration})</span>
+              <div className="p-4 bg-white/[0.02] border border-white/5 rounded-xl space-y-2">
+                <span className="text-xs text-zinc-500 capitalize font-semibold block">Promotion Period ({selectedBoost.duration})</span>
                 <div className="text-sm text-zinc-300 font-medium leading-relaxed">
                   {selectedBoost.period.split(' to ').join(' ➔ ')}
                 </div>
@@ -480,13 +480,13 @@ export default function BoostedListingsPage() {
                     setSelectedBoost(null);
                     handleRevokeBoost(tempItem);
                   }}
-                  className="px-5 py-2.5 bg-red-600/10 hover:bg-red-600 border border-red-500/20 hover:border-red-500/30 text-red-500 hover:text-white rounded-xl text-sm font-bold transition-all active:scale-95 cursor-pointer"
+                  className="px-5 py-2.5 bg-red-600/10 hover:bg-red-600 border border-red-500/20 hover:border-red-500/30 text-red-500 hover:text-white rounded-xl text-sm font-semibold transition-colors active:scale-95 cursor-pointer"
                 >
                   Revoke Promotion
                 </button>
                 <button
                   onClick={() => setSelectedBoost(null)}
-                  className="px-6 py-2.5 bg-zinc-900 hover:bg-zinc-800 border border-white/5 text-zinc-300 rounded-xl text-sm font-bold transition-all active:scale-95 cursor-pointer"
+                  className="px-6 py-2.5 bg-zinc-900 hover:bg-zinc-800 border border-white/5 text-zinc-300 rounded-xl text-sm font-semibold transition-colors active:scale-95 cursor-pointer"
                 >
                   Close Overview
                 </button>

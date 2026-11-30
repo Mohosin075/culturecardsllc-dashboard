@@ -23,7 +23,7 @@ export default function ErrorState({ message, onRetry }: ErrorStateProps) {
       {onRetry && (
         <button
           onClick={onRetry}
-          className="flex items-center gap-2 bg-[#155DFC] hover:bg-blue-600 text-white px-5 py-2.5 rounded-xl font-medium transition-all active:scale-95"
+          className="flex items-center gap-2 bg-accent hover:bg-accent-hover text-white px-5 py-2.5 rounded-xl font-medium transition-colors active:scale-95"
         >
           <RefreshCw size={16} />
           Retry

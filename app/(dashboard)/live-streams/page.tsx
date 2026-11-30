@@ -113,7 +113,7 @@ export default function LiveStreamsPage() {
   if (loading && !isInitialLoaded) {
     return (
       <div className="flex h-[80vh] items-center justify-center">
-        <Loader2 className="animate-spin text-[#155DFC]" size={40} />
+        <Loader2 className="animate-spin text-accent-fg" size={40} />
       </div>
     );
   }
@@ -122,13 +122,13 @@ export default function LiveStreamsPage() {
   }
 
   return (
-    <div className="space-y-8 pb-12">
+    <div className="space-y-6 sm:space-y-8 pb-12">
       <div>
-        <h1 className="text-3xl font-semibold text-white">Live Auctions</h1>
+        <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight">Live Auctions</h1>
         {liveStreams.length > 0 && (
           <div className="flex items-center gap-2 mt-4 text-red-500">
-            <Radio size={20} className="animate-pulse" />
-            <span className="font-bold uppercase tracking-widest text-xs">Currently Live ({filteredLiveStreams.length})</span>
+            <Radio size={20} />
+            <span className="font-semibold capitalize text-xs">Currently Live ({filteredLiveStreams.length})</span>
           </div>
         )}
       </div>
@@ -142,7 +142,7 @@ export default function LiveStreamsPage() {
             placeholder="Search streams by title or seller..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-[#111111] border border-white/5 rounded-xl py-3 pl-12 pr-4 text-zinc-300 focus:outline-none focus:border-[#155DFC] transition-colors"
+            className="w-full bg-surface border border-white/5 rounded-xl py-3 pl-12 pr-4 text-zinc-300 focus:outline-none focus:border-accent transition-colors"
           />
         </div>
 
@@ -150,16 +150,16 @@ export default function LiveStreamsPage() {
         <div className="relative">
           <button
             onClick={() => setIsFilterOpen(!isFilterOpen)}
-            className={`flex items-center gap-2 bg-[#111111] border px-4 py-3 rounded-xl text-zinc-300 hover:bg-white/5 transition-colors cursor-pointer ${
+            className={`flex items-center gap-2 bg-surface border px-4 py-3 rounded-xl text-zinc-300 hover:bg-white/5 transition-colors cursor-pointer ${
               isFilterOpen || categoryFilter !== "All"
-                ? "border-[#155DFC] text-white"
+                ? "border-accent text-white"
                 : "border-white/5"
             }`}
           >
             <Filter size={18} />
             <span className="font-medium">Filter</span>
             {categoryFilter !== "All" && (
-              <span className="w-2 h-2 rounded-full bg-[#155DFC]" />
+              <span className="w-2 h-2 rounded-full bg-accent" />
             )}
           </button>
 
@@ -168,14 +168,14 @@ export default function LiveStreamsPage() {
               {/* Overlay to close popover */}
               <div className="fixed inset-0 z-40" onClick={() => setIsFilterOpen(false)} />
               
-              <div className="absolute right-0 mt-2 w-64 bg-[#111111]/95 border border-white/10 rounded-2xl p-5 shadow-2xl z-50 space-y-4 animate-in fade-in slide-in-from-top-2 duration-150 backdrop-blur-md">
+              <div className="absolute right-0 mt-2 w-64 bg-surface border border-white/10 rounded-xl p-5 shadow-2xl z-50 space-y-4 animate-in fade-in slide-in-from-top-2 duration-150 backdrop-blur-md">
                 <div className="flex justify-between items-center pb-2 border-b border-white/5">
-                  <span className="text-xs font-bold text-white uppercase tracking-wider">Filters</span>
+                  <span className="text-xs font-semibold text-white capitalize">Filters</span>
                   <button
                     onClick={() => {
                       setCategoryFilter("All");
                     }}
-                    className="text-[10px] text-[#155DFC] hover:underline font-bold"
+                    className="text-[11px] text-accent-fg hover:underline font-semibold"
                   >
                     Clear All
                   </button>
@@ -183,16 +183,16 @@ export default function LiveStreamsPage() {
 
                 {/* Category Filter Pills */}
                 <div className="space-y-2">
-                  <label className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider block">Category</label>
+                  <label className="text-[11px] text-zinc-500 font-semibold capitalize block">Category</label>
                   <div className="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto pr-1">
                     {categoryFilterOptions.map((cat) => (
                       <button
                         key={cat}
                         onClick={() => setCategoryFilter(cat)}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                        className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                           categoryFilter.toLowerCase() === cat.toLowerCase()
-                            ? "bg-[#155DFC] text-white shadow-lg shadow-[#155DFC]/20"
-                            : "bg-black/40 text-zinc-400 hover:text-white border border-white/5"
+                            ? "bg-accent text-white"
+                            : "bg-well text-zinc-400 hover:text-white border border-white/5"
                         }`}
                       >
                         {cat}
@@ -208,12 +208,12 @@ export default function LiveStreamsPage() {
 
       {/* Currently Live Grid */}
       {filteredLiveStreams.length === 0 ? (
-        <div className="flex flex-col items-center justify-center p-16 bg-[#111111] border border-white/5 rounded-3xl text-center space-y-4 max-w-xl mx-auto animate-in fade-in zoom-in-95 duration-200">
-          <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center text-zinc-400 border border-white/10 shadow-inner">
+        <div className="flex flex-col items-center justify-center p-16 bg-surface border border-white/5 rounded-2xl text-center space-y-4 max-w-xl mx-auto animate-in fade-in zoom-in-95 duration-200">
+          <div className="w-16 h-16 rounded-xl bg-white/5 flex items-center justify-center text-zinc-400 border border-white/10 shadow-inner">
             <Radio size={28} className="text-zinc-500" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-xl font-bold text-white">
+            <h3 className="text-xl font-semibold text-white">
               {liveStreams.length > 0 ? "No Matching Streams" : "No Live Auctions"}
             </h3>
             <p className="text-zinc-500 text-sm max-w-sm">
@@ -224,17 +224,17 @@ export default function LiveStreamsPage() {
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {filteredLiveStreams.map((stream: LiveStream) => (
-            <div key={stream.id} className="bg-[#111111] border border-white/5 rounded-2xl overflow-hidden group">
+            <div key={stream.id} className="bg-surface border border-white/5 rounded-xl overflow-hidden group">
               {/* Thumbnail Placeholder */}
-              <div className={`aspect-video w-full relative ${stream.thumbnail ?? 'bg-gradient-to-br from-indigo-900 to-blue-900'} flex items-center justify-center`}>
+              <div className={`aspect-video w-full relative ${stream.thumbnail ?? 'bg-raised'} flex items-center justify-center`}>
                 <Radio size={48} className="text-white/20 group-hover:scale-110 transition-transform duration-500" />
-                <div className="absolute top-3 left-3 bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded flex items-center gap-1 uppercase">
+                <div className="absolute top-3 left-3 bg-red-600 text-white text-[11px] font-semibold px-2 py-1 rounded flex items-center gap-1 capitalize">
                   <div className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
                   Live
                 </div>
-                <div className="absolute top-3 right-3 bg-black/60 backdrop-blur-md text-white text-[10px] font-bold px-2 py-1 rounded flex items-center gap-1">
+                <div className="absolute top-3 right-3 bg-black/60 backdrop-blur-md text-white text-[11px] font-semibold px-2 py-1 rounded flex items-center gap-1">
                   <Users size={12} />
                   {stream.viewers}
                 </div>
@@ -243,7 +243,7 @@ export default function LiveStreamsPage() {
               {/* Content */}
               <div className="p-5 space-y-4">
                 <div>
-                  <h3 className="font-bold text-zinc-100 line-clamp-1 group-hover:text-[#155DFC] transition-colors">
+                  <h3 className="font-semibold text-zinc-100 line-clamp-1 group-hover:text-accent-fg transition-colors">
                     {stream.title}
                   </h3>
                   <div className="flex items-center gap-2 mt-1 text-zinc-500">
@@ -253,34 +253,34 @@ export default function LiveStreamsPage() {
                 </div>
 
                 <div className="flex items-center justify-between">
-                  <span className="bg-blue-500/10 text-blue-400 text-[10px] font-bold px-2 py-0.5 rounded border border-blue-500/20 uppercase">
+                  <span className="bg-accent/10 text-accent-fg text-[11px] font-semibold px-2 py-0.5 rounded border border-accent/20 capitalize">
                     {stream.category}
                   </span>
                   <div className="flex items-center gap-1 text-zinc-500">
                     <Clock size={12} />
-                    <span className="text-[10px]">{stream.duration}</span>
+                    <span className="text-[11px]">{stream.duration}</span>
                   </div>
                 </div>
 
                 <div className="flex gap-2">
                   <button
                     onClick={() => setSelectedLiveStream(stream)}
-                    className="flex-1 bg-[#155DFC] hover:bg-blue-600 text-white py-2 rounded-xl text-sm font-bold transition-all active:scale-95 cursor-pointer"
+                    className="flex-1 bg-accent hover:bg-accent-hover text-white py-2 rounded-xl text-sm font-semibold transition-colors active:scale-95 cursor-pointer"
                   >
                     View Stream
                   </button>
                   <button
                     onClick={() => setOverviewStream(stream)}
-                    className="px-3 bg-black/40 hover:bg-white/10 text-zinc-300 border border-white/5 rounded-xl text-sm font-bold transition-all active:scale-95 cursor-pointer"
+                    className="px-3 bg-well hover:bg-white/10 text-zinc-300 border border-white/5 rounded-xl text-sm font-semibold transition-colors active:scale-95 cursor-pointer"
                   >
                     Details
                   </button>
                   <button
                     onClick={() => handleReportStream(stream.id)}
-                    className={`p-2 rounded-xl transition-all cursor-pointer border ${
+                    className={`p-2 rounded-xl transition-colors cursor-pointer border ${
                       reportedStreams.includes(stream.id)
                         ? "bg-red-500/20 text-red-500 border-red-500/30"
-                        : "bg-black/40 text-zinc-400 hover:text-red-500 hover:bg-red-500/10 border-white/5 hover:border-red-500/20"
+                        : "bg-well text-zinc-400 hover:text-red-500 hover:bg-red-500/10 border-white/5 hover:border-red-500/20"
                     }`}
                     title="Report Live Stream"
                   >
@@ -288,10 +288,10 @@ export default function LiveStreamsPage() {
                   </button>
                   <button
                     onClick={() => handleToggleFavorite(stream.id)}
-                    className={`p-2 rounded-xl transition-all cursor-pointer border ${
+                    className={`p-2 rounded-xl transition-colors cursor-pointer border ${
                       favoritedStreams.includes(stream.id)
                         ? "bg-yellow-500/20 text-yellow-500 border-yellow-500/30"
-                        : "bg-black/40 text-zinc-400 hover:text-yellow-500 hover:bg-yellow-500/10 border-white/5 hover:border-yellow-500/20"
+                        : "bg-well text-zinc-400 hover:text-yellow-500 hover:bg-yellow-500/10 border-white/5 hover:border-yellow-500/20"
                     }`}
                     title="Favorite Live Stream"
                   >
@@ -306,18 +306,18 @@ export default function LiveStreamsPage() {
 
       {/* Scheduled Streams */}
       <div className="space-y-6">
-        <div className="flex items-center gap-2 text-blue-500">
+        <div className="flex items-center gap-2 text-accent-fg">
           <Calendar size={20} />
-          <h2 className="text-xl font-bold uppercase tracking-widest text-xs">Scheduled Streams</h2>
+          <h2 className="text-xl font-semibold capitalize text-xs">Scheduled Streams</h2>
         </div>
 
         {filteredScheduledStreams.length === 0 ? (
-          <div className="flex flex-col items-center justify-center p-12 bg-[#111111] border border-white/5 rounded-3xl text-center space-y-4 max-w-xl mx-auto animate-in fade-in zoom-in-95 duration-200">
-            <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center text-zinc-400 border border-white/10 shadow-inner">
+          <div className="flex flex-col items-center justify-center p-12 bg-surface border border-white/5 rounded-2xl text-center space-y-4 max-w-xl mx-auto animate-in fade-in zoom-in-95 duration-200">
+            <div className="w-16 h-16 rounded-xl bg-white/5 flex items-center justify-center text-zinc-400 border border-white/10 shadow-inner">
               <Calendar size={28} className="text-zinc-500" />
             </div>
             <div className="space-y-1">
-              <h3 className="text-xl font-bold text-white">
+              <h3 className="text-xl font-semibold text-white">
                 {scheduledStreams.length > 0 ? "No Matching Streams" : "No Scheduled Streams"}
               </h3>
               <p className="text-zinc-500 text-sm max-w-sm">
@@ -328,11 +328,11 @@ export default function LiveStreamsPage() {
             </div>
           </div>
         ) : (
-          <div className="bg-[#111111] border border-white/5 rounded-2xl overflow-hidden">
+          <div className="bg-surface border border-white/5 rounded-xl overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full text-left">
+              <table className="w-full min-w-[720px] whitespace-nowrap text-left">
                 <thead>
-                  <tr className="border-b border-white/5 text-zinc-500 text-xs uppercase tracking-wider">
+                  <tr className="border-b border-white/5 text-zinc-500 text-xs capitalize">
                     <th className="px-6 py-4 font-medium">Stream ID</th>
                     <th className="px-6 py-4 font-medium">Title</th>
                     <th className="px-6 py-4 font-medium">Seller</th>
@@ -352,7 +352,7 @@ export default function LiveStreamsPage() {
                         {stream.seller}
                       </td>
                       <td className="px-6 py-4">
-                        <span className="bg-blue-500/10 text-blue-400 text-[10px] font-bold px-2 py-1 rounded border border-blue-500/20 uppercase">
+                        <span className="bg-accent/10 text-accent-fg text-[11px] font-semibold px-2 py-1 rounded border border-accent/20 capitalize">
                           {stream.category}
                         </span>
                       </td>
@@ -363,13 +363,13 @@ export default function LiveStreamsPage() {
                         <div className="flex gap-2">
                           <button
                             onClick={() => setSelectedStream(stream)}
-                            className="bg-[#155DFC]/10 hover:bg-[#155DFC] text-[#155DFC] hover:text-white px-4 py-1.5 rounded-lg text-xs font-bold transition-all border border-[#155DFC]/20 cursor-pointer"
+                            className="bg-accent/10 hover:bg-accent text-accent-fg hover:text-white px-4 py-1.5 rounded-lg text-xs font-semibold transition-colors border border-accent/20 cursor-pointer"
                           >
                             View Details
                           </button>
                           <button
                             onClick={() => handleCancelStream(stream.id)}
-                            className="bg-red-500/10 hover:bg-red-500 text-red-500 hover:text-white px-4 py-1.5 rounded-lg text-xs font-bold transition-all border border-red-500/20 cursor-pointer"
+                            className="bg-red-500/10 hover:bg-red-500 text-red-500 hover:text-white px-4 py-1.5 rounded-lg text-xs font-semibold transition-colors border border-red-500/20 cursor-pointer"
                           >
                             Cancel
                           </button>

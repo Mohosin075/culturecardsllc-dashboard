@@ -48,15 +48,15 @@ export default function PaymentsPage() {
       icon: DollarSign, 
       color: "text-emerald-400 border-emerald-500/20", 
       bgGrad: "from-emerald-500/10 to-teal-500/5",
-      glow: "hover:shadow-[0_0_30px_rgba(16,185,129,0.15)]",
+      glow: "",
     },
     { 
       name: "Platform Fees Earned", 
       value: formatCurrency(summary?.commissionEarned ?? 0), 
       icon: TrendingUp, 
-      color: "text-blue-400 border-blue-500/20", 
+      color: "text-accent-fg border-accent/20", 
       bgGrad: "from-blue-500/10 to-indigo-500/5",
-      glow: "hover:shadow-[0_0_30px_rgba(59,130,246,0.15)]",
+      glow: "",
     },
     { 
       name: "Pending Payouts", 
@@ -64,7 +64,7 @@ export default function PaymentsPage() {
       icon: Clock, 
       color: "text-amber-400 border-amber-500/20", 
       bgGrad: "from-amber-500/10 to-orange-500/5",
-      glow: "hover:shadow-[0_0_30px_rgba(245,158,11,0.15)]",
+      glow: "",
     },
     { 
       name: "Completed Payouts", 
@@ -72,7 +72,7 @@ export default function PaymentsPage() {
       icon: CheckCircle, 
       color: "text-purple-400 border-purple-500/20", 
       bgGrad: "from-purple-500/10 to-pink-500/5",
-      glow: "hover:shadow-[0_0_30px_rgba(168,85,247,0.15)]",
+      glow: "",
     },
   ];
 
@@ -173,7 +173,7 @@ export default function PaymentsPage() {
   if (loading && transactions.length === 0) {
     return (
       <div className="flex h-[80vh] items-center justify-center">
-        <Loader2 className="animate-spin text-[#155DFC]" size={40} />
+        <Loader2 className="animate-spin text-accent-fg" size={40} />
       </div>
     );
   }
@@ -182,13 +182,13 @@ export default function PaymentsPage() {
   }
 
   return (
-    <div className="space-y-8 pb-12 animate-in fade-in duration-300">
+    <div className="space-y-6 sm:space-y-8 pb-12 animate-in fade-in duration-300">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-white flex items-center gap-3">
+          <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight flex items-center gap-3">
             Payments & Revenue
-            {loading && <Loader2 className="animate-spin text-[#155DFC]" size={20} />}
+            {loading && <Loader2 className="animate-spin text-accent-fg" size={20} />}
           </h1>
           <p className="text-zinc-500 text-sm mt-1">
             Audit platform sales commissions, manage Stripe payment refunds, and track pending payout logs.
@@ -197,18 +197,18 @@ export default function PaymentsPage() {
       </div>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         {stats.map((stat, idx) => (
           <div
             key={idx}
-            className={`group bg-gradient-to-br ${stat.bgGrad} border border-white/5 p-6 rounded-2xl transition-all duration-300 hover:scale-[1.02] hover:border-white/10 ${stat.glow} flex items-center justify-between`}
+            className={`group bg-surface border border-white/5 p-4 sm:p-6 rounded-xl transition-colors duration-300 hover:border-white/10 flex items-center justify-between`}
           >
             <div className="space-y-2">
-              <p className="text-zinc-500 text-xs font-bold uppercase tracking-wider">{stat.name}</p>
-              <h3 className="text-2xl font-bold text-white tracking-tight">{stat.value}</h3>
+              <p className="text-zinc-500 text-xs font-semibold capitalize">{stat.name}</p>
+              <h3 className="text-2xl font-semibold text-white tracking-tight">{stat.value}</h3>
             </div>
-            <div className={`w-12 h-12 rounded-xl bg-black/40 border ${stat.color} flex items-center justify-center`}>
-              <stat.icon size={22} />
+            <div className={`w-10 h-10 rounded-lg bg-well border border-white/[0.06] text-zinc-400 flex items-center justify-center shrink-0`}>
+              <stat.icon size={18} />
             </div>
           </div>
         ))}
@@ -225,7 +225,7 @@ export default function PaymentsPage() {
               placeholder="Search transactions by ID, user, or gateway..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#111111] border border-white/5 rounded-xl py-3 pl-12 pr-4 text-zinc-300 focus:outline-none focus:border-[#155DFC] transition-colors"
+              className="w-full bg-surface border border-white/5 rounded-xl py-3 pl-12 pr-4 text-zinc-300 focus:outline-none focus:border-accent transition-colors"
             />
           </div>
 
@@ -233,16 +233,16 @@ export default function PaymentsPage() {
           <div className="relative">
             <button
               onClick={() => setIsFilterOpen(!isFilterOpen)}
-              className={`flex items-center gap-2 bg-[#111111] border px-4 py-3 rounded-xl text-zinc-300 hover:bg-white/5 transition-colors cursor-pointer ${
+              className={`flex items-center gap-2 bg-surface border px-4 py-3 rounded-xl text-zinc-300 hover:bg-white/5 transition-colors cursor-pointer ${
                 isFilterOpen || typeFilter !== "All" || statusFilter !== "All"
-                  ? "border-[#155DFC] text-white"
+                  ? "border-accent text-white"
                   : "border-white/5"
               }`}
             >
               <Filter size={18} />
               <span className="font-medium">Filter</span>
               {(typeFilter !== "All" || statusFilter !== "All") && (
-                <span className="w-2 h-2 rounded-full bg-[#155DFC]" />
+                <span className="w-2 h-2 rounded-full bg-accent" />
               )}
             </button>
 
@@ -251,15 +251,15 @@ export default function PaymentsPage() {
                 {/* Overlay to close popover */}
                 <div className="fixed inset-0 z-40" onClick={() => setIsFilterOpen(false)} />
                 
-                <div className="absolute right-0 mt-2 w-64 bg-[#111111]/95 border border-white/10 rounded-2xl p-5 shadow-2xl z-50 space-y-4 animate-in fade-in slide-in-from-top-2 duration-150 backdrop-blur-md">
+                <div className="absolute right-0 mt-2 w-64 bg-surface border border-white/10 rounded-xl p-5 shadow-2xl z-50 space-y-4 animate-in fade-in slide-in-from-top-2 duration-150 backdrop-blur-md">
                   <div className="flex justify-between items-center pb-2 border-b border-white/5">
-                    <span className="text-xs font-bold text-white uppercase tracking-wider">Filters</span>
+                    <span className="text-xs font-semibold text-white capitalize">Filters</span>
                     <button
                       onClick={() => {
                         setTypeFilter("All");
                         setStatusFilter("All");
                       }}
-                      className="text-[10px] text-[#155DFC] hover:underline font-bold"
+                      className="text-[11px] text-accent-fg hover:underline font-semibold"
                     >
                       Clear All
                     </button>
@@ -267,16 +267,16 @@ export default function PaymentsPage() {
 
                   {/* Transaction Type Pills */}
                   <div className="space-y-2">
-                    <label className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider block">Type</label>
+                    <label className="text-[11px] text-zinc-500 font-semibold capitalize block">Type</label>
                     <div className="flex flex-wrap gap-1.5">
                       {["All", "Purchase", "Escrow Charge", "Trade", "Boost"].map((t) => (
                         <button
                           key={t}
                           onClick={() => setTypeFilter(t)}
-                          className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                          className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                             typeFilter === t
-                              ? "bg-[#155DFC] text-white shadow-lg shadow-[#155DFC]/20"
-                              : "bg-black/40 text-zinc-400 hover:text-white border border-white/5"
+                              ? "bg-accent text-white"
+                              : "bg-well text-zinc-400 hover:text-white border border-white/5"
                           }`}
                         >
                           {t}
@@ -287,16 +287,16 @@ export default function PaymentsPage() {
 
                   {/* Status Pills */}
                   <div className="space-y-2">
-                    <label className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider block">Status</label>
+                    <label className="text-[11px] text-zinc-500 font-semibold capitalize block">Status</label>
                     <div className="flex flex-wrap gap-1.5">
                       {["All", "Completed", "Pending", "Failed", "Refunded"].map((status) => (
                         <button
                           key={status}
                           onClick={() => setStatusFilter(status)}
-                          className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                          className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                             statusFilter === status
-                              ? "bg-[#155DFC] text-white shadow-lg shadow-[#155DFC]/20"
-                              : "bg-black/40 text-zinc-400 hover:text-white border border-white/5"
+                              ? "bg-accent text-white"
+                              : "bg-well text-zinc-400 hover:text-white border border-white/5"
                           }`}
                         >
                           {status}
@@ -311,11 +311,11 @@ export default function PaymentsPage() {
         </div>
 
         {/* Table grid */}
-        <div className="bg-[#111111] border border-white/5 rounded-2xl overflow-hidden shadow-2xl">
+        <div className="bg-surface border border-white/5 rounded-xl overflow-hidden shadow-2xl">
           <div className="overflow-x-auto">
-            <table className="w-full text-left">
+            <table className="w-full min-w-[720px] whitespace-nowrap text-left">
               <thead>
-                <tr className="border-b border-white/5 text-zinc-500 text-sm uppercase tracking-wider">
+                <tr className="border-b border-white/5 text-zinc-500 text-sm capitalize">
                   <th className="px-6 py-4 font-medium text-xs">Transaction ID</th>
                   <th className="px-6 py-4 font-medium text-xs">User</th>
                   <th className="px-6 py-4 font-medium text-xs">Type</th>
@@ -342,7 +342,7 @@ export default function PaymentsPage() {
                         <td className="px-6 py-4 text-sm font-mono text-zinc-500">{tx.id}</td>
                         <td className="px-6 py-4">
                           <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-full bg-[#155DFC]/20 border border-[#155DFC]/30 flex items-center justify-center text-white text-xs font-bold">
+                            <div className="w-8 h-8 rounded-full bg-accent/20 border border-accent/30 flex items-center justify-center text-white text-xs font-semibold">
                               {tx.user?.charAt(0) || "U"}
                             </div>
                             <span className="font-semibold text-zinc-200">{tx.user}</span>
@@ -350,9 +350,9 @@ export default function PaymentsPage() {
                         </td>
                         <td className="px-6 py-4">
                           <span 
-                            className={`inline-flex px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border ${
+                            className={`inline-flex px-3 py-1 rounded-full text-[11px] font-semibold capitalize border ${
                               tx.type === 'Purchase' || tx.type === 'Escrow Charge'
-                                ? 'bg-blue-500/10 text-blue-500 border-blue-500/20' 
+                                ? 'bg-accent/10 text-accent-fg border-accent/20' 
                                 : tx.type === 'Trade'
                                 ? 'bg-purple-500/10 text-purple-500 border-purple-500/20'
                                 : 'bg-yellow-500/10 text-yellow-500 border-yellow-500/20'
@@ -361,7 +361,7 @@ export default function PaymentsPage() {
                             {tx.type}
                           </span>
                         </td>
-                        <td className="px-6 py-4 font-bold text-[#10b981] text-lg">
+                        <td className="px-6 py-4 font-semibold text-[#10b981] text-lg">
                           {typeof tx.amount === "number" ? formatCurrency(tx.amount) : tx.amount}
                         </td>
                         <td className="px-6 py-4 text-zinc-400 font-medium">
@@ -387,7 +387,7 @@ export default function PaymentsPage() {
                           <div className="flex justify-center gap-2">
                             <button
                               onClick={() => setSelectedInvoice(tx)}
-                              className="p-2 bg-black/40 hover:bg-blue-500/20 border border-white/5 hover:border-blue-500/30 text-zinc-400 hover:text-blue-400 rounded-xl transition-all cursor-pointer"
+                              className="p-2 bg-well hover:bg-accent-hover/20 border border-white/5 hover:border-accent/30 text-zinc-400 hover:text-zinc-100 rounded-xl transition-colors cursor-pointer"
                               title="Audit Invoice"
                             >
                               <FileText size={16} />
@@ -395,9 +395,9 @@ export default function PaymentsPage() {
                             <button
                               onClick={() => isRefundable && handleRefund(tx)}
                               disabled={!isRefundable}
-                              className={`p-2 rounded-xl border transition-all ${
+                              className={`p-2 rounded-xl border transition-colors ${
                                 isRefundable
-                                  ? "bg-black/40 hover:bg-red-500/20 border-white/5 hover:border-red-500/30 text-zinc-400 hover:text-red-500 cursor-pointer"
+                                  ? "bg-well hover:bg-red-500/20 border-white/5 hover:border-red-500/30 text-zinc-400 hover:text-red-500 cursor-pointer"
                                   : "bg-zinc-900 border-white/[0.02] text-zinc-700 cursor-not-allowed"
                               }`}
                               title={isRefundable ? "Issue Refund" : "Not Refundable"}
@@ -435,14 +435,14 @@ export default function PaymentsPage() {
             onClick={() => setSelectedInvoice(null)}
           />
 
-          <div className="relative w-full max-w-md bg-[#111111] border border-white/10 rounded-3xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-            <div className="p-8 space-y-6">
+          <div className="relative w-full max-w-md bg-surface border border-white/10 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div className="p-5 sm:p-8 space-y-6">
               {/* Receipt Header */}
               <div className="text-center pb-6 border-b border-white/5 space-y-2">
-                <div className="w-12 h-12 rounded-full bg-[#155DFC]/20 border border-[#155DFC]/30 flex items-center justify-center text-[#155DFC] mx-auto mb-2">
+                <div className="w-12 h-12 rounded-full bg-accent/20 border border-accent/30 flex items-center justify-center text-accent-fg mx-auto mb-2">
                   <DollarSign size={24} />
                 </div>
-                <h2 className="text-xl font-bold text-white uppercase tracking-wider">CultureCards Receipt</h2>
+                <h2 className="text-xl font-semibold text-white capitalize">CultureCards Receipt</h2>
                 <p className="text-zinc-500 text-xs font-medium">Stripe Payment Audit Reference</p>
               </div>
 
@@ -450,7 +450,7 @@ export default function PaymentsPage() {
               <div className="space-y-4">
                 <div className="flex justify-between items-center text-sm">
                   <span className="text-zinc-500">Transaction ID</span>
-                  <span className="font-mono text-zinc-300 font-bold">{selectedInvoice.id}</span>
+                  <span className="font-mono text-zinc-300 font-semibold">{selectedInvoice.id}</span>
                 </div>
                 <div className="flex justify-between items-center text-sm">
                   <span className="text-zinc-500">Customer User</span>
@@ -485,7 +485,7 @@ export default function PaymentsPage() {
               </div>
 
               {/* Price Calculation details */}
-              <div className="p-4 bg-black/40 border border-white/5 rounded-2xl space-y-3">
+              <div className="p-4 bg-well border border-white/5 rounded-xl space-y-3">
                 <div className="flex justify-between items-center text-sm">
                   <span className="text-zinc-500">Subtotal Amount</span>
                   <span className="text-zinc-300 font-semibold">
@@ -498,7 +498,7 @@ export default function PaymentsPage() {
                     {formatCurrency(typeof selectedInvoice.amount === "number" ? selectedInvoice.amount * 0.05 : parseFloat(String(selectedInvoice.amount).replace(/[^0-9.]/g, "")) * 0.05)}
                   </span>
                 </div>
-                <div className="flex justify-between items-center pt-3 border-t border-white/5 text-lg font-bold">
+                <div className="flex justify-between items-center pt-3 border-t border-white/5 text-lg font-semibold">
                   <span className="text-white">Total Captured</span>
                   <span className="text-[#10b981]">{formatCurrency(selectedInvoice.amount)}</span>
                 </div>
@@ -512,13 +512,13 @@ export default function PaymentsPage() {
                     setSelectedInvoice(null);
                     handleDownloadInvoice(tempItem);
                   }}
-                  className="flex-1 py-3 bg-[#155DFC] hover:bg-[#004ade] text-white rounded-xl text-sm font-bold transition-all active:scale-95 cursor-pointer text-center"
+                  className="flex-1 py-3 bg-accent hover:bg-accent-hover text-white rounded-xl text-sm font-semibold transition-colors active:scale-95 cursor-pointer text-center"
                 >
                   Download Receipt
                 </button>
                 <button
                   onClick={() => setSelectedInvoice(null)}
-                  className="px-6 py-3 bg-zinc-900 hover:bg-zinc-800 border border-white/5 text-zinc-300 rounded-xl text-sm font-bold transition-all active:scale-95 cursor-pointer"
+                  className="px-6 py-3 bg-zinc-900 hover:bg-zinc-800 border border-white/5 text-zinc-300 rounded-xl text-sm font-semibold transition-colors active:scale-95 cursor-pointer"
                 >
                   Close
                 </button>

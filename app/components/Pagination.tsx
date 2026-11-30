@@ -61,7 +61,7 @@ export default function Pagination({
   };
 
   return (
-    <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 border-t border-white/5 bg-black/40">
+    <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 border-t border-white/5 bg-well">
       {/* Items count summary */}
       <div className="text-sm text-zinc-500">
         Showing <span className="font-semibold text-zinc-300">{startItem}</span> to{" "}
@@ -70,7 +70,7 @@ export default function Pagination({
       </div>
 
       {/* Pagination controls */}
-      <div className="flex items-center gap-6">
+      <div className="flex items-center gap-4 sm:gap-6">
         {/* Rows per page selector */}
         <div className="flex items-center gap-2">
           <span className="text-xs text-zinc-500 font-medium">Rows per page:</span>
@@ -80,7 +80,7 @@ export default function Pagination({
               onRowsPerPageChange(Number(e.target.value));
               onPageChange(1); // Reset to page 1 on page size change
             }}
-            className="bg-[#111111] border border-white/10 rounded-xl px-2 py-1.5 text-xs font-semibold text-zinc-300 focus:outline-none focus:border-[#155DFC] cursor-pointer transition-colors"
+            className="bg-surface border border-white/10 rounded-xl px-2 py-1.5 text-xs font-semibold text-zinc-300 focus:outline-none focus:border-accent cursor-pointer transition-colors"
           >
             {[5, 10, 20, 50].map((size) => (
               <option key={size} value={size}>
@@ -95,7 +95,7 @@ export default function Pagination({
           <button
             onClick={() => onPageChange(currentPage - 1)}
             disabled={currentPage === 1}
-            className="p-2 bg-[#111111] hover:bg-white/5 border border-white/5 rounded-xl text-zinc-400 hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-zinc-400 cursor-pointer disabled:cursor-not-allowed transition-all duration-200"
+            className="p-2 bg-surface hover:bg-white/5 border border-white/5 rounded-xl text-zinc-400 hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-zinc-400 cursor-pointer disabled:cursor-not-allowed transition-colors duration-200"
             title="Previous Page"
           >
             <ChevronLeft size={16} />
@@ -115,10 +115,10 @@ export default function Pagination({
               <button
                 key={index}
                 onClick={() => onPageChange(Number(page))}
-                className={`w-9 h-9 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer ${
+                className={`w-9 h-9 rounded-xl text-xs font-semibold transition-colors duration-200 cursor-pointer ${
                   isCurrent
-                    ? "bg-[#155DFC] text-white shadow-lg shadow-[#155DFC]/20"
-                    : "bg-[#111111] hover:bg-white/5 border border-white/5 text-zinc-400 hover:text-white"
+                    ? "bg-accent text-white"
+                    : "bg-surface hover:bg-white/5 border border-white/5 text-zinc-400 hover:text-white"
                 }`}
               >
                 {page}
@@ -129,7 +129,7 @@ export default function Pagination({
           <button
             onClick={() => onPageChange(currentPage + 1)}
             disabled={currentPage === totalPages}
-            className="p-2 bg-[#111111] hover:bg-white/5 border border-white/5 rounded-xl text-zinc-400 hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-zinc-400 cursor-pointer disabled:cursor-not-allowed transition-all duration-200"
+            className="p-2 bg-surface hover:bg-white/5 border border-white/5 rounded-xl text-zinc-400 hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-zinc-400 cursor-pointer disabled:cursor-not-allowed transition-colors duration-200"
             title="Next Page"
           >
             <ChevronRight size={16} />

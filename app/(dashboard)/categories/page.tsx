@@ -60,7 +60,7 @@ const getIconForCategory = (name: string) => {
 // Generates translucent colors for icon background based on category index or ID
 const getIconColors = (index: number) => {
   const schemes = [
-    { bg: "bg-blue-500/10", border: "border-blue-500/20", text: "text-blue-400" },
+    { bg: "bg-accent/10", border: "border-accent/20", text: "text-accent-fg" },
     { bg: "bg-purple-500/10", border: "border-purple-500/20", text: "text-purple-400" },
     { bg: "bg-emerald-500/10", border: "border-emerald-500/20", text: "text-emerald-400" },
     { bg: "bg-amber-500/10", border: "border-amber-500/20", text: "text-amber-400" },
@@ -192,7 +192,7 @@ export default function CategoriesPage() {
         {/* Stats Summary Grid Skeleton */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[...Array(4)].map((_, i) => (
-            <div key={i} className="h-24 bg-zinc-900 border border-white/5 rounded-2xl"></div>
+            <div key={i} className="h-24 bg-zinc-900 border border-white/5 rounded-xl"></div>
           ))}
         </div>
 
@@ -200,9 +200,9 @@ export default function CategoriesPage() {
         <div className="h-12 bg-zinc-900 rounded-xl w-full"></div>
 
         {/* Grid List Skeleton */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
           {[...Array(4)].map((_, i) => (
-            <div key={i} className="h-40 bg-zinc-900 border border-white/5 rounded-2xl"></div>
+            <div key={i} className="h-40 bg-zinc-900 border border-white/5 rounded-xl"></div>
           ))}
         </div>
       </div>
@@ -214,11 +214,11 @@ export default function CategoriesPage() {
   }
 
   return (
-    <div className="space-y-8 pb-12">
+    <div className="space-y-6 sm:space-y-8 pb-12">
       {/* Header Section */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-white/5 pb-6">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight flex items-center gap-3">
+          <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight flex items-center gap-3">
             Categories Management
           </h1>
           <p className="text-zinc-500 text-sm mt-1.5 leading-relaxed">
@@ -227,7 +227,7 @@ export default function CategoriesPage() {
         </div>
         <button
           onClick={handleAddClick}
-          className="bg-[#155DFC] hover:bg-blue-600 active:scale-95 text-white px-5 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-blue-500/10 border border-blue-400/20 shrink-0 self-start sm:self-auto"
+          className="bg-accent hover:bg-accent-hover active:scale-95 text-white px-5 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer border border-accent/20 shrink-0 self-start sm:self-auto"
         >
           <Plus size={18} />
           Add Category
@@ -237,10 +237,10 @@ export default function CategoriesPage() {
       {/* Statistics Cards Summary Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Total Categories */}
-        <div className="bg-[#121214]/40 border border-white/5 rounded-2xl p-5 flex items-center justify-between">
+        <div className="bg-surface border border-white/5 rounded-xl p-5 flex items-center justify-between">
           <div className="space-y-1">
-            <span className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Total Categories</span>
-            <p className="text-2xl font-bold text-white font-mono">{totalCategoriesCount}</p>
+            <span className="text-xs font-semibold text-zinc-500 capitalize">Total Categories</span>
+            <p className="text-2xl font-semibold text-white font-mono">{totalCategoriesCount}</p>
           </div>
           <div className="w-10 h-10 rounded-xl bg-zinc-900 border border-white/5 flex items-center justify-center text-zinc-400">
             <Hash size={18} />
@@ -248,21 +248,21 @@ export default function CategoriesPage() {
         </div>
 
         {/* Card 2: Total Listings */}
-        <div className="bg-[#121214]/40 border border-white/5 rounded-2xl p-5 flex items-center justify-between">
+        <div className="bg-surface border border-white/5 rounded-xl p-5 flex items-center justify-between">
           <div className="space-y-1">
-            <span className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Total Listings</span>
-            <p className="text-2xl font-bold text-blue-400 font-mono">{totalListingsCount}</p>
+            <span className="text-xs font-semibold text-zinc-500 capitalize">Total Listings</span>
+            <p className="text-2xl font-semibold text-accent-fg font-mono">{totalListingsCount}</p>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+          <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent-fg">
             <Database size={18} />
           </div>
         </div>
 
         {/* Card 3: Popular Category */}
-        <div className="bg-[#121214]/40 border border-white/5 rounded-2xl p-5 flex items-center justify-between">
+        <div className="bg-surface border border-white/5 rounded-xl p-5 flex items-center justify-between">
           <div className="space-y-1 min-w-0 flex-1">
-            <span className="text-xs font-semibold text-zinc-500 uppercase tracking-wider block truncate">Popular Category</span>
-            <p className="text-sm font-bold text-emerald-400 truncate mt-1">
+            <span className="text-xs font-semibold text-zinc-500 capitalize block truncate">Popular Category</span>
+            <p className="text-sm font-semibold text-emerald-400 truncate mt-1">
               {topCategory ? `${topCategory.name} (${topCategory.count || 0})` : "N/A"}
             </p>
           </div>
@@ -272,10 +272,10 @@ export default function CategoriesPage() {
         </div>
 
         {/* Card 4: Unused Categories */}
-        <div className="bg-[#121214]/40 border border-white/5 rounded-2xl p-5 flex items-center justify-between">
+        <div className="bg-surface border border-white/5 rounded-xl p-5 flex items-center justify-between">
           <div className="space-y-1">
-            <span className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Unused Categories</span>
-            <p className="text-2xl font-bold text-red-400 font-mono">{unusedCategoriesCount}</p>
+            <span className="text-xs font-semibold text-zinc-500 capitalize">Unused Categories</span>
+            <p className="text-2xl font-semibold text-red-400 font-mono">{unusedCategoriesCount}</p>
           </div>
           <div className="w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400">
             <EyeOff size={18} />
@@ -293,22 +293,22 @@ export default function CategoriesPage() {
           placeholder="Search categories by name, keywords, description..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full bg-[#121214]/60 hover:bg-[#151518]/60 focus:bg-black/40 border border-white/5 focus:border-[#155DFC]/50 focus:outline-none transition-all py-3.5 pl-12 pr-4 rounded-xl text-sm text-zinc-200 placeholder-zinc-500 focus:ring-1 focus:ring-[#155DFC]/20 shadow-inner"
+          className="w-full bg-surface hover:bg-[#151518]/60 focus:bg-well border border-white/5 focus:border-accent/50 focus:outline-none transition-colors py-3.5 pl-12 pr-4 rounded-xl text-sm text-zinc-200 placeholder-zinc-500 focus:ring-1 focus:ring-accent/20 shadow-inner"
         />
       </div>
 
       {/* Categories Grid list */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
         {filteredCategories.length === 0 ? (
-          <div className="col-span-full relative overflow-hidden bg-[#121214]/20 border border-white/5 rounded-3xl p-16 text-center flex flex-col items-center justify-center space-y-5">
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl" />
+          <div className="col-span-full relative overflow-hidden bg-surface border border-white/5 rounded-2xl p-16 text-center flex flex-col items-center justify-center space-y-5">
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-accent/5 rounded-full blur-3xl" />
             
-            <div className="w-16 h-16 rounded-2xl bg-zinc-900 border border-white/5 flex items-center justify-center text-zinc-500 relative z-10">
+            <div className="w-16 h-16 rounded-xl bg-zinc-900 border border-white/5 flex items-center justify-center text-zinc-500 relative z-10">
               <Cards size={28} className="text-zinc-600" />
             </div>
             
             <div className="space-y-2 relative z-10">
-              <h3 className="text-lg font-bold text-zinc-200">No Categories Found</h3>
+              <h3 className="text-lg font-semibold text-zinc-200">No Categories Found</h3>
               <p className="text-sm text-zinc-500 max-w-sm mx-auto leading-relaxed">
                 {searchQuery 
                   ? `No categories match the search query "${searchQuery}".`
@@ -319,7 +319,7 @@ export default function CategoriesPage() {
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery("")}
-                className="relative z-10 text-xs text-blue-400 hover:text-blue-300 font-bold cursor-pointer"
+                className="relative z-10 text-xs text-accent-fg hover:text-zinc-100 font-semibold cursor-pointer"
               >
                 Clear Search Query
               </button>
@@ -333,7 +333,7 @@ export default function CategoriesPage() {
               return (
                 <div 
                   key={category.id} 
-                  className="group relative bg-[#121214]/40 hover:bg-[#161619]/40 border border-white/5 hover:border-white/12 rounded-2xl p-6 transition-all duration-300 flex flex-col justify-between hover:shadow-[0_4px_25px_-5px_rgba(0,0,0,0.4)]"
+                  className="group relative bg-surface hover:bg-[#161619]/40 border border-white/5 hover:border-white/12 rounded-xl p-4 sm:p-6 transition-colors duration-300 flex flex-col justify-between hover:shadow-[0_4px_25px_-5px_rgba(0,0,0,0.4)]"
                 >
                   <div className="space-y-4">
                     {/* Category Card Header */}
@@ -344,12 +344,12 @@ export default function CategoriesPage() {
                           <Icon size={22} />
                         </div>
                         <div className="min-w-0">
-                          <h2 className="text-lg font-bold text-zinc-100 group-hover:text-white transition-colors truncate">
+                          <h2 className="text-lg font-semibold text-zinc-100 group-hover:text-white transition-colors truncate">
                             {category.name}
                           </h2>
                           <div className="flex flex-wrap items-center gap-2 mt-1">
                             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-400 text-xs font-semibold">
-                              <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-accent" />
                               {category.count || 0} listings
                             </span>
                             {category.parentId && (
@@ -365,14 +365,14 @@ export default function CategoriesPage() {
                       <div className="flex gap-1.5 shrink-0 opacity-80 group-hover:opacity-100 transition-opacity">
                         <button
                           onClick={() => handleEditClick(category)}
-                          className="w-8 h-8 rounded-lg bg-zinc-900/60 hover:bg-blue-500/20 border border-white/5 hover:border-blue-500/30 text-zinc-400 hover:text-blue-400 flex items-center justify-center transition-all cursor-pointer active:scale-90"
+                          className="w-8 h-8 rounded-lg bg-zinc-900/60 hover:bg-accent-hover/20 border border-white/5 hover:border-accent/30 text-zinc-400 hover:text-zinc-100 flex items-center justify-center transition-colors cursor-pointer active:scale-90"
                           title="Edit Category"
                         >
                           <Edit2 size={13} />
                         </button>
                         <button
                           onClick={() => handleDeleteCategory(category.id)}
-                          className="w-8 h-8 rounded-lg bg-zinc-900/60 hover:bg-red-500/20 border border-white/5 hover:border-red-500/30 text-zinc-400 hover:text-red-400 flex items-center justify-center transition-all cursor-pointer active:scale-90"
+                          className="w-8 h-8 rounded-lg bg-zinc-900/60 hover:bg-red-500/20 border border-white/5 hover:border-red-500/30 text-zinc-400 hover:text-red-400 flex items-center justify-center transition-colors cursor-pointer active:scale-90"
                           title="Delete Category"
                         >
                           <Trash2 size={13} />
@@ -416,15 +416,15 @@ export default function CategoriesPage() {
             className="absolute inset-0 bg-black/75 backdrop-blur-sm transition-opacity duration-300 animate-in fade-in"
             onClick={() => !isSubmitting && setModalOpen(false)}
           />
-          <div className="relative w-full max-w-md bg-[#121215] border border-white/10 rounded-3xl shadow-2xl p-6 space-y-6 animate-in fade-in zoom-in-95 duration-200">
+          <div className="relative w-full max-w-md bg-raised border border-white/10 rounded-2xl shadow-2xl p-4 sm:p-6 space-y-6 animate-in fade-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between border-b border-white/5 pb-4">
-              <h3 className="text-xl font-bold text-white">
+              <h3 className="text-xl font-semibold text-white">
                 {modalMode === "add" ? (formData.parent ? "Create Subcategory" : "Create Category") : "Modify Category"}
               </h3>
               <button 
                 onClick={() => setModalOpen(false)}
                 disabled={isSubmitting}
-                className="w-8 h-8 rounded-lg bg-zinc-900 border border-white/5 hover:bg-zinc-800 text-zinc-400 hover:text-white transition-all flex items-center justify-center cursor-pointer disabled:opacity-50"
+                className="w-8 h-8 rounded-lg bg-zinc-900 border border-white/5 hover:bg-zinc-800 text-zinc-400 hover:text-white transition-colors flex items-center justify-center cursor-pointer disabled:opacity-50"
               >
                 <X size={16} />
               </button>
@@ -432,14 +432,14 @@ export default function CategoriesPage() {
             
             <form onSubmit={handleModalSubmit} className="space-y-5">
               <div className="space-y-2">
-                <label className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Category Name</label>
+                <label className="text-xs font-semibold text-zinc-400 capitalize">Category Name</label>
                 <input
                   type="text"
                   placeholder="e.g. Sports Memorabilia"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   disabled={isSubmitting || modalMode === "edit"}
-                  className="w-full bg-black/40 border border-white/10 rounded-xl py-3 px-4 text-zinc-200 focus:outline-none focus:border-[#155DFC] transition-colors focus:ring-1 focus:ring-[#155DFC]/20 disabled:opacity-50 text-sm font-medium"
+                  className="w-full bg-well border border-white/10 rounded-xl py-3 px-4 text-zinc-200 focus:outline-none focus:border-accent transition-colors focus:ring-1 focus:ring-accent/20 disabled:opacity-50 text-sm font-medium"
                   autoFocus
                 />
                 {modalMode === "edit" && (
@@ -450,12 +450,12 @@ export default function CategoriesPage() {
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Parent Category</label>
+                <label className="text-xs font-semibold text-zinc-400 capitalize">Parent Category</label>
                 <select
                   value={formData.parent}
                   onChange={(e) => setFormData({ ...formData, parent: e.target.value })}
                   disabled={isSubmitting || modalMode === "edit"}
-                  className="w-full bg-black/40 border border-white/10 rounded-xl py-3 px-4 text-zinc-200 focus:outline-none focus:border-[#155DFC] transition-colors disabled:opacity-50 text-sm font-medium"
+                  className="w-full bg-well border border-white/10 rounded-xl py-3 px-4 text-zinc-200 focus:outline-none focus:border-accent transition-colors disabled:opacity-50 text-sm font-medium"
                 >
                   <option value="">None (top-level category)</option>
                   {topLevel
@@ -474,14 +474,14 @@ export default function CategoriesPage() {
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Category Description</label>
+                <label className="text-xs font-semibold text-zinc-400 capitalize">Category Description</label>
                 <textarea
                   placeholder="Provide a description explaining what product types belong to this category..."
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   disabled={isSubmitting}
                   rows={4}
-                  className="w-full bg-black/40 border border-white/10 rounded-xl py-3 px-4 text-zinc-200 focus:outline-none focus:border-[#155DFC] transition-colors resize-none disabled:opacity-50 text-sm font-medium leading-relaxed"
+                  className="w-full bg-well border border-white/10 rounded-xl py-3 px-4 text-zinc-200 focus:outline-none focus:border-accent transition-colors resize-none disabled:opacity-50 text-sm font-medium leading-relaxed"
                 />
               </div>
 
@@ -490,14 +490,14 @@ export default function CategoriesPage() {
                   type="button"
                   onClick={() => setModalOpen(false)}
                   disabled={isSubmitting}
-                  className="px-4 py-2.5 bg-zinc-900/60 hover:bg-zinc-800 border border-white/5 text-zinc-400 hover:text-zinc-200 rounded-xl text-xs font-bold transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2.5 bg-zinc-900/60 hover:bg-zinc-800 border border-white/5 text-zinc-400 hover:text-zinc-200 rounded-xl text-xs font-semibold transition-colors active:scale-95 disabled:opacity-50 cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting || !formData.name.trim()}
-                  className="px-5 py-2.5 bg-[#155DFC] hover:bg-blue-600 text-white rounded-xl text-xs font-bold transition-all active:scale-95 shadow-lg shadow-[#155DFC]/20 flex items-center justify-center min-w-[100px] disabled:opacity-50 cursor-pointer"
+                  className="px-5 py-2.5 bg-accent hover:bg-accent-hover text-white rounded-xl text-xs font-semibold transition-colors active:scale-95 flex items-center justify-center min-w-[100px] disabled:opacity-50 cursor-pointer"
                 >
                   {isSubmitting ? <Loader2 size={16} className="animate-spin" /> : (modalMode === "add" ? "Create Category" : "Save Changes")}
                 </button>

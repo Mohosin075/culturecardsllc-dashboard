@@ -126,7 +126,7 @@ export default function UsersPage() {
   if (loading) {
     return (
       <div className="flex h-[80vh] items-center justify-center">
-        <Loader2 className="animate-spin text-[#155DFC]" size={40} />
+        <Loader2 className="animate-spin text-accent-fg" size={40} />
       </div>
     );
   }
@@ -137,8 +137,8 @@ export default function UsersPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-semibold">Users Management</h1>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight">Users Management</h1>
       </div>
 
       {/* Search and Filter */}
@@ -150,7 +150,7 @@ export default function UsersPage() {
             placeholder="Search users by name, username, or email..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-[#111111] border border-white/5 rounded-2xl pl-11 pr-4 py-3 text-sm text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-[#155DFC] transition-colors"
+            className="w-full bg-surface border border-white/5 rounded-xl pl-11 pr-4 py-3 text-sm text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-accent transition-colors"
           />
         </div>
 
@@ -158,16 +158,16 @@ export default function UsersPage() {
         <div className="relative">
           <button
             onClick={() => setIsFilterOpen(!isFilterOpen)}
-            className={`flex items-center gap-2 px-5 py-3 border rounded-2xl text-sm font-medium transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-5 py-3 border rounded-xl text-sm font-medium transition-colors cursor-pointer ${
               isFilterOpen || roleFilter !== "All" || statusFilter !== "All"
-                ? "bg-[#155DFC]/10 border-[#155DFC] text-[#155DFC]"
-                : "bg-[#111111] border-white/5 text-zinc-400 hover:text-white hover:border-white/10"
+                ? "bg-accent/10 border-accent text-accent-fg"
+                : "bg-surface border-white/5 text-zinc-400 hover:text-white hover:border-white/10"
             }`}
           >
             <Filter size={18} />
             <span>Filter</span>
             {(roleFilter !== "All" || statusFilter !== "All") && (
-              <span className="w-2 h-2 rounded-full bg-[#155DFC]" />
+              <span className="w-2 h-2 rounded-full bg-accent" />
             )}
           </button>
 
@@ -177,16 +177,16 @@ export default function UsersPage() {
                 className="fixed inset-0 z-20"
                 onClick={() => setIsFilterOpen(false)}
               />
-              <div className="absolute right-0 mt-3 w-64 p-4 rounded-2xl bg-[#181818] border border-white/10 shadow-2xl z-30 space-y-4 animate-in fade-in zoom-in-95 duration-150">
+              <div className="absolute right-0 mt-3 w-64 p-4 rounded-xl bg-raised border border-white/10 shadow-2xl z-30 space-y-4 animate-in fade-in zoom-in-95 duration-150">
                 <div className="flex items-center justify-between border-b border-white/5 pb-2">
-                  <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider">Filters</span>
+                  <span className="text-xs font-semibold text-zinc-400 capitalize">Filters</span>
                   {(roleFilter !== "All" || statusFilter !== "All") && (
                     <button
                       onClick={() => {
                         setRoleFilter("All");
                         setStatusFilter("All");
                       }}
-                      className="text-[10px] text-[#155DFC] hover:underline font-bold"
+                      className="text-[11px] text-accent-fg hover:underline font-semibold"
                     >
                       Reset All
                     </button>
@@ -195,16 +195,16 @@ export default function UsersPage() {
 
                 {/* Role Filter Pills */}
                 <div className="space-y-2">
-                  <label className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider block">Role</label>
+                  <label className="text-[11px] text-zinc-500 font-semibold capitalize block">Role</label>
                   <div className="flex flex-wrap gap-1.5">
                     {["All", "Buyer", "Seller", "Admin"].map((role) => (
                       <button
                         key={role}
                         onClick={() => setRoleFilter(role)}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                        className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                           roleFilter === role
-                            ? "bg-[#155DFC] text-white shadow-lg shadow-[#155DFC]/20"
-                            : "bg-black/40 text-zinc-400 hover:text-white border border-white/5"
+                            ? "bg-accent text-white"
+                            : "bg-well text-zinc-400 hover:text-white border border-white/5"
                         }`}
                       >
                         {role}
@@ -215,16 +215,16 @@ export default function UsersPage() {
 
                 {/* Status Filter Pills */}
                 <div className="space-y-2">
-                  <label className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider block">Status</label>
+                  <label className="text-[11px] text-zinc-500 font-semibold capitalize block">Status</label>
                   <div className="flex flex-wrap gap-1.5">
                     {["All", "Active", "Suspended"].map((status) => (
                       <button
                         key={status}
                         onClick={() => setStatusFilter(status)}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                        className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                           statusFilter === status
-                            ? "bg-[#155DFC] text-white shadow-lg shadow-[#155DFC]/20"
-                            : "bg-black/40 text-zinc-400 hover:text-white border border-white/5"
+                            ? "bg-accent text-white"
+                            : "bg-well text-zinc-400 hover:text-white border border-white/5"
                         }`}
                       >
                         {status}
@@ -239,7 +239,7 @@ export default function UsersPage() {
       </div>
 
       {/* Table Container */}
-      <div className="bg-[#111111] border border-white/5 rounded-2xl overflow-hidden">
+      <div className="bg-surface border border-white/5 rounded-xl overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left whitespace-nowrap min-w-[950px]">
             <thead>
@@ -261,11 +261,11 @@ export default function UsersPage() {
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="flex items-center gap-3">
                       <div className="relative shrink-0">
-                        <div className={`w-10 h-10 rounded-full ${user.color || 'bg-blue-600'} flex items-center justify-center text-white font-bold shadow-sm`}>
+                        <div className={`w-10 h-10 rounded-full ${user.color || 'bg-blue-600'} flex items-center justify-center text-white font-semibold shadow-sm`}>
                           {user.name ? user.name.charAt(0).toUpperCase() : "U"}
                         </div>
                         {user.isCelebrity && (
-                          <span className="absolute -bottom-1 -right-1 w-4 h-4 bg-amber-500 rounded-full flex items-center justify-center text-black ring-2 ring-[#111111]" title="Celebrity / VIP">
+                          <span className="absolute -bottom-1 -right-1 w-4 h-4 bg-amber-500 rounded-full flex items-center justify-center text-black ring-2 ring-surface" title="Celebrity / VIP">
                             <Sparkles size={9} className="fill-black" />
                           </span>
                         )}
@@ -273,7 +273,7 @@ export default function UsersPage() {
                       <div className="flex items-center gap-2">
                         <span className="font-medium text-base text-zinc-100">{user.name}</span>
                         {user.isCelebrity && (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/30">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/30">
                             <Sparkles size={10} className="fill-amber-400" /> VIP
                           </span>
                         )}
@@ -289,7 +289,7 @@ export default function UsersPage() {
 
                   {/* Role Column */}
                   <td className="px-6 py-4">
-                    <span className="bg-[#155DFC]/10 text-[#155DFC] px-3 py-1 rounded-full text-xs font-medium border border-[#155DFC]/20">
+                    <span className="bg-accent/10 text-accent-fg px-3 py-1 rounded-full text-xs font-medium border border-accent/20">
                       {user.role}
                     </span>
                   </td>
@@ -326,10 +326,10 @@ export default function UsersPage() {
                           e.stopPropagation();
                           setOpenDropdownId(openDropdownId === user.userId ? null : user.userId);
                         }}
-                        className={`p-2 rounded-xl border transition-all cursor-pointer ${
+                        className={`p-2 rounded-xl border transition-colors cursor-pointer ${
                           openDropdownId === user.userId
                             ? "bg-white/10 border-white/20 text-white"
-                            : "bg-black/40 border-white/5 text-zinc-400 hover:text-white hover:bg-white/5"
+                            : "bg-well border-white/5 text-zinc-400 hover:text-white hover:bg-white/5"
                         }`}
                         title="Actions"
                       >
@@ -337,7 +337,7 @@ export default function UsersPage() {
                       </button>
 
                       {openDropdownId === user.userId && (
-                        <div className="absolute right-0 mt-2 w-48 bg-[#181818] border border-white/10 rounded-2xl shadow-2xl py-1.5 z-50 animate-in fade-in zoom-in-95 duration-150">
+                        <div className="absolute right-0 mt-2 w-48 bg-raised border border-white/10 rounded-xl shadow-2xl py-1.5 z-50 animate-in fade-in zoom-in-95 duration-150">
                           {/* View Profile */}
                           <button
                             onClick={() => {

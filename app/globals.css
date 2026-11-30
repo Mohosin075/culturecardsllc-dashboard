@@ -4,25 +4,72 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-inter: var(--font-inter);
-  --color-primary: #155DFC;
-  --color-sidebar: #111111;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ARIES admin: graphite surfaces, one periwinkle accent from the app brand */
+  --color-canvas: #141415;
+  --color-rail: #0f0f10;
+  --color-surface: #19191b;
+  --color-raised: #232325;
+  --color-well: #121213;
+  --color-accent: #5163e6;
+  --color-accent-hover: #4858d6;
+  --color-accent-fg: #9aa7ff;
+  --color-primary: #5163e6;
+  --color-sidebar: #0f0f10;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root {
-  --background: #000000;
-  --foreground: #ffffff;
+  --background: #141415;
+  --foreground: #ededed;
+  color-scheme: dark;
+}
+
+html,
+body {
+  overflow-x: clip;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  font-feature-settings: "cv11", "ss01";
+  font-variant-numeric: tabular-nums;
 }
 
 @layer base {
   * {
     @apply border-white/10;
   }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-fg);
+    outline-offset: 2px;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: none;
+  }
+
+  ::selection {
+    background: rgb(81 99 230 / 0.45);
+  }
+
+  button:not(:disabled),
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+/* Scroll containers that hold wide tables keep a visible edge on touch */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .custom-scrollbar::-webkit-scrollbar {
@@ -61,7 +108,7 @@ body {
 
 .doc-header h1 {
   font-size: 1.875rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #ffffff;
   letter-spacing: -0.02em;
   margin-bottom: 0.35rem;
@@ -88,7 +135,7 @@ body {
 
 .legal-section h2 {
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #ffffff;
   padding-bottom: 0.5rem;
   margin-top: 1.75rem;
@@ -99,7 +146,7 @@ body {
 .legal-section h3 {
   font-size: 0.975rem;
   font-weight: 600;
-  color: #60a5fa;
+  color: #9aa7ff;
   margin-top: 1.25rem;
   margin-bottom: 0.35rem;
 }
@@ -125,18 +172,18 @@ body {
 
 /* Simple Soft Callout Box */
 .summary-box {
-  background: rgba(21, 93, 252, 0.06);
-  border-left: 3px solid #3b82f6;
+  background: rgba(81, 99, 230, 0.08);
+  border-left: 3px solid #5163e6;
   border-radius: 0.5rem;
   padding: 0.875rem 1.125rem;
   margin: 1rem 0;
-  color: #bfdbfe;
+  color: #c9cffb;
   font-size: 0.9rem;
 }
 
 .summary-box p {
   margin: 0;
-  color: #bfdbfe;
+  color: #c9cffb;
 }
 
 .summary-box p + p {
@@ -162,7 +209,7 @@ body {
 }
 
 .contact-box a {
-  color: #60a5fa;
+  color: #9aa7ff;
   text-decoration: underline;
 }
 
@@ -173,7 +220,14 @@ body {
 /* Simple Notice */
 .notice {
   font-size: 0.875rem;
-  font-style: italic;
-  color: #a1a1aa;
+    color: #a1a1aa;
   margin: 0.75rem 0;
+}
+
+/* Table badges and headers never break onto two lines; tables scroll instead */
+th,
+td .rounded-full,
+td .rounded-md,
+td .rounded-lg {
+  white-space: nowrap;
 }

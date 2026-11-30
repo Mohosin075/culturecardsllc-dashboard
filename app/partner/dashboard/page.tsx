@@ -298,17 +298,17 @@ function PartnerDashboardContent() {
 
   if (otpRequired) {
     return (
-      <div className="min-h-screen bg-black text-white flex items-center justify-center p-4">
-        <div className="bg-zinc-900/90 border border-white/10 rounded-2xl p-8 max-w-md w-full shadow-2xl backdrop-blur-xl text-center relative overflow-hidden">
+      <div className="min-h-screen bg-well text-white flex items-center justify-center p-4">
+        <div className="bg-zinc-900/90 border border-white/10 rounded-xl p-5 sm:p-8 max-w-md w-full shadow-2xl backdrop-blur-xl text-center relative overflow-hidden">
           {/* Subtle ambient light */}
           <div className="absolute -top-24 -left-24 w-48 h-48 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-24 -right-24 w-48 h-48 bg-blue-500/20 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-24 -right-24 w-48 h-48 bg-accent/20 rounded-full blur-3xl pointer-events-none" />
 
-          <div className="inline-flex items-center justify-center p-3.5 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl mb-4 text-emerald-400">
+          <div className="inline-flex items-center justify-center p-3.5 bg-emerald-500/10 border border-emerald-500/20 rounded-xl mb-4 text-emerald-400">
             <ShieldCheck size={32} />
           </div>
 
-          <h2 className="text-xl font-bold text-white mb-1 tracking-tight">Security Verification</h2>
+          <h2 className="text-xl font-semibold text-white mb-1 tracking-tight">Security Verification</h2>
           <p className="text-xs text-zinc-400 mb-6 leading-relaxed">
             For your protection, enter the 6-digit verification code sent to{" "}
             <span className="font-semibold text-white">{maskedEmail || "your registered email"}</span>.
@@ -341,7 +341,7 @@ function PartnerDashboardContent() {
                   onChange={(e) => handleOtpDigitChange(idx, e.target.value)}
                   onKeyDown={(e) => handleOtpKeyDown(idx, e)}
                   onPaste={handleOtpPaste}
-                  className="w-11 h-12 sm:w-12 sm:h-14 text-center text-lg sm:text-xl font-bold bg-black/60 border border-white/15 rounded-xl text-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/30 transition-all font-mono"
+                  className="w-11 h-12 sm:w-12 sm:h-14 text-center text-lg sm:text-xl font-semibold bg-black/60 border border-white/15 rounded-xl text-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/30 transition-colors font-mono"
                   autoFocus={idx === 0}
                 />
               ))}
@@ -350,7 +350,7 @@ function PartnerDashboardContent() {
             <button
               type="submit"
               disabled={otpSubmitting || otpDigits.join("").length !== 6}
-              className="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm rounded-xl transition-all shadow-lg shadow-emerald-600/20 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm rounded-xl transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {otpSubmitting ? (
                 <>
@@ -383,8 +383,8 @@ function PartnerDashboardContent() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center space-y-4">
-        <Loader2 size={36} className="animate-spin text-[#155DFC]" />
+      <div className="min-h-screen bg-well text-white flex flex-col items-center justify-center space-y-4">
+        <Loader2 size={36} className="animate-spin text-accent-fg" />
         <p className="text-xs text-zinc-400 font-mono">Authenticating partner magic link...</p>
       </div>
     );
@@ -392,12 +392,12 @@ function PartnerDashboardContent() {
 
   if (error || !data) {
     return (
-      <div className="min-h-screen bg-black text-white flex items-center justify-center p-6">
-        <div className="max-w-md w-full bg-[#111111] border border-red-500/20 p-8 rounded-2xl text-center space-y-4">
+      <div className="min-h-screen bg-well text-white flex items-center justify-center p-4 sm:p-6">
+        <div className="max-w-md w-full bg-surface border border-red-500/20 p-5 sm:p-8 rounded-xl text-center space-y-4">
           <div className="w-12 h-12 rounded-full bg-red-500/10 text-red-400 flex items-center justify-center mx-auto">
             <AlertCircle size={24} />
           </div>
-          <h2 className="text-lg font-bold text-white">Access Restricted</h2>
+          <h2 className="text-lg font-semibold text-white">Access Restricted</h2>
           <p className="text-xs text-zinc-400 leading-relaxed">{error || "Invalid magic link access token."}</p>
         </div>
       </div>
@@ -407,7 +407,7 @@ function PartnerDashboardContent() {
   const { partnerInfo, metrics, realtimeGraphData } = data;
 
   return (
-    <div className="min-h-screen bg-black text-white font-sans antialiased">
+    <div className="min-h-screen bg-well text-white font-sans antialiased">
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed top-5 right-5 z-50 bg-emerald-600 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2 border border-emerald-400/30 animate-in fade-in slide-in-from-top-3">
@@ -420,13 +420,13 @@ function PartnerDashboardContent() {
       <header className="border-b border-white/10 bg-[#0d0d0d]/80 backdrop-blur-md sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#155DFC] to-purple-600 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-[#155DFC]/20">
+            <div className="w-10 h-10 rounded-xl bg-accent flex items-center justify-center text-white font-semibold text-lg">
               CC
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-extrabold text-white tracking-wide text-sm">{partnerInfo.name}</span>
-                <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-semibold flex items-center gap-1">
+                <span className="font-semibold text-white text-sm">{partnerInfo.name}</span>
+                <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[11px] font-semibold flex items-center gap-1">
                   <ShieldCheck size={10} /> Verified Partner
                 </span>
               </div>
@@ -445,7 +445,7 @@ function PartnerDashboardContent() {
 
             <button
               onClick={handleCopyPortalLink}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors ${
                 copiedLink
                   ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/40"
                   : "bg-white/5 hover:bg-white/10 text-zinc-300 border-white/10"
@@ -461,12 +461,12 @@ function PartnerDashboardContent() {
       {/* Main Content Container */}
       <main className="max-w-7xl mx-auto px-6 py-8 space-y-8">
         {/* Banner Card with Promo Code & Quick Share */}
-        <div className="bg-gradient-to-r from-[#111111] via-[#161618] to-[#111111] border border-white/10 rounded-2xl p-6 relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-2xl">
+        <div className="bg-surface border border-white/10 rounded-xl p-4 sm:p-6 relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6 shadow-2xl">
           <div className="space-y-2 max-w-xl">
-            <span className="text-[11px] font-bold tracking-wider uppercase text-[#155DFC] bg-[#155DFC]/10 px-2.5 py-1 rounded-md border border-[#155DFC]/20 inline-block">
+            <span className="text-[11px] font-semibold capitalize text-accent-fg bg-accent/10 px-2.5 py-1 rounded-md border border-accent/20 inline-block">
               Affiliate Share Policy ({partnerInfo.revenueSharePercentage}% Revenue Split)
             </span>
-            <h2 className="text-xl font-extrabold text-white">Share Your Exclusive Promo Code</h2>
+            <h2 className="text-xl font-semibold text-white">Share Your Exclusive Promo Code</h2>
             <p className="text-xs text-zinc-400 leading-relaxed">
               When collectors sign up using your promo code, you automatically earn <strong>{partnerInfo.revenueSharePercentage}% of all transaction fees</strong> generated from their card sales, marketplace purchases, and trades!
             </p>
@@ -474,17 +474,17 @@ function PartnerDashboardContent() {
 
           <div className="bg-black/60 border border-white/10 p-4 rounded-xl flex items-center gap-4 justify-between min-w-[260px]">
             <div>
-              <span className="text-[10px] uppercase font-bold text-zinc-400 tracking-wider">Your Promo Code</span>
-              <div className="text-2xl font-mono font-extrabold text-white tracking-widest text-[#155DFC]">
+              <span className="text-[11px] capitalize font-semibold text-zinc-400">Your Promo Code</span>
+              <div className="text-2xl font-mono font-semibold text-white text-accent-fg">
                 {partnerInfo.promoCode}
               </div>
             </div>
             <button
               onClick={handleCopyCode}
-              className={`flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold rounded-xl transition-all shadow-lg ${
+              className={`flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold rounded-xl transition-colors shadow-lg ${
                 copiedCode
-                  ? "bg-emerald-600 text-white shadow-emerald-600/30"
-                  : "bg-[#155DFC] hover:bg-[#155DFC]/90 text-white shadow-[#155DFC]/20"
+                  ? "bg-emerald-600 text-white"
+                  : "bg-accent hover:bg-accent text-white"
               }`}
             >
               {copiedCode ? (
@@ -504,57 +504,57 @@ function PartnerDashboardContent() {
 
         {/* 4 Stat Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-[#111111] border border-white/5 p-5 rounded-2xl space-y-2 hover:border-[#155DFC]/30 transition-all">
+          <div className="bg-surface border border-white/5 p-5 rounded-xl space-y-2 hover:border-accent/30 transition-colors">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-zinc-400">Total Referred Collectors</span>
-              <div className="w-9 h-9 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center">
+              <div className="w-9 h-9 rounded-xl bg-accent/10 text-accent-fg flex items-center justify-center">
                 <Users size={18} />
               </div>
             </div>
-            <p className="text-3xl font-extrabold text-white">{metrics.totalReferredUsers}</p>
+            <p className="text-3xl font-semibold text-white">{metrics.totalReferredUsers}</p>
             <span className="text-[11px] text-zinc-500 block">Collectors linked to code {partnerInfo.promoCode}</span>
           </div>
 
-          <div className="bg-[#111111] border border-white/5 p-5 rounded-2xl space-y-2 hover:border-emerald-500/30 transition-all">
+          <div className="bg-surface border border-white/5 p-5 rounded-xl space-y-2 hover:border-emerald-500/30 transition-colors">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-zinc-400">Your Net Earnings ({partnerInfo.revenueSharePercentage}%)</span>
               <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
                 <DollarSign size={18} />
               </div>
             </div>
-            <p className="text-3xl font-extrabold text-emerald-400">${metrics.partnerShareTotal.toFixed(2)}</p>
+            <p className="text-3xl font-semibold text-emerald-400">${metrics.partnerShareTotal.toFixed(2)}</p>
             <span className="text-[11px] text-zinc-500 block">Accumulated affiliate income</span>
           </div>
 
-          <div className="bg-[#111111] border border-white/5 p-5 rounded-2xl space-y-2 hover:border-purple-500/30 transition-all">
+          <div className="bg-surface border border-white/5 p-5 rounded-xl space-y-2 hover:border-purple-500/30 transition-colors">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-zinc-400">Total Trading Volume</span>
               <div className="w-9 h-9 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center">
                 <TrendingUp size={18} />
               </div>
             </div>
-            <p className="text-3xl font-extrabold text-white">${metrics.totalTransactions.toFixed(2)}</p>
+            <p className="text-3xl font-semibold text-white">${metrics.totalTransactions.toFixed(2)}</p>
             <span className="text-[11px] text-zinc-500 block">Total sales & trade volume</span>
           </div>
 
-          <div className="bg-[#111111] border border-white/5 p-5 rounded-2xl space-y-2 hover:border-amber-500/30 transition-all">
+          <div className="bg-surface border border-white/5 p-5 rounded-xl space-y-2 hover:border-amber-500/30 transition-colors">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-zinc-400">Platform Share ({100 - partnerInfo.revenueSharePercentage}%)</span>
               <div className="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center">
                 <Share2 size={18} />
               </div>
             </div>
-            <p className="text-3xl font-extrabold text-zinc-300">${metrics.ownerShareTotal.toFixed(2)}</p>
+            <p className="text-3xl font-semibold text-zinc-300">${metrics.ownerShareTotal.toFixed(2)}</p>
             <span className="text-[11px] text-zinc-500 block">Platform revenue share</span>
           </div>
         </div>
 
         {/* Real-time Side-by-Side Premium Revenue Graph */}
-        <div className="bg-[#111111] border border-white/5 p-6 rounded-2xl space-y-4">
+        <div className="bg-surface border border-white/5 p-4 sm:p-6 rounded-xl space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h3 className="text-base font-extrabold text-white flex items-center gap-2">
-                <TrendingUp size={18} className="text-[#155DFC]" />
+              <h3 className="text-base font-semibold text-white flex items-center gap-2">
+                <TrendingUp size={18} className="text-accent-fg" />
                 Live Revenue Comparison Graph ({partnerInfo.revenueSharePercentage}% / {100 - partnerInfo.revenueSharePercentage}%)
               </h3>
               <p className="text-xs text-zinc-400 mt-0.5">
@@ -562,11 +562,11 @@ function PartnerDashboardContent() {
               </p>
             </div>
 
-            <div className="flex items-center gap-1 bg-black/40 border border-white/10 p-1 rounded-xl">
+            <div className="flex items-center gap-1 bg-well border border-white/10 p-1 rounded-xl">
               <button
                 onClick={() => setChartType("bar")}
-                className={`flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
-                  chartType === "bar" ? "bg-[#155DFC] text-white shadow-md shadow-[#155DFC]/30" : "text-zinc-400 hover:text-white"
+                className={`flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
+                  chartType === "bar" ? "bg-accent text-white" : "text-zinc-400 hover:text-white"
                 }`}
               >
                 <BarChart3 size={13} />
@@ -574,8 +574,8 @@ function PartnerDashboardContent() {
               </button>
               <button
                 onClick={() => setChartType("area")}
-                className={`flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
-                  chartType === "area" ? "bg-[#155DFC] text-white shadow-md shadow-[#155DFC]/30" : "text-zinc-400 hover:text-white"
+                className={`flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
+                  chartType === "area" ? "bg-accent text-white" : "text-zinc-400 hover:text-white"
                 }`}
               >
                 <LineChart size={13} />
@@ -608,7 +608,7 @@ function PartnerDashboardContent() {
                     <YAxis stroke="#71717a" fontSize={12} tickLine={false} axisLine={{ stroke: '#333' }} tickFormatter={(val) => `$${val}`} />
                     <Tooltip
                       contentStyle={{ backgroundColor: "#141414", border: "1px solid #333333", borderRadius: "12px", boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.5)" }}
-                      cursor={{ fill: "rgba(255, 255, 255, 0.03)" }}
+                      cursor={false}
                       formatter={(value: any, name: any) => [`$${Number(value).toFixed(2)}`, name]}
                     />
                     <Legend wrapperStyle={{ paddingTop: "12px" }} />
@@ -673,10 +673,10 @@ function PartnerDashboardContent() {
         </div>
 
         {/* Payout & Banking Form */}
-        <div className="bg-[#111111] border border-white/5 p-6 rounded-2xl space-y-5">
+        <div className="bg-surface border border-white/5 p-4 sm:p-6 rounded-xl space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/5 pb-4">
             <div>
-              <h3 className="text-base font-extrabold text-white flex items-center gap-2">
+              <h3 className="text-base font-semibold text-white flex items-center gap-2">
                 <Landmark size={18} className="text-emerald-400" />
                 Direct Payout Banking Details
               </h3>
@@ -687,7 +687,7 @@ function PartnerDashboardContent() {
             {partnerInfo.bankDetails?.accountNumber && (
               <button
                 onClick={handleCopyBankDetails}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-mono font-bold transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-mono font-semibold transition-colors cursor-pointer ${
                   copiedBankInfo
                     ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/40"
                     : "bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border-emerald-500/20"
@@ -725,7 +725,7 @@ function PartnerDashboardContent() {
                 placeholder="e.g. Boobie Holdings LLC"
                 value={bankForm.accountHolderName}
                 onChange={(e) => setBankForm({ ...bankForm, accountHolderName: e.target.value })}
-                className="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500"
+                className="w-full bg-well border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500"
               />
             </div>
 
@@ -739,7 +739,7 @@ function PartnerDashboardContent() {
                 placeholder="e.g. Chase / Bank of America"
                 value={bankForm.bankName}
                 onChange={(e) => setBankForm({ ...bankForm, bankName: e.target.value })}
-                className="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500"
+                className="w-full bg-well border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500"
               />
             </div>
 
@@ -754,7 +754,7 @@ function PartnerDashboardContent() {
                 placeholder="123456789"
                 value={bankForm.routingNumber}
                 onChange={(e) => setBankForm({ ...bankForm, routingNumber: e.target.value.replace(/\D/g, '') })}
-                className="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs font-mono text-white focus:outline-none focus:border-emerald-500"
+                className="w-full bg-well border border-white/10 rounded-xl px-3.5 py-2.5 text-xs font-mono text-white focus:outline-none focus:border-emerald-500"
               />
             </div>
 
@@ -768,7 +768,7 @@ function PartnerDashboardContent() {
                 placeholder={partnerInfo.bankDetails?.accountNumber ? `Keep current (${partnerInfo.bankDetails.accountNumber})` : "Bank account number"}
                 value={bankForm.accountNumber}
                 onChange={(e) => setBankForm({ ...bankForm, accountNumber: e.target.value })}
-                className="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs font-mono text-white focus:outline-none focus:border-emerald-500"
+                className="w-full bg-well border border-white/10 rounded-xl px-3.5 py-2.5 text-xs font-mono text-white focus:outline-none focus:border-emerald-500"
               />
             </div>
 
@@ -779,7 +779,7 @@ function PartnerDashboardContent() {
               <button
                 type="submit"
                 disabled={bankSubmitting}
-                className="w-full sm:w-auto px-6 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-xl transition-all shadow-lg shadow-emerald-600/20 disabled:opacity-50"
+                className="w-full sm:w-auto px-6 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-xl transition-colors disabled:opacity-50"
               >
                 {bankSubmitting ? "Saving Payout Details..." : "Save Payout Details"}
               </button>
@@ -788,11 +788,11 @@ function PartnerDashboardContent() {
         </div>
 
       {/* Referred Collectors List */}
-      <div className="mt-8 bg-zinc-900/60 border border-white/10 rounded-2xl p-6 backdrop-blur-xl">
+      <div className="mt-8 bg-zinc-900/60 border border-white/10 rounded-xl p-4 sm:p-6 backdrop-blur-xl">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
             <Users size={18} className="text-purple-400" />
-            <h3 className="text-base font-bold text-white">Referred Collectors</h3>
+            <h3 className="text-base font-semibold text-white">Referred Collectors</h3>
           </div>
           <span className="text-xs px-2.5 py-1 bg-purple-500/10 border border-purple-500/20 rounded-full text-purple-300 font-semibold">
             {data?.referredUsers?.length || 0} Registered Users
@@ -805,7 +805,7 @@ function PartnerDashboardContent() {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+            <table className="w-full min-w-[720px] whitespace-nowrap text-left border-collapse">
               <thead>
                 <tr className="border-b border-white/10 text-[11px] font-semibold text-zinc-400">
                   <th className="py-2.5 px-3">Collector Name</th>
@@ -817,7 +817,7 @@ function PartnerDashboardContent() {
                 {data.referredUsers.map((u) => (
                   <tr key={u._id} className="hover:bg-white/5 transition-colors">
                     <td className="py-3 px-3 font-sans font-medium text-white flex items-center gap-2.5">
-                      <div className="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-xs border border-emerald-500/30">
+                      <div className="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-semibold text-xs border border-emerald-500/30">
                         {u.name ? u.name.charAt(0).toUpperCase() : 'U'}
                       </div>
                       <span>{u.name || 'Anonymous User'}</span>
@@ -847,8 +847,8 @@ export default function PartnerDashboardPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-black text-white flex items-center justify-center">
-          <Loader2 size={36} className="animate-spin text-[#155DFC]" />
+        <div className="min-h-screen bg-well text-white flex items-center justify-center">
+          <Loader2 size={36} className="animate-spin text-accent-fg" />
         </div>
       }
     >

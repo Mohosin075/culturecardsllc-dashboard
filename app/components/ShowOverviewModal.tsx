@@ -16,7 +16,7 @@ const personName = (p: any) => p?.fullName || p?.name || "Unknown";
 function Section({ title, count, children }: { title: string; count: number; children: React.ReactNode }) {
   return (
     <section className="space-y-3">
-      <h4 className="text-sm font-bold text-zinc-200">
+      <h4 className="text-sm font-semibold text-zinc-200">
         {title} <span className="text-zinc-500 font-medium">({count})</span>
       </h4>
       {count === 0 ? <p className="text-xs text-zinc-500">Nothing yet.</p> : children}
@@ -63,10 +63,10 @@ export default function ShowOverviewModal({ streamId, title, onClose }: ShowOver
   return (
     <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/75 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative w-full max-w-3xl max-h-[85vh] overflow-y-auto bg-[#121215] border border-white/10 rounded-3xl shadow-2xl p-6 space-y-6">
+      <div className="relative w-full max-w-3xl max-h-[85vh] overflow-y-auto bg-raised border border-white/10 rounded-2xl shadow-2xl p-4 sm:p-6 space-y-6">
         <div className="flex items-start justify-between gap-4 border-b border-white/5 pb-4">
           <div className="min-w-0">
-            <h3 className="text-xl font-bold text-white truncate">{data?.stream?.title || title || "Show"}</h3>
+            <h3 className="text-xl font-semibold text-white truncate">{data?.stream?.title || title || "Show"}</h3>
             {data && (
               <p className="text-xs text-zinc-500 mt-1">
                 Host {personName(data.stream.host)} · {data.stream.status} · {data.stream.viewersCount} viewers
@@ -83,7 +83,7 @@ export default function ShowOverviewModal({ streamId, title, onClose }: ShowOver
 
         {loading && (
           <div className="flex h-40 items-center justify-center">
-            <Loader2 className="animate-spin text-[#155DFC]" size={28} />
+            <Loader2 className="animate-spin text-accent-fg" size={28} />
           </div>
         )}
         {error && <p className="text-sm text-red-400">{error}</p>}
@@ -92,9 +92,9 @@ export default function ShowOverviewModal({ streamId, title, onClose }: ShowOver
           <>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {stats.map(([label, value]) => (
-                <div key={String(label)} className="bg-black/30 border border-white/5 rounded-xl p-3">
-                  <div className="text-[10px] uppercase tracking-wider text-zinc-500">{label}</div>
-                  <div className="text-base font-bold text-white font-mono mt-0.5">{value}</div>
+                <div key={String(label)} className="bg-well border border-white/5 rounded-xl p-3">
+                  <div className="text-[11px] capitalize text-zinc-500">{label}</div>
+                  <div className="text-base font-semibold text-white font-mono mt-0.5">{value}</div>
                 </div>
               ))}
             </div>

@@ -78,7 +78,7 @@ export default function SettingsPage() {
   if (loading) {
     return (
       <div className="flex h-[80vh] items-center justify-center">
-        <Loader2 className="animate-spin text-[#155DFC]" size={40} />
+        <Loader2 className="animate-spin text-accent-fg" size={40} />
       </div>
     );
   }
@@ -89,25 +89,25 @@ export default function SettingsPage() {
   return (
     <div className="max-w-4xl mx-auto space-y-8 pb-20">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-semibold text-white">Platform Settings</h1>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight">Platform Settings</h1>
       </div>
 
       <div className="space-y-6">
         {/* Commission Settings */}
-        <section className="bg-[#111111] border border-white/5 rounded-2xl p-6 space-y-6">
+        <section className="bg-surface border border-white/5 rounded-xl p-4 sm:p-6 space-y-6">
           <div className="flex items-center gap-2 text-zinc-100">
-            <Percent size={20} className="text-blue-500" />
+            <Percent size={20} className="text-accent-fg" />
             <h2 className="text-xl font-semibold">Commission Settings</h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
             <div className="space-y-2">
               <label className="text-sm font-medium text-zinc-400">Purchase Commission (%)</label>
               <input
                 type="number"
                 value={purchaseCommission}
                 onChange={(e) => setPurchaseCommission(e.target.value)}
-                className="w-full bg-black border border-white/10 rounded-xl px-4 py-3 text-zinc-100 focus:outline-none focus:border-[#155DFC] transition-colors"
+                className="w-full bg-well border border-white/10 rounded-xl px-4 py-3 text-zinc-100 focus:outline-none focus:border-accent transition-colors"
               />
               <p className="text-xs text-zinc-600">Standard commission rate for purchases</p>
             </div>
@@ -117,7 +117,7 @@ export default function SettingsPage() {
                 type="number"
                 value={tradeCommission}
                 onChange={(e) => setTradeCommission(e.target.value)}
-                className="w-full bg-black border border-white/10 rounded-xl px-4 py-3 text-zinc-100 focus:outline-none focus:border-[#155DFC] transition-colors"
+                className="w-full bg-well border border-white/10 rounded-xl px-4 py-3 text-zinc-100 focus:outline-none focus:border-accent transition-colors"
               />
               <p className="text-xs text-zinc-600">Commission rate for trades</p>
             </div>
@@ -125,9 +125,9 @@ export default function SettingsPage() {
         </section>
 
         {/* Notification Settings */}
-        <section className="bg-[#111111] border border-white/5 rounded-2xl p-6 space-y-6">
+        <section className="bg-surface border border-white/5 rounded-xl p-4 sm:p-6 space-y-6">
           <div className="flex items-center gap-2 text-zinc-100">
-            <Bell size={20} className="text-blue-500" />
+            <Bell size={20} className="text-accent-fg" />
             <h2 className="text-xl font-semibold">Notification Settings</h2>
           </div>
           <div className="space-y-4">
@@ -136,16 +136,16 @@ export default function SettingsPage() {
               { key: 'dispute', title: 'Dispute Alerts', desc: 'Get notified about new disputes' },
               { key: 'system', title: 'System Alerts', desc: 'Critical system notifications' },
             ].map((item) => (
-              <div key={item.key} className="flex items-center justify-between p-4 bg-black/40 border border-white/5 rounded-xl">
+              <div key={item.key} className="flex items-center justify-between p-4 bg-well border border-white/5 rounded-xl">
                 <div>
                   <h4 className="text-sm font-semibold text-zinc-100">{item.title}</h4>
                   <p className="text-xs text-zinc-500">{item.desc}</p>
                 </div>
                 <button
                   onClick={() => toggle(item.key as keyof typeof toggles)}
-                  className={`w-11 h-6 rounded-full transition-colors relative ${toggles[item.key as keyof typeof toggles] ? 'bg-[#155DFC]' : 'bg-zinc-700'}`}
+                  className={`w-11 h-6 rounded-full transition-colors relative ${toggles[item.key as keyof typeof toggles] ? 'bg-accent' : 'bg-zinc-700'}`}
                 >
-                  <div className={`absolute top-1 w-4 h-4 rounded-full bg-white transition-all ${toggles[item.key as keyof typeof toggles] ? 'left-6' : 'left-1'}`} />
+                  <div className={`absolute top-1 w-4 h-4 rounded-full bg-white transition-colors ${toggles[item.key as keyof typeof toggles] ? 'left-6' : 'left-1'}`} />
                 </button>
               </div>
             ))}
@@ -159,7 +159,7 @@ export default function SettingsPage() {
         <button
           onClick={handleSave}
           disabled={saving}
-          className="flex items-center gap-2 bg-[#155DFC] hover:bg-blue-600 disabled:bg-blue-800 text-white px-8 py-3 rounded-xl font-bold transition-all shadow-lg shadow-blue-500/20 active:scale-95 cursor-pointer disabled:cursor-not-allowed"
+          className="flex items-center gap-2 bg-accent hover:bg-accent-hover disabled:opacity-50 text-white px-8 py-3 rounded-xl font-semibold transition-colors active:scale-95 cursor-pointer disabled:cursor-not-allowed"
         >
           {saving ? (
             <Loader2 className="animate-spin" size={20} />

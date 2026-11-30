@@ -31,27 +31,27 @@ const categoryConfig: Record<string, {
 }> = {
   order: {
     icon: ShoppingCart,
-    badge: "bg-blue-500/10 text-blue-400 border border-blue-500/20",
-    iconBg: "bg-blue-500/10 text-blue-400",
-    borderGlow: "hover:border-blue-500/20 hover:shadow-[0_0_15px_rgba(59,130,246,0.05)]",
+    badge: "bg-accent/10 text-accent-fg border border-accent/20",
+    iconBg: "bg-accent/10 text-accent-fg",
+    borderGlow: "hover:border-accent/20",
   },
   trade: {
     icon: Repeat,
     badge: "bg-purple-500/10 text-purple-400 border border-purple-500/20",
     iconBg: "bg-purple-500/10 text-purple-400",
-    borderGlow: "hover:border-purple-500/20 hover:shadow-[0_0_15px_rgba(168,85,247,0.05)]",
+    borderGlow: "hover:border-purple-500/20",
   },
   dispute: {
     icon: AlertTriangle,
     badge: "bg-red-500/10 text-red-400 border border-red-500/20",
     iconBg: "bg-red-500/10 text-red-400",
-    borderGlow: "hover:border-red-500/20 hover:shadow-[0_0_15px_rgba(239,68,68,0.05)]",
+    borderGlow: "hover:border-red-500/20",
   },
   system: {
     icon: Bell,
     badge: "bg-amber-500/10 text-amber-400 border border-amber-500/20",
     iconBg: "bg-amber-500/10 text-amber-400",
-    borderGlow: "hover:border-amber-500/20 hover:shadow-[0_0_15px_rgba(245,158,11,0.05)]",
+    borderGlow: "hover:border-amber-500/20",
   },
 };
 
@@ -60,7 +60,7 @@ const getCategoryStyles = (type: string) => {
     icon: Bell,
     badge: "bg-zinc-500/10 text-zinc-400 border border-zinc-500/20",
     iconBg: "bg-zinc-500/10 text-zinc-400",
-    borderGlow: "hover:border-zinc-500/20 hover:shadow-[0_0_15px_rgba(161,161,170,0.05)]",
+    borderGlow: "hover:border-zinc-500/20",
   };
 };
 
@@ -182,7 +182,7 @@ export default function NotificationsPage() {
         {/* Stats Grid Skeleton */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[...Array(4)].map((_, i) => (
-            <div key={i} className="h-24 bg-zinc-900 border border-white/5 rounded-2xl"></div>
+            <div key={i} className="h-24 bg-zinc-900 border border-white/5 rounded-xl"></div>
           ))}
         </div>
 
@@ -192,7 +192,7 @@ export default function NotificationsPage() {
         {/* List Skeleton */}
         <div className="space-y-3">
           {[...Array(3)].map((_, i) => (
-            <div key={i} className="p-5 bg-zinc-900/40 border border-white/5 rounded-2xl h-24"></div>
+            <div key={i} className="p-5 bg-zinc-900/40 border border-white/5 rounded-xl h-24"></div>
           ))}
         </div>
       </div>
@@ -207,7 +207,7 @@ export default function NotificationsPage() {
     if (list.length === 0) return null;
     return (
       <div className="space-y-3">
-        <div className="flex items-center gap-2 px-1 text-xs font-semibold text-zinc-500 uppercase tracking-wider">
+        <div className="flex items-center gap-2 px-1 text-xs font-semibold text-zinc-500 capitalize">
           <Calendar size={12} />
           <span>{title}</span>
         </div>
@@ -218,15 +218,15 @@ export default function NotificationsPage() {
               <div
                 key={notif.id}
                 onClick={() => notif.isUnread && dispatch(markNotificationRead(notif.id))}
-                className={`group relative p-5 bg-[#121214]/60 border rounded-2xl transition-all duration-300 cursor-pointer ${
+                className={`group relative p-5 bg-surface border rounded-xl transition-colors duration-300 cursor-pointer ${
                   notif.isUnread 
-                    ? "border-blue-500/20 shadow-md shadow-blue-500/[0.01]" 
+                    ? "border-accent/20/[0.01]" 
                     : "border-white/5 opacity-80 hover:opacity-100"
                 } ${glowClass}`}
               >
                 {/* Glowing Active Border Dot */}
                 {notif.isUnread && (
-                  <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-10 bg-blue-500 rounded-r-full" />
+                  <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-10 bg-accent rounded-r-full" />
                 )}
 
                 <div className="flex gap-4">
@@ -243,7 +243,7 @@ export default function NotificationsPage() {
                           <h3 className={`font-semibold text-sm transition-colors ${notif.isUnread ? 'text-white' : 'text-zinc-300'}`}>
                             {notif.title}
                           </h3>
-                          <span className={`text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full ${badgeClass}`}>
+                          <span className={`text-[11px] capitalize font-semibold px-2 py-0.5 rounded-full ${badgeClass}`}>
                             {notif.category}
                           </span>
                         </div>
@@ -263,7 +263,7 @@ export default function NotificationsPage() {
                     <div className="flex items-center self-center shrink-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pl-2">
                       <button
                         onClick={(e) => handleMarkSingleRead(e, notif.id)}
-                        className="w-8 h-8 rounded-full bg-white/5 hover:bg-blue-500/20 text-zinc-400 hover:text-blue-400 flex items-center justify-center transition-all shadow cursor-pointer active:scale-90"
+                        className="w-8 h-8 rounded-full bg-white/5 hover:bg-accent-hover/20 text-zinc-400 hover:text-zinc-100 flex items-center justify-center transition-colors shadow cursor-pointer active:scale-90"
                         title="Mark as Read"
                       >
                         <CheckCircle2 size={16} />
@@ -284,9 +284,9 @@ export default function NotificationsPage() {
       {/* Header Container */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-white/5 pb-6">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight flex items-center gap-3">
+          <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight flex items-center gap-3">
             System Notifications
-            <span className="bg-blue-500/10 text-blue-400 text-xs px-2.5 py-1 rounded-full border border-blue-500/20 font-semibold font-mono">
+            <span className="bg-accent/10 text-accent-fg text-xs px-2.5 py-1 rounded-full border border-accent/20 font-semibold font-mono">
               {unreadCount} Unread
             </span>
           </h1>
@@ -297,15 +297,15 @@ export default function NotificationsPage() {
         <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={handleRefresh}
-            className="w-10 h-10 bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white rounded-xl border border-white/5 flex items-center justify-center transition-all cursor-pointer shadow-lg active:scale-95"
+            className="w-10 h-10 bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white rounded-xl border border-white/5 flex items-center justify-center transition-colors cursor-pointer shadow-lg active:scale-95"
             title="Refresh List"
           >
-            <RefreshCw size={16} className={`${refreshing ? "animate-spin text-blue-400" : ""}`} />
+            <RefreshCw size={16} className={`${refreshing ? "animate-spin text-accent-fg" : ""}`} />
           </button>
           {unreadCount > 0 && (
             <button
               onClick={handleMarkAllRead}
-              className="bg-[#155DFC] hover:bg-blue-600 active:scale-95 text-white px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer shadow-lg shadow-blue-500/10 border border-blue-400/20"
+              className="bg-accent hover:bg-accent-hover active:scale-95 text-white px-4 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer border border-accent/20"
             >
               Mark All as Read
             </button>
@@ -316,10 +316,10 @@ export default function NotificationsPage() {
       {/* Summary Cards Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Total */}
-        <div className="bg-[#121214]/40 border border-white/5 rounded-2xl p-5 flex items-center justify-between">
+        <div className="bg-surface border border-white/5 rounded-xl p-5 flex items-center justify-between">
           <div className="space-y-1">
-            <span className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Total Logs</span>
-            <p className="text-2xl font-bold text-white font-mono">{allCount}</p>
+            <span className="text-xs font-semibold text-zinc-500 capitalize">Total Logs</span>
+            <p className="text-2xl font-semibold text-white font-mono">{allCount}</p>
           </div>
           <div className="w-10 h-10 rounded-xl bg-zinc-900 border border-white/5 flex items-center justify-center text-zinc-400">
             <Inbox size={18} />
@@ -327,21 +327,21 @@ export default function NotificationsPage() {
         </div>
 
         {/* Card 2: Unread */}
-        <div className="bg-[#121214]/40 border border-white/5 rounded-2xl p-5 flex items-center justify-between">
+        <div className="bg-surface border border-white/5 rounded-xl p-5 flex items-center justify-between">
           <div className="space-y-1">
-            <span className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Unread Alerts</span>
-            <p className="text-2xl font-bold text-blue-400 font-mono">{unreadCount}</p>
+            <span className="text-xs font-semibold text-zinc-500 capitalize">Unread Alerts</span>
+            <p className="text-2xl font-semibold text-accent-fg font-mono">{unreadCount}</p>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+          <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent-fg">
             <Bell size={18} />
           </div>
         </div>
 
         {/* Card 3: Active Disputes */}
-        <div className="bg-[#121214]/40 border border-white/5 rounded-2xl p-5 flex items-center justify-between">
+        <div className="bg-surface border border-white/5 rounded-xl p-5 flex items-center justify-between">
           <div className="space-y-1">
-            <span className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Disputes</span>
-            <p className="text-2xl font-bold text-red-400 font-mono">{disputeCount}</p>
+            <span className="text-xs font-semibold text-zinc-500 capitalize">Disputes</span>
+            <p className="text-2xl font-semibold text-red-400 font-mono">{disputeCount}</p>
           </div>
           <div className="w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400">
             <ShieldAlert size={18} />
@@ -349,10 +349,10 @@ export default function NotificationsPage() {
         </div>
 
         {/* Card 4: Orders */}
-        <div className="bg-[#121214]/40 border border-white/5 rounded-2xl p-5 flex items-center justify-between">
+        <div className="bg-surface border border-white/5 rounded-xl p-5 flex items-center justify-between">
           <div className="space-y-1">
-            <span className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Orders</span>
-            <p className="text-2xl font-bold text-emerald-400 font-mono">{orderCount}</p>
+            <span className="text-xs font-semibold text-zinc-500 capitalize">Orders</span>
+            <p className="text-2xl font-semibold text-emerald-400 font-mono">{orderCount}</p>
           </div>
           <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
             <ShoppingCart size={18} />
@@ -373,15 +373,15 @@ export default function NotificationsPage() {
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer border ${
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer border ${
               activeTab === tab.key
-                ? "bg-[#155DFC]/10 border-blue-500/30 text-blue-400 shadow-md shadow-blue-500/[0.02]"
+                ? "bg-accent/10 border-accent/30 text-accent-fg/[0.02]"
                 : "bg-transparent border-transparent text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.02]"
             }`}
           >
             <span>{tab.label}</span>
-            <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded-md ${
-              activeTab === tab.key ? "bg-blue-500/20 text-blue-300" : "bg-zinc-800/80 text-zinc-500"
+            <span className={`text-[11px] font-mono px-1.5 py-0.5 rounded-md ${
+              activeTab === tab.key ? "bg-accent/20 text-accent-fg" : "bg-zinc-800/80 text-zinc-500"
             }`}>
               {tab.count}
             </span>
@@ -392,16 +392,16 @@ export default function NotificationsPage() {
       {/* Notification Lists Grouped Chronologically */}
       <div className="space-y-6">
         {filteredNotifications.length === 0 ? (
-          <div className="relative overflow-hidden bg-[#121214]/20 border border-white/5 rounded-3xl p-16 text-center flex flex-col items-center justify-center space-y-5">
+          <div className="relative overflow-hidden bg-surface border border-white/5 rounded-2xl p-16 text-center flex flex-col items-center justify-center space-y-5">
             {/* Visual background glows */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-accent/5 rounded-full blur-3xl" />
             
-            <div className="w-16 h-16 rounded-2xl bg-zinc-900 border border-white/5 flex items-center justify-center text-zinc-500 relative z-10">
-              <Bell size={28} className="text-zinc-600 animate-pulse" />
+            <div className="w-16 h-16 rounded-xl bg-zinc-900 border border-white/5 flex items-center justify-center text-zinc-500 relative z-10">
+              <Bell size={28} className="text-zinc-600" />
             </div>
             
             <div className="space-y-2 relative z-10">
-              <h3 className="text-lg font-bold text-zinc-200">All caught up!</h3>
+              <h3 className="text-lg font-semibold text-zinc-200">All caught up!</h3>
               <p className="text-sm text-zinc-500 max-w-sm mx-auto leading-relaxed">
                 {activeTab === "all" 
                   ? "You don't have any notifications logged. Everything is quiet." 
@@ -412,7 +412,7 @@ export default function NotificationsPage() {
             {activeTab !== "all" && (
               <button
                 onClick={() => setActiveTab("all")}
-                className="relative z-10 text-xs text-blue-400 hover:text-blue-300 border-b border-blue-400/20 hover:border-blue-300/40 pb-0.5 transition-all cursor-pointer font-bold"
+                className="relative z-10 text-xs text-accent-fg hover:text-zinc-100 border-b border-accent/20 hover:border-accent/40 pb-0.5 transition-colors cursor-pointer font-semibold"
               >
                 Clear Filters
               </button>

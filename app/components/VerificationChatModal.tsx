@@ -200,25 +200,25 @@ export default function VerificationChatModal({ request, onClose }: Verification
       />
 
       {/* Modal Container */}
-      <div className="relative w-full max-w-2xl bg-[#111111] border border-white/10 rounded-3xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 flex flex-col h-[650px] max-h-[90vh]">
+      <div className="relative w-full max-w-2xl bg-surface border border-white/10 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 flex flex-col h-[650px] max-h-[90vh]">
         {/* Header */}
-        <div className="p-5 border-b border-white/5 flex items-center justify-between bg-black/30 shrink-0">
+        <div className="p-5 border-b border-white/5 flex items-center justify-between bg-well shrink-0">
           <div className="flex items-center gap-3">
             <div className="relative">
-              <div className="w-11 h-11 rounded-2xl bg-[#155DFC]/10 border border-[#155DFC]/20 flex items-center justify-center text-[#155DFC] font-bold text-sm">
+              <div className="w-11 h-11 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent-fg font-semibold text-sm">
                 {request.name.slice(0, 2).toUpperCase()}
               </div>
-              <div className="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-green-500 rounded-full border-2 border-[#111111]" />
+              <div className="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-green-500 rounded-full border-2 border-surface" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="font-bold text-white text-base">{request.name}</h3>
-                <span className="bg-yellow-500/10 text-yellow-500 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border border-yellow-500/20">
+                <h3 className="font-semibold text-white text-base">{request.name}</h3>
+                <span className="bg-yellow-500/10 text-yellow-500 text-[11px] font-semibold capitalize px-2 py-0.5 rounded border border-yellow-500/20">
                   {request.status}
                 </span>
               </div>
               <p className="text-zinc-500 text-xs mt-0.5">
-                {request.email} • Category: <span className="text-blue-400 font-medium">{request.category}</span>
+                {request.email} • Category: <span className="text-accent-fg font-medium">{request.category}</span>
               </p>
             </div>
           </div>
@@ -233,9 +233,9 @@ export default function VerificationChatModal({ request, onClose }: Verification
         </div>
 
         {/* Preset Quick Chips */}
-        <div className="p-3 bg-black/40 border-b border-white/5 flex items-center gap-2 overflow-x-auto custom-scrollbar shrink-0">
-          <span className="text-[10px] font-bold uppercase text-zinc-500 tracking-wider flex items-center gap-1 shrink-0 px-1">
-            <Sparkles size={12} className="text-[#155DFC]" />
+        <div className="p-3 bg-well border-b border-white/5 flex items-center gap-2 overflow-x-auto custom-scrollbar shrink-0">
+          <span className="text-[11px] font-semibold capitalize text-zinc-500 flex items-center gap-1 shrink-0 px-1">
+            <Sparkles size={12} className="text-accent-fg" />
             Quick:
           </span>
           {PRESET_MESSAGES.map((msg, i) => (
@@ -243,7 +243,7 @@ export default function VerificationChatModal({ request, onClose }: Verification
               key={i}
               type="button"
               onClick={() => handleSendMessage(msg)}
-              className="text-[11px] bg-zinc-900/80 hover:bg-[#155DFC]/20 border border-white/5 hover:border-[#155DFC]/30 text-zinc-300 hover:text-white px-3 py-1 rounded-lg whitespace-nowrap transition-colors cursor-pointer shrink-0"
+              className="text-[11px] bg-zinc-900/80 hover:bg-accent/20 border border-white/5 hover:border-accent/30 text-zinc-300 hover:text-white px-3 py-1 rounded-lg whitespace-nowrap transition-colors cursor-pointer shrink-0"
             >
               {msg.length > 32 ? msg.slice(0, 32) + "..." : msg}
             </button>
@@ -251,23 +251,23 @@ export default function VerificationChatModal({ request, onClose }: Verification
         </div>
 
         {/* Message Feed */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-4 bg-black/20">
+        <div className="flex-1 overflow-y-auto p-5 space-y-4 bg-well">
           {loading ? (
             <div className="flex flex-col items-center justify-center h-full space-y-2 text-zinc-500">
-              <Loader2 className="animate-spin text-[#155DFC]" size={28} />
+              <Loader2 className="animate-spin text-accent-fg" size={28} />
               <span className="text-xs">Connecting to applicant channel...</span>
             </div>
           ) : (
             messages.map((msg) => {
               if (msg.senderId === "system") {
                 return (
-                  <div key={msg.id} className="p-3 bg-zinc-900/60 border border-white/5 rounded-2xl text-center text-xs text-zinc-400 space-y-1">
-                    <div className="flex items-center justify-center gap-1.5 text-blue-400 font-semibold text-[11px]">
+                  <div key={msg.id} className="p-3 bg-zinc-900/60 border border-white/5 rounded-xl text-center text-xs text-zinc-400 space-y-1">
+                    <div className="flex items-center justify-center gap-1.5 text-accent-fg font-semibold text-[11px]">
                       <ShieldCheck size={14} />
                       Verification Channel
                     </div>
                     <p className="text-zinc-400">{msg.text}</p>
-                    <span className="text-[9px] text-zinc-600 font-mono block">{msg.time}</span>
+                    <span className="text-[11px] text-zinc-600 font-mono block">{msg.time}</span>
                   </div>
                 );
               }
@@ -278,15 +278,15 @@ export default function VerificationChatModal({ request, onClose }: Verification
                   className={`flex flex-col ${msg.isMe ? "items-end" : "items-start"}`}
                 >
                   <div className="flex items-center gap-1.5 mb-1 px-1">
-                    <span className={`text-[10px] font-bold ${msg.isMe ? "text-blue-400" : "text-zinc-400"}`}>
+                    <span className={`text-[11px] font-semibold ${msg.isMe ? "text-accent-fg" : "text-zinc-400"}`}>
                       {msg.senderName}
                     </span>
-                    <span className="text-[9px] text-zinc-600 font-mono">{msg.time}</span>
+                    <span className="text-[11px] text-zinc-600 font-mono">{msg.time}</span>
                   </div>
                   <div
-                    className={`max-w-[75%] p-3.5 rounded-2xl text-xs font-medium leading-relaxed ${
+                    className={`max-w-[75%] p-3.5 rounded-xl text-xs font-medium leading-relaxed ${
                       msg.isMe
-                        ? "bg-[#155DFC] text-white rounded-br-none shadow-lg shadow-[#155DFC]/20"
+                        ? "bg-accent text-white rounded-br-none"
                         : "bg-[#181a20] border border-white/10 text-zinc-200 rounded-bl-none"
                     }`}
                   >
@@ -305,19 +305,19 @@ export default function VerificationChatModal({ request, onClose }: Verification
             e.preventDefault();
             handleSendMessage();
           }}
-          className="p-4 bg-black/40 border-t border-white/5 flex gap-3 items-center shrink-0"
+          className="p-4 bg-well border-t border-white/5 flex gap-3 items-center shrink-0"
         >
           <input
             type="text"
             placeholder={`Message ${request.name}...`}
             value={inputText}
             onChange={(e) => setInputText(e.target.value)}
-            className="flex-1 bg-zinc-900/90 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#155DFC] transition-colors"
+            className="flex-1 bg-zinc-900/90 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-accent transition-colors"
           />
           <button
             type="submit"
             disabled={!inputText.trim() || sending}
-            className="px-4 py-2.5 bg-[#155DFC] hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95 shadow-lg shadow-[#155DFC]/20 cursor-pointer"
+            className="px-4 py-2.5 bg-accent hover:bg-accent-hover disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors active:scale-95 cursor-pointer"
           >
             {sending ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />}
             <span>Send</span>

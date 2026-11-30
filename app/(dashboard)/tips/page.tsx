@@ -84,9 +84,9 @@ export default function TipsPage() {
   ];
 
   return (
-    <div className="space-y-8 pb-12">
+    <div className="space-y-6 sm:space-y-8 pb-12">
       <div className="border-b border-white/5 pb-6">
-        <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Tips</h1>
+        <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight">Tips</h1>
         <p className="text-zinc-500 text-sm mt-1.5">
           Every tip viewers have sent to hosts during live shows. Totals count succeeded tips only.
         </p>
@@ -94,9 +94,9 @@ export default function TipsPage() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {cards.map((c) => (
-          <div key={c.label} className="bg-[#121214]/40 border border-white/5 rounded-2xl p-5 space-y-1">
-            <span className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">{c.label}</span>
-            <p className="text-2xl font-bold text-white font-mono">{c.value}</p>
+          <div key={c.label} className="bg-surface border border-white/5 rounded-xl p-5 space-y-1">
+            <span className="text-xs font-semibold text-zinc-500 capitalize">{c.label}</span>
+            <p className="text-2xl font-semibold text-white font-mono">{c.value}</p>
           </div>
         ))}
       </div>
@@ -109,10 +109,10 @@ export default function TipsPage() {
               setStatus(f.value);
               setPage(1);
             }}
-            className={`px-4 py-2 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
+            className={`px-4 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
               status === f.value
-                ? "bg-[#155DFC] border-[#155DFC] text-white"
-                : "bg-[#121214]/60 border-white/5 text-zinc-400 hover:text-zinc-200"
+                ? "bg-accent border-accent text-white"
+                : "bg-surface border-white/5 text-zinc-400 hover:text-zinc-200"
             }`}
           >
             {f.label}
@@ -122,17 +122,17 @@ export default function TipsPage() {
 
       {loading && !data ? (
         <div className="flex h-60 items-center justify-center">
-          <Loader2 className="animate-spin text-[#155DFC]" size={32} />
+          <Loader2 className="animate-spin text-accent-fg" size={32} />
         </div>
       ) : !data || data.tips.length === 0 ? (
-        <div className="bg-[#121214]/20 border border-white/5 rounded-3xl p-16 text-center space-y-3">
+        <div className="bg-surface border border-white/5 rounded-2xl p-16 text-center space-y-3">
           <HandCoins className="mx-auto text-zinc-600" size={28} />
           <p className="text-zinc-400 text-sm">No tips match this filter yet.</p>
         </div>
       ) : (
-        <div className="bg-[#121214]/40 border border-white/5 rounded-2xl overflow-x-auto">
-          <table className="w-full text-sm text-left">
-            <thead className="text-xs uppercase tracking-wider text-zinc-500 border-b border-white/5">
+        <div className="bg-surface border border-white/5 rounded-xl overflow-x-auto">
+          <table className="w-full min-w-[720px] whitespace-nowrap text-sm text-left">
+            <thead className="text-xs capitalize text-zinc-500 border-b border-white/5">
               <tr>
                 <th className="px-5 py-4">Date</th>
                 <th className="px-5 py-4">From</th>

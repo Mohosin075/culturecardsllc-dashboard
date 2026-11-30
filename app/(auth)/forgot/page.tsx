@@ -16,28 +16,28 @@ export default function ForgotPasswordPage() {
     return (
       <div className="space-y-8 text-center animate-in fade-in zoom-in duration-300">
         <div className="flex justify-center">
-          <div className="w-20 h-20 bg-green-500/10 text-green-500 rounded-full flex items-center justify-center shadow-lg shadow-green-500/10">
-            <CheckCircle2 size={40} />
+          <div className="w-14 h-14 bg-emerald-500/10 text-emerald-400 rounded-full flex items-center justify-center">
+            <CheckCircle2 size={28} />
           </div>
         </div>
         <div className="space-y-2">
-          <h1 className="text-3xl font-bold text-white tracking-tight">Check your email</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-zinc-50">Check your email</h1>
           <p className="text-zinc-500 text-sm px-4">
             We&apos;ve sent a password reset link to <span className="text-zinc-200 font-semibold">admin@culture.com</span>
           </p>
         </div>
-        <div className="bg-[#111111] border border-white/5 rounded-3xl p-8">
+        <div className="bg-surface border border-white/5 rounded-2xl p-6 sm:p-8">
            <Link
             href="/login"
-            className="w-full bg-white text-black py-4 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+            className="w-full bg-zinc-100 text-zinc-950 hover:bg-white h-11 rounded-lg text-sm font-medium flex items-center justify-center gap-2 transition-colors active:scale-[0.98]"
           >
-            Back to Login
+            Back to sign in
           </Link>
           <button 
             onClick={() => setIsSubmitted(false)}
             className="w-full text-zinc-500 text-sm font-medium mt-6 hover:text-white transition-colors"
           >
-            Didn&apos;t receive the email? <span className="text-[#155DFC] font-bold">Click to resend</span>
+            Didn&apos;t receive the email? <span className="text-accent-fg font-semibold">Click to resend</span>
           </button>
         </div>
       </div>
@@ -46,39 +46,39 @@ export default function ForgotPasswordPage() {
 
   return (
     <div className="space-y-8">
-      <div className="text-center space-y-2">
-        <h1 className="text-3xl font-bold text-white tracking-tight">Forgot Password?</h1>
-        <p className="text-zinc-500 text-sm">No worries, we&apos;ll send you reset instructions.</p>
+      <div className="space-y-2">
+        <h1 className="text-2xl font-semibold tracking-tight text-zinc-50">Reset your password</h1>
+        <p className="text-zinc-500 text-sm">Enter your admin email and we&apos;ll send a reset link</p>
       </div>
 
-      <div className="bg-[#111111] border border-white/5 rounded-3xl p-8 shadow-2xl shadow-blue-500/5">
-        <form onSubmit={handleSubmit} className="space-y-6">
+      <div className="bg-surface border border-white/5 rounded-2xl p-6 sm:p-8">
+        <form onSubmit={handleSubmit} className="space-y-5">
           <div className="space-y-2">
-            <label className="text-xs font-semibold text-zinc-500 uppercase tracking-wider ml-1">Email Address</label>
+            <label className="text-sm text-zinc-400">Email</label>
             <div className="relative group">
-              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 group-focus-within:text-[#155DFC] transition-colors" size={20} />
+              <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 group-focus-within:text-accent-fg transition-colors" size={16} />
               <input
                 required
                 type="email"
                 placeholder="Enter your email"
-                className="w-full bg-black border border-white/10 rounded-2xl py-4 pl-12 pr-4 text-zinc-100 focus:outline-none focus:border-[#155DFC] transition-all placeholder:text-zinc-700"
+                className="w-full bg-well border border-white/10 rounded-lg h-11 pl-10 pr-3 text-sm text-zinc-100 focus:outline-none focus:border-accent transition-colors placeholder:text-zinc-600"
               />
             </div>
           </div>
 
           <button
             type="submit"
-            className="w-full bg-[#155DFC] hover:bg-blue-600 text-white py-4 rounded-2xl font-bold transition-all active:scale-[0.98] shadow-lg shadow-blue-500/20"
+            className="w-full bg-accent hover:bg-accent-hover text-white h-11 rounded-lg text-sm font-medium transition-colors active:scale-[0.98]"
           >
-            Reset Password
+            Send reset link
           </button>
 
           <Link
             href="/login"
             className="w-full flex items-center justify-center gap-2 text-zinc-500 hover:text-white text-sm font-semibold transition-colors pt-2"
           >
-            <ArrowLeft size={18} />
-            Back to Login
+            <ArrowLeft size={16} />
+            Back to sign in
           </Link>
         </form>
       </div>

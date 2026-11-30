@@ -123,13 +123,13 @@ export default function AlertProvider({ children }: { children: React.ReactNode 
             className="absolute inset-0 bg-black/70 backdrop-blur-sm transition-opacity duration-300 animate-in fade-in"
             onClick={() => confirmState.onCancel?.()}
           />
-          <div className="relative w-full max-w-md bg-[#111111]/90 border border-white/10 rounded-3xl shadow-2xl p-6 space-y-6 animate-in fade-in zoom-in-95 duration-200">
+          <div className="relative w-full max-w-md bg-surface border border-white/10 rounded-2xl shadow-2xl p-6 space-y-6 animate-in fade-in zoom-in-95 duration-200">
             <div className="flex items-start gap-4">
-              <div className="p-3 bg-[#155DFC]/10 text-[#155DFC] rounded-2xl shrink-0">
+              <div className="p-3 bg-accent/10 text-accent-fg rounded-xl shrink-0">
                 <Info size={24} />
               </div>
               <div className="space-y-1">
-                <h3 className="text-xl font-bold text-white">{confirmState.title}</h3>
+                <h3 className="text-xl font-semibold text-white">{confirmState.title}</h3>
                 <p className="text-sm text-zinc-400 leading-relaxed">{confirmState.message}</p>
               </div>
             </div>
@@ -143,13 +143,13 @@ export default function AlertProvider({ children }: { children: React.ReactNode 
                     setConfirmState((prev) => ({ ...prev, isOpen: false }));
                   }
                 }}
-                className="px-4 py-2.5 bg-zinc-900 hover:bg-zinc-800 border border-white/5 text-zinc-400 hover:text-zinc-200 rounded-xl text-sm font-semibold transition-all active:scale-95"
+                className="px-4 py-2.5 bg-zinc-900 hover:bg-zinc-800 border border-white/5 text-zinc-400 hover:text-zinc-200 rounded-xl text-sm font-semibold transition-colors active:scale-95"
               >
                 Cancel
               </button>
               <button
                 onClick={confirmState.onConfirm}
-                className="px-5 py-2.5 bg-[#155DFC] hover:bg-blue-600 text-white rounded-xl text-sm font-semibold transition-all active:scale-95 shadow-lg shadow-[#155DFC]/20"
+                className="px-5 py-2.5 bg-accent hover:bg-accent-hover text-white rounded-xl text-sm font-semibold transition-colors active:scale-95"
               >
                 Confirm
               </button>
@@ -165,15 +165,15 @@ export default function AlertProvider({ children }: { children: React.ReactNode 
             className="absolute inset-0 bg-black/70 backdrop-blur-sm transition-opacity duration-300 animate-in fade-in"
             onClick={() => setPromptState((prev) => ({ ...prev, isOpen: false }))}
           />
-          <div className="relative w-full max-w-md bg-[#111111]/90 border border-white/10 rounded-3xl shadow-2xl p-6 space-y-6 animate-in fade-in zoom-in-95 duration-200">
+          <div className="relative w-full max-w-md bg-surface border border-white/10 rounded-2xl shadow-2xl p-6 space-y-6 animate-in fade-in zoom-in-95 duration-200">
             <div className="space-y-2">
-              <h3 className="text-xl font-bold text-white">{promptState.title}</h3>
+              <h3 className="text-xl font-semibold text-white">{promptState.title}</h3>
               <input
                 type="text"
                 placeholder={promptState.placeholder}
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                className="w-full bg-black/40 border border-white/10 rounded-xl py-3 px-4 text-zinc-200 focus:outline-none focus:border-[#155DFC] transition-colors"
+                className="w-full bg-well border border-white/10 rounded-xl py-3 px-4 text-zinc-200 focus:outline-none focus:border-accent transition-colors"
                 onKeyDown={(e) => {
                   if (e.key === "Enter") {
                     promptState.onSubmit(inputValue);
@@ -186,13 +186,13 @@ export default function AlertProvider({ children }: { children: React.ReactNode 
             <div className="flex gap-3 justify-end">
               <button
                 onClick={() => setPromptState((prev) => ({ ...prev, isOpen: false }))}
-                className="px-4 py-2.5 bg-zinc-900 hover:bg-zinc-800 border border-white/5 text-zinc-400 hover:text-zinc-200 rounded-xl text-sm font-semibold transition-all active:scale-95"
+                className="px-4 py-2.5 bg-zinc-900 hover:bg-zinc-800 border border-white/5 text-zinc-400 hover:text-zinc-200 rounded-xl text-sm font-semibold transition-colors active:scale-95"
               >
                 Cancel
               </button>
               <button
                 onClick={() => promptState.onSubmit(inputValue)}
-                className="px-5 py-2.5 bg-[#155DFC] hover:bg-blue-600 text-white rounded-xl text-sm font-semibold transition-all active:scale-95 shadow-lg shadow-[#155DFC]/20"
+                className="px-5 py-2.5 bg-accent hover:bg-accent-hover text-white rounded-xl text-sm font-semibold transition-colors active:scale-95"
               >
                 Submit
               </button>
@@ -215,18 +215,18 @@ function ToastItem({ toast, onClose }: { toast: Toast; onClose: (id: string) => 
   const icons = {
     success: <CheckCircle className="text-green-500" size={20} />,
     error: <AlertCircle className="text-red-500" size={20} />,
-    info: <Info className="text-[#155DFC]" size={20} />,
+    info: <Info className="text-accent-fg" size={20} />,
   };
 
   const bgColors = {
     success: "bg-green-500/10 border-green-500/20",
     error: "bg-red-500/10 border-red-500/20",
-    info: "bg-blue-500/10 border-[#155DFC]/20",
+    info: "bg-accent/10 border-accent/20",
   };
 
   return (
     <div
-      className={`flex items-center gap-3 p-4 rounded-2xl border ${bgColors[toast.type]} bg-[#111111]/90 shadow-lg backdrop-blur-md transition-all duration-300 pointer-events-auto animate-in slide-in-from-bottom-5 fade-in`}
+      className={`flex items-center gap-3 p-4 rounded-xl border ${bgColors[toast.type]} bg-surface shadow-lg backdrop-blur-md transition-colors duration-300 pointer-events-auto animate-in slide-in-from-bottom-5 fade-in`}
     >
       <div className="shrink-0">{icons[toast.type]}</div>
       <div className="flex-1 text-sm font-medium text-zinc-200">{toast.message}</div>

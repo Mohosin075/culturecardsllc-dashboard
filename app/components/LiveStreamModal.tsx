@@ -288,9 +288,9 @@ export default function LiveStreamModal({
         }
       `}</style>
 
-      <div className="relative w-full max-w-5xl bg-[#0f0f10] border border-white/10 rounded-3xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 flex flex-col md:flex-row h-[88vh] md:h-[620px]">
+      <div className="relative w-full max-w-5xl bg-[#0f0f10] border border-white/10 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 flex flex-col md:flex-row h-[88vh] md:h-[620px]">
         {/* Live Video Player Area */}
-        <div className="flex-1 bg-black relative flex items-center justify-center group overflow-hidden">
+        <div className="flex-1 bg-well relative flex items-center justify-center group overflow-hidden">
           {/* Agora Remote Video Render Container */}
           <div
             ref={videoContainerRef}
@@ -299,22 +299,22 @@ export default function LiveStreamModal({
 
           {/* Placeholder / Connecting / Audio-only Screen if video track not published yet */}
           {!hasRemoteVideo && (
-            <div className="flex flex-col items-center justify-center space-y-4 text-center z-10 p-6">
+            <div className="flex flex-col items-center justify-center space-y-4 text-center z-10 p-4 sm:p-6">
               {agoraLoading ? (
                 <div className="flex flex-col items-center gap-3">
-                  <Loader2 className="animate-spin text-[#155DFC]" size={40} />
+                  <Loader2 className="animate-spin text-accent-fg" size={40} />
                   <p className="text-zinc-400 text-xs font-semibold">Connecting to Live Video Channel...</p>
                 </div>
               ) : (
                 <>
                   <div className="relative flex items-center justify-center">
-                    <div className="absolute inset-0 rounded-full bg-[#155DFC]/20 animate-ping w-24 h-24" />
-                    <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-[#155DFC] to-blue-500 flex items-center justify-center shadow-lg shadow-[#155DFC]/30">
-                      <Radio size={32} className="text-white animate-pulse" />
+                    <div className="absolute inset-0 rounded-full bg-accent/20 w-24 h-24" />
+                    <div className="w-16 h-16 rounded-full bg-accent flex items-center justify-center">
+                      <Radio size={32} className="text-white" />
                     </div>
                   </div>
                   <div className="space-y-1">
-                    <h4 className="text-white font-bold text-lg">{stream.title}</h4>
+                    <h4 className="text-white font-semibold text-lg">{stream.title}</h4>
                     <p className="text-zinc-400 text-xs font-medium">Host: <span className="text-zinc-200">{stream.seller}</span></p>
                     <p className="text-zinc-500 text-[11px] pt-1">
                       {streamError ? streamError : "Live audio/channel connected. Host camera feed is ready."}
@@ -327,15 +327,15 @@ export default function LiveStreamModal({
 
           {/* Status Badges Overlay */}
           <div className="absolute top-4 left-4 flex items-center gap-2 z-20">
-            <span className="bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded flex items-center gap-1 uppercase tracking-widest shadow-md">
+            <span className="bg-red-600 text-white text-[11px] font-semibold px-2 py-1 rounded flex items-center gap-1 capitalize shadow-md">
               <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
               Live
             </span>
-            <span className="bg-black/60 backdrop-blur-md text-white text-[10px] font-bold px-2 py-1 rounded flex items-center gap-1 shadow-md">
-              <Users size={12} className="text-blue-400" />
+            <span className="bg-black/60 backdrop-blur-md text-white text-[11px] font-semibold px-2 py-1 rounded flex items-center gap-1 shadow-md">
+              <Users size={12} className="text-accent-fg" />
               {liveViewers} viewers
             </span>
-            <span className="bg-black/60 backdrop-blur-md text-white text-[10px] font-bold px-2 py-1 rounded flex items-center gap-1 shadow-md">
+            <span className="bg-black/60 backdrop-blur-md text-white text-[11px] font-semibold px-2 py-1 rounded flex items-center gap-1 shadow-md">
               <Heart size={12} className="text-red-500 fill-red-500" />
               {liveLikes} likes
             </span>
@@ -346,7 +346,7 @@ export default function LiveStreamModal({
             <button
               type="button"
               onClick={toggleMute}
-              className="p-2 bg-black/60 hover:bg-black/80 backdrop-blur-md border border-white/10 text-white rounded-xl text-xs transition-all cursor-pointer"
+              className="p-2 bg-black/60 hover:bg-black/80 backdrop-blur-md border border-white/10 text-white rounded-xl text-xs transition-colors cursor-pointer"
               title={isMuted ? "Unmute Audio" : "Mute Audio"}
             >
               {isMuted ? <VolumeX size={15} className="text-red-400" /> : <Volume2 size={15} className="text-green-400" />}
@@ -357,18 +357,18 @@ export default function LiveStreamModal({
           <div className="absolute inset-0 pointer-events-none z-30">
             {hearts.map((h) => (
               <div key={h.id} style={h.style} className="absolute bottom-16 text-red-500">
-                <Heart size={28} className="fill-red-500 filter drop-shadow-[0_0_8px_rgba(239,68,68,0.7)]" />
+                <Heart size={28} className="fill-red-500 filter drop-" />
               </div>
             ))}
           </div>
 
           {/* Interaction Bar on Stream */}
-          <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between bg-black/50 backdrop-blur-md border border-white/10 p-3 rounded-2xl z-20">
+          <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between bg-well backdrop-blur-md border border-white/10 p-3 rounded-xl z-20">
             <div className="flex gap-2">
               <button
                 type="button"
                 onClick={handleLike}
-                className="p-2.5 bg-red-600/20 hover:bg-red-600 text-red-500 hover:text-white border border-red-500/30 rounded-xl transition-all cursor-pointer flex items-center gap-2 text-xs font-bold active:scale-95"
+                className="p-2.5 bg-red-600/20 hover:bg-red-600 text-red-500 hover:text-white border border-red-500/30 rounded-xl transition-colors cursor-pointer flex items-center gap-2 text-xs font-semibold active:scale-95"
               >
                 <Heart size={16} className="fill-current" />
                 Like
@@ -376,7 +376,7 @@ export default function LiveStreamModal({
               <button
                 type="button"
                 onClick={() => onToggleFavorite(stream.id)}
-                className={`p-2.5 rounded-xl transition-all cursor-pointer border ${
+                className={`p-2.5 rounded-xl transition-colors cursor-pointer border ${
                   isFavorited
                     ? "bg-yellow-500 text-white border-yellow-500"
                     : "bg-zinc-900/80 hover:bg-zinc-800 text-zinc-400 border-white/5"
@@ -387,7 +387,7 @@ export default function LiveStreamModal({
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="bg-blue-500/10 text-blue-400 text-[10px] font-bold px-2 py-1 rounded border border-blue-500/20 uppercase tracking-wider">
+              <span className="bg-accent/10 text-accent-fg text-[11px] font-semibold px-2 py-1 rounded border border-accent/20 capitalize">
                 {stream.category || "General"}
               </span>
             </div>
@@ -399,8 +399,8 @@ export default function LiveStreamModal({
           {/* Header */}
           <div className="p-4 border-b border-white/5 flex justify-between items-center shrink-0">
             <div>
-              <h3 className="font-bold text-white text-sm">Live Chat</h3>
-              <p className="text-zinc-500 text-[10px]">Real-time stream feed</p>
+              <h3 className="font-semibold text-white text-sm">Live Chat</h3>
+              <p className="text-zinc-500 text-[11px]">Real-time stream feed</p>
             </div>
             <button
               type="button"
@@ -413,12 +413,12 @@ export default function LiveStreamModal({
 
           {/* Chat messages */}
           <div className="flex-1 p-4 overflow-y-auto space-y-3 min-h-0 flex flex-col">
-            <div className="text-[10px] text-zinc-500 bg-white/5 p-2 rounded-xl text-center mb-2">
+            <div className="text-[11px] text-zinc-500 bg-white/5 p-2 rounded-xl text-center mb-2">
               Welcome to the Live Stream Chat room. Maintain respectful communication.
             </div>
             {chatMessages.map((msg) => (
               <div key={msg.id} className="text-xs space-y-0.5">
-                <span className={`font-bold block ${msg.user.startsWith("Admin") ? "text-[#155DFC]" : "text-zinc-400"}`}>
+                <span className={`font-semibold block ${msg.user.startsWith("Admin") ? "text-accent-fg" : "text-zinc-400"}`}>
                   {msg.user}
                 </span>
                 <span className="text-zinc-200 block bg-zinc-900/60 p-2 rounded-xl border border-white/[0.02]">
@@ -437,11 +437,11 @@ export default function LiveStreamModal({
                 placeholder="Send a message..."
                 value={newMsg}
                 onChange={(e) => setNewMsg(e.target.value)}
-                className="flex-1 bg-zinc-900 border border-white/5 rounded-xl py-2 px-3 text-xs text-zinc-200 focus:outline-none focus:border-[#155DFC]"
+                className="flex-1 bg-zinc-900 border border-white/5 rounded-xl py-2 px-3 text-xs text-zinc-200 focus:outline-none focus:border-accent"
               />
               <button
                 type="submit"
-                className="p-2 bg-[#155DFC] hover:bg-blue-600 text-white rounded-xl transition-colors cursor-pointer"
+                className="p-2 bg-accent hover:bg-accent-hover text-white rounded-xl transition-colors cursor-pointer"
               >
                 <Send size={14} />
               </button>

@@ -60,7 +60,7 @@ export default function OrdersPage() {
       icon: DollarSign,
       color: "text-emerald-400 border-emerald-500/20",
       bgGrad: "from-emerald-500/10 to-teal-500/5",
-      glow: "hover:shadow-[0_0_30px_rgba(16,185,129,0.15)]",
+      glow: "",
     },
     {
       name: "Pending Shipments",
@@ -68,15 +68,15 @@ export default function OrdersPage() {
       icon: Clock,
       color: "text-amber-400 border-amber-500/20",
       bgGrad: "from-amber-500/10 to-orange-500/5",
-      glow: "hover:shadow-[0_0_30px_rgba(245,158,11,0.15)]",
+      glow: "",
     },
     {
       name: "Completed Deliveries",
       value: deliveredCount.toLocaleString(),
       icon: CheckCircle,
-      color: "text-blue-400 border-blue-500/20",
+      color: "text-accent-fg border-accent/20",
       bgGrad: "from-blue-500/10 to-indigo-500/5",
-      glow: "hover:shadow-[0_0_30px_rgba(59,130,246,0.15)]",
+      glow: "",
     },
     {
       name: "Order Retention Rate",
@@ -84,7 +84,7 @@ export default function OrdersPage() {
       icon: Percent,
       color: "text-purple-400 border-purple-500/20",
       bgGrad: "from-purple-500/10 to-pink-500/5",
-      glow: "hover:shadow-[0_0_30px_rgba(168,85,247,0.15)]",
+      glow: "",
     },
   ];
 
@@ -131,7 +131,7 @@ export default function OrdersPage() {
   if (loading && orders.length === 0) {
     return (
       <div className="flex h-[80vh] items-center justify-center">
-        <Loader2 className="animate-spin text-[#155DFC]" size={40} />
+        <Loader2 className="animate-spin text-accent-fg" size={40} />
       </div>
     );
   }
@@ -140,13 +140,13 @@ export default function OrdersPage() {
   }
 
   return (
-    <div className="space-y-8 pb-12 animate-in fade-in duration-300">
+    <div className="space-y-6 sm:space-y-8 pb-12 animate-in fade-in duration-300">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-white flex items-center gap-3">
+          <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight flex items-center gap-3">
             Orders & Purchases
-            {loading && <Loader2 className="animate-spin text-[#155DFC]" size={20} />}
+            {loading && <Loader2 className="animate-spin text-accent-fg" size={20} />}
           </h1>
           <p className="text-zinc-500 text-sm mt-1">
             Manage buyer purchases, track delivery statuses, and handle customer payouts or refunds.
@@ -155,18 +155,18 @@ export default function OrdersPage() {
       </div>
 
       {/* Dynamic Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         {stats.map((stat, idx) => (
           <div
             key={idx}
-            className={`group bg-gradient-to-br ${stat.bgGrad} border border-white/5 p-6 rounded-2xl transition-all duration-300 hover:scale-[1.02] hover:border-white/10 ${stat.glow} flex items-center justify-between`}
+            className={`group bg-surface border border-white/5 p-4 sm:p-6 rounded-xl transition-colors duration-300 hover:border-white/10 flex items-center justify-between`}
           >
             <div className="space-y-2">
-              <p className="text-zinc-500 text-xs font-bold uppercase tracking-wider">{stat.name}</p>
-              <h3 className="text-2xl font-bold text-white tracking-tight">{stat.value}</h3>
+              <p className="text-zinc-500 text-xs font-semibold capitalize">{stat.name}</p>
+              <h3 className="text-2xl font-semibold text-white tracking-tight">{stat.value}</h3>
             </div>
-            <div className={`w-12 h-12 rounded-xl bg-black/40 border ${stat.color} flex items-center justify-center`}>
-              <stat.icon size={22} />
+            <div className={`w-10 h-10 rounded-lg bg-well border border-white/[0.06] text-zinc-400 flex items-center justify-center shrink-0`}>
+              <stat.icon size={18} />
             </div>
           </div>
         ))}
@@ -181,7 +181,7 @@ export default function OrdersPage() {
             placeholder="Search orders by ID, buyer, seller, or item..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-[#111111] border border-white/5 rounded-xl py-3 pl-12 pr-4 text-zinc-300 focus:outline-none focus:border-[#155DFC] transition-colors"
+            className="w-full bg-surface border border-white/5 rounded-xl py-3 pl-12 pr-4 text-zinc-300 focus:outline-none focus:border-accent transition-colors"
           />
         </div>
 
@@ -189,16 +189,16 @@ export default function OrdersPage() {
         <div className="relative">
           <button
             onClick={() => setIsFilterOpen(!isFilterOpen)}
-            className={`flex items-center gap-2 bg-[#111111] border px-4 py-3 rounded-xl text-zinc-300 hover:bg-white/5 transition-colors cursor-pointer ${
+            className={`flex items-center gap-2 bg-surface border px-4 py-3 rounded-xl text-zinc-300 hover:bg-white/5 transition-colors cursor-pointer ${
               isFilterOpen || statusFilter !== "All"
-                ? "border-[#155DFC] text-white"
+                ? "border-accent text-white"
                 : "border-white/5"
             }`}
           >
             <Filter size={18} />
             <span className="font-medium">Filter</span>
             {(statusFilter !== "All") && (
-              <span className="w-2 h-2 rounded-full bg-[#155DFC]" />
+              <span className="w-2 h-2 rounded-full bg-accent" />
             )}
           </button>
 
@@ -207,14 +207,14 @@ export default function OrdersPage() {
               {/* Overlay to close popover */}
               <div className="fixed inset-0 z-40" onClick={() => setIsFilterOpen(false)} />
               
-              <div className="absolute right-0 mt-2 w-64 bg-[#111111]/95 border border-white/10 rounded-2xl p-5 shadow-2xl z-50 space-y-4 animate-in fade-in slide-in-from-top-2 duration-150 backdrop-blur-md">
+              <div className="absolute right-0 mt-2 w-64 bg-surface border border-white/10 rounded-xl p-5 shadow-2xl z-50 space-y-4 animate-in fade-in slide-in-from-top-2 duration-150 backdrop-blur-md">
                 <div className="flex justify-between items-center pb-2 border-b border-white/5">
-                  <span className="text-xs font-bold text-white uppercase tracking-wider">Filters</span>
+                  <span className="text-xs font-semibold text-white capitalize">Filters</span>
                   <button
                     onClick={() => {
                       setStatusFilter("All");
                     }}
-                    className="text-[10px] text-[#155DFC] hover:underline font-bold"
+                    className="text-[11px] text-accent-fg hover:underline font-semibold"
                   >
                     Clear All
                   </button>
@@ -222,16 +222,16 @@ export default function OrdersPage() {
 
                 {/* Status Filter Pills */}
                 <div className="space-y-2">
-                  <label className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider block">Status</label>
+                  <label className="text-[11px] text-zinc-500 font-semibold capitalize block">Status</label>
                   <div className="flex flex-wrap gap-1.5">
                     {["All", "Delivered", "Shipped", "Pending", "Cancelled"].map((status) => (
                       <button
                         key={status}
                         onClick={() => setStatusFilter(status)}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                        className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                           statusFilter.toLowerCase() === status.toLowerCase()
-                            ? "bg-[#155DFC] text-white shadow-lg shadow-[#155DFC]/20"
-                            : "bg-black/40 text-zinc-400 hover:text-white border border-white/5"
+                            ? "bg-accent text-white"
+                            : "bg-well text-zinc-400 hover:text-white border border-white/5"
                         }`}
                       >
                         {status}
@@ -246,11 +246,11 @@ export default function OrdersPage() {
       </div>
 
       {/* Table Container */}
-      <div className="bg-[#111111] border border-white/5 rounded-2xl overflow-hidden shadow-2xl">
+      <div className="bg-surface border border-white/5 rounded-xl overflow-hidden shadow-2xl">
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
+          <table className="w-full min-w-[720px] whitespace-nowrap text-left border-collapse">
             <thead>
-              <tr className="border-b border-white/5 text-zinc-500 text-sm uppercase tracking-wider">
+              <tr className="border-b border-white/5 text-zinc-500 text-sm capitalize">
                 <th className="px-6 py-4 font-medium text-xs">Order ID</th>
                 <th className="px-6 py-4 font-medium text-xs">Buyer</th>
                 <th className="px-6 py-4 font-medium text-xs">Seller</th>
@@ -274,7 +274,7 @@ export default function OrdersPage() {
                     <td className="px-6 py-4 text-sm font-mono text-zinc-500">{order.id}</td>
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-[#155DFC]/20 border border-[#155DFC]/30 flex items-center justify-center text-white text-xs font-bold shrink-0">
+                        <div className="w-8 h-8 rounded-full bg-accent/20 border border-accent/30 flex items-center justify-center text-white text-xs font-semibold shrink-0">
                           {order.buyer?.charAt(0) || "B"}
                         </div>
                         <span className="font-semibold text-zinc-200 truncate max-w-[120px]">{order.buyer}</span>
@@ -286,7 +286,7 @@ export default function OrdersPage() {
                     <td className="px-6 py-4">
                       <span className="text-zinc-200 font-medium truncate max-w-[180px] block">{order.item}</span>
                     </td>
-                    <td className="px-6 py-4 font-bold text-[#10b981] text-lg">
+                    <td className="px-6 py-4 font-semibold text-[#10b981] text-lg">
                       {typeof order.totalPrice === "number" ? formatCurrency(order.totalPrice) : order.totalPrice}
                     </td>
                     <td className="px-6 py-4">
@@ -295,7 +295,7 @@ export default function OrdersPage() {
                           order.status === "Delivered"
                             ? "bg-green-500/10 text-green-500 border-green-500/20"
                             : order.status === "Shipped"
-                            ? "bg-blue-500/10 text-blue-500 border-blue-500/20"
+                            ? "bg-accent/10 text-accent-fg border-accent/20"
                             : order.status === "Pending"
                             ? "bg-yellow-500/10 text-yellow-500 border-yellow-500/20"
                             : "bg-red-500/10 text-red-500 border-red-500/20"
@@ -311,21 +311,21 @@ export default function OrdersPage() {
                       <div className="flex items-center justify-center gap-2 text-zinc-500">
                         <button
                           onClick={() => setSelectedOrder(order)}
-                          className="p-2 bg-black/40 hover:bg-[#155DFC]/20 border border-white/5 hover:border-[#155DFC]/30 text-zinc-400 hover:text-white rounded-xl transition-all cursor-pointer"
+                          className="p-2 bg-well hover:bg-accent/20 border border-white/5 hover:border-accent/30 text-zinc-400 hover:text-white rounded-xl transition-colors cursor-pointer"
                           title="View Order"
                         >
                           <Eye size={16} />
                         </button>
                         <button
                           onClick={() => handleRefund(order)}
-                          className="p-2 bg-black/40 hover:bg-orange-500/20 border border-white/5 hover:border-orange-500/30 text-zinc-400 hover:text-orange-500 rounded-xl transition-all cursor-pointer"
+                          className="p-2 bg-well hover:bg-orange-500/20 border border-white/5 hover:border-orange-500/30 text-zinc-400 hover:text-orange-500 rounded-xl transition-colors cursor-pointer"
                           title="Refund/Return"
                         >
                           <RefreshCcw size={16} />
                         </button>
                         <button
                           onClick={() => showAlert("Seller payouts are automatically processed and completed via Stripe Connect once the order delivery status changes to 'Delivered'.", "info")}
-                          className="p-2 bg-black/40 hover:bg-green-500/20 border border-white/5 hover:border-green-500/30 text-zinc-400 hover:text-green-500 rounded-xl transition-all cursor-pointer"
+                          className="p-2 bg-well hover:bg-green-500/20 border border-white/5 hover:border-green-500/30 text-zinc-400 hover:text-green-500 rounded-xl transition-colors cursor-pointer"
                           title="Payout Info"
                         >
                           <DollarSign size={16} />

@@ -61,17 +61,17 @@ export default function DocumentPreviewModal({
       />
 
       {/* Modal Card */}
-      <div className="relative w-full max-w-4xl bg-[#111111] border border-white/10 rounded-3xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 flex flex-col max-h-[90vh]">
+      <div className="relative w-full max-w-4xl bg-surface border border-white/10 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="p-5 border-b border-white/5 flex items-center justify-between bg-black/30 shrink-0">
+        <div className="p-5 border-b border-white/5 flex items-center justify-between bg-well shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+            <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent-fg">
               <FileText size={20} />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-lg font-bold text-white leading-tight">{docName}</h2>
-                <span className="bg-yellow-500/10 text-yellow-500 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border border-yellow-500/20">
+                <h2 className="text-lg font-semibold text-white leading-tight">{docName}</h2>
+                <span className="bg-yellow-500/10 text-yellow-500 text-[11px] font-semibold capitalize px-2 py-0.5 rounded-md border border-yellow-500/20">
                   {request.status}
                 </span>
               </div>
@@ -85,7 +85,7 @@ export default function DocumentPreviewModal({
             <button
               type="button"
               onClick={handleDownload}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-300 hover:text-white rounded-xl text-xs font-semibold transition-all cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-300 hover:text-white rounded-xl text-xs font-semibold transition-colors cursor-pointer"
               title="Download Document"
             >
               <Download size={14} />
@@ -102,7 +102,7 @@ export default function DocumentPreviewModal({
         </div>
 
         {/* Toolbar & Controls */}
-        <div className="px-5 py-2.5 bg-black/40 border-b border-white/5 flex items-center justify-between text-xs text-zinc-400 shrink-0">
+        <div className="px-5 py-2.5 bg-well border-b border-white/5 flex items-center justify-between text-xs text-zinc-400 shrink-0">
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1">
               <User size={13} className="text-zinc-500" />
@@ -146,27 +146,27 @@ export default function DocumentPreviewModal({
         </div>
 
         {/* Preview Area */}
-        <div className="flex-1 overflow-auto p-6 bg-black/60 flex items-center justify-center min-h-[350px]">
+        <div className="flex-1 overflow-auto p-4 sm:p-6 bg-black/60 flex items-center justify-center min-h-[350px]">
           {docUrl ? (
             <div
               style={{
                 transform: `scale(${zoom / 100}) rotate(${rotation}deg)`,
                 transition: "transform 0.2s ease-out",
               }}
-              className="origin-center shadow-2xl rounded-2xl overflow-hidden max-w-full"
+              className="origin-center shadow-2xl rounded-xl overflow-hidden max-w-full"
             >
               {docUrl.match(/\.(jpeg|jpg|gif|png|webp)($|\?)/i) ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={docUrl}
                   alt={docName}
-                  className="max-h-[500px] object-contain rounded-2xl border border-white/10"
+                  className="max-h-[500px] object-contain rounded-xl border border-white/10"
                 />
               ) : (
                 <iframe
                   src={docUrl}
                   title={docName}
-                  className="w-[600px] h-[450px] bg-white rounded-2xl border border-white/10"
+                  className="w-[600px] h-[450px] bg-white rounded-xl border border-white/10"
                 />
               )}
             </div>
@@ -181,7 +181,7 @@ export default function DocumentPreviewModal({
             >
               {isIdCard ? (
                 /* Government / State ID Card Preview */
-                <div className="w-[480px] h-[290px] bg-gradient-to-br from-zinc-900 via-[#181a20] to-zinc-950 border border-white/15 rounded-2xl p-6 shadow-2xl relative overflow-hidden flex flex-col justify-between text-zinc-200">
+                <div className="w-[480px] h-[290px] bg-gradient-to-br from-zinc-900 via-[#181a20] to-zinc-950 border border-white/15 rounded-xl p-4 sm:p-6 shadow-2xl relative overflow-hidden flex flex-col justify-between text-zinc-200">
                   {/* Watermark effect */}
                   <div className="absolute -right-10 -bottom-10 opacity-5 pointer-events-none">
                     <ShieldCheck size={260} />
@@ -190,10 +190,10 @@ export default function DocumentPreviewModal({
                   {/* Top ID Header */}
                   <div className="flex justify-between items-start border-b border-white/10 pb-3">
                     <div>
-                      <span className="text-[10px] tracking-[0.25em] uppercase text-blue-400 font-extrabold block">Official Identification</span>
-                      <h3 className="text-base font-bold text-white">NATIONAL VERIFICATION ID</h3>
+                      <span className="text-[11px] tracking-[0.25em] capitalize text-accent-fg font-semibold block">Official Identification</span>
+                      <h3 className="text-base font-semibold text-white">NATIONAL VERIFICATION ID</h3>
                     </div>
-                    <div className="flex items-center gap-1.5 px-2.5 py-1 bg-green-500/10 border border-green-500/20 rounded-md text-green-400 text-[10px] font-bold">
+                    <div className="flex items-center gap-1.5 px-2.5 py-1 bg-green-500/10 border border-green-500/20 rounded-md text-green-400 text-[11px] font-semibold">
                       <ShieldCheck size={12} />
                       OFFICIAL
                     </div>
@@ -204,8 +204,8 @@ export default function DocumentPreviewModal({
                     {/* Photo slot */}
                     <div className="aspect-[3/4] bg-zinc-800 border border-white/10 rounded-xl flex flex-col items-center justify-center text-zinc-500 relative overflow-hidden">
                       <User size={48} className="text-zinc-600" />
-                      <span className="text-[9px] font-bold text-zinc-400 mt-1 uppercase">Photo ID</span>
-                      <div className="absolute bottom-1 bg-[#155DFC]/30 px-2 py-0.5 rounded text-[8px] text-blue-300 font-mono">
+                      <span className="text-[11px] font-semibold text-zinc-400 mt-1 capitalize">Photo ID</span>
+                      <div className="absolute bottom-1 bg-accent/30 px-2 py-0.5 rounded text-[11px] text-accent-fg font-mono">
                         VERIFIED
                       </div>
                     </div>
@@ -213,66 +213,66 @@ export default function DocumentPreviewModal({
                     {/* Details */}
                     <div className="col-span-2 space-y-2 text-xs">
                       <div>
-                        <span className="text-[9px] uppercase tracking-wider text-zinc-500 block">Full Legal Name</span>
-                        <span className="font-bold text-white text-sm">{request.name}</span>
+                        <span className="text-[11px] capitalize text-zinc-500 block">Full Legal Name</span>
+                        <span className="font-semibold text-white text-sm">{request.name}</span>
                       </div>
                       <div>
-                        <span className="text-[9px] uppercase tracking-wider text-zinc-500 block">Email Address</span>
+                        <span className="text-[11px] capitalize text-zinc-500 block">Email Address</span>
                         <span className="font-mono text-zinc-300 text-[11px]">{request.email}</span>
                       </div>
                       <div className="grid grid-cols-2 gap-2 pt-1">
                         <div>
-                          <span className="text-[9px] uppercase tracking-wider text-zinc-500 block">Document ID</span>
-                          <span className="font-mono text-zinc-300 text-[10px]">ID-{request.id.slice(-8).toUpperCase()}</span>
+                          <span className="text-[11px] capitalize text-zinc-500 block">Document ID</span>
+                          <span className="font-mono text-zinc-300 text-[11px]">ID-{request.id.slice(-8).toUpperCase()}</span>
                         </div>
                         <div>
-                          <span className="text-[9px] uppercase tracking-wider text-zinc-500 block">Category</span>
-                          <span className="text-blue-400 font-semibold text-[11px]">{request.category}</span>
+                          <span className="text-[11px] capitalize text-zinc-500 block">Category</span>
+                          <span className="text-accent-fg font-semibold text-[11px]">{request.category}</span>
                         </div>
                       </div>
                     </div>
                   </div>
 
                   {/* ID Footer */}
-                  <div className="border-t border-white/10 pt-2 flex justify-between items-center text-[10px] font-mono text-zinc-500">
+                  <div className="border-t border-white/10 pt-2 flex justify-between items-center text-[11px] font-mono text-zinc-500">
                     <span>DOC NO: {request.id.slice(0, 16).toUpperCase()}</span>
                     <span>SUBMITTED: {request.submitted}</span>
                   </div>
                 </div>
               ) : isLicense ? (
                 /* Business / Commercial License Certificate */
-                <div className="w-[520px] h-[340px] bg-gradient-to-br from-[#13151b] via-[#101217] to-zinc-950 border border-white/15 rounded-2xl p-7 shadow-2xl relative overflow-hidden flex flex-col justify-between text-zinc-200">
+                <div className="w-[520px] h-[340px] bg-gradient-to-br from-[#13151b] via-[#101217] to-zinc-950 border border-white/15 rounded-xl p-7 shadow-2xl relative overflow-hidden flex flex-col justify-between text-zinc-200">
                   <div className="text-center space-y-1 border-b border-white/10 pb-3">
-                    <span className="text-[10px] tracking-[0.3em] uppercase text-yellow-400 font-bold block">Commercial Registry</span>
-                    <h3 className="text-base font-bold text-white tracking-wide">CERTIFICATE OF BUSINESS LICENSE</h3>
-                    <p className="text-[10px] text-zinc-500">Authorized by Merchant Commerce Commission</p>
+                    <span className="text-[11px] tracking-[0.3em] capitalize text-yellow-400 font-semibold block">Commercial Registry</span>
+                    <h3 className="text-base font-semibold text-white">CERTIFICATE OF BUSINESS LICENSE</h3>
+                    <p className="text-[11px] text-zinc-500">Authorized by Merchant Commerce Commission</p>
                   </div>
 
                   <div className="space-y-3 my-auto text-xs px-4">
                     <div className="text-center">
-                      <span className="text-[10px] uppercase text-zinc-500 block">This certifies that</span>
-                      <span className="text-lg font-bold text-white">{request.name}</span>
+                      <span className="text-[11px] capitalize text-zinc-500 block">This certifies that</span>
+                      <span className="text-lg font-semibold text-white">{request.name}</span>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-2 bg-black/40 p-3 rounded-xl border border-white/5 text-center">
+                    <div className="grid grid-cols-3 gap-2 bg-well p-3 rounded-xl border border-white/5 text-center">
                       <div>
-                        <span className="text-[9px] text-zinc-500 block uppercase">License ID</span>
+                        <span className="text-[11px] text-zinc-500 block capitalize">License ID</span>
                         <span className="font-mono text-zinc-300 text-[11px]">LIC-{request.id.slice(0, 8).toUpperCase()}</span>
                       </div>
                       <div>
-                        <span className="text-[9px] text-zinc-500 block uppercase">Sector</span>
-                        <span className="font-medium text-blue-400 text-[11px]">{request.category}</span>
+                        <span className="text-[11px] text-zinc-500 block capitalize">Sector</span>
+                        <span className="font-medium text-accent-fg text-[11px]">{request.category}</span>
                       </div>
                       <div>
-                        <span className="text-[9px] text-zinc-500 block uppercase">Valid From</span>
+                        <span className="text-[11px] text-zinc-500 block capitalize">Valid From</span>
                         <span className="text-zinc-300 text-[11px]">{request.submitted}</span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="border-t border-white/10 pt-3 flex justify-between items-center text-[10px] text-zinc-500">
+                  <div className="border-t border-white/10 pt-3 flex justify-between items-center text-[11px] text-zinc-500">
                     <span className="font-mono">STATUS: {request.status.toUpperCase()}</span>
-                    <span className="text-green-400 font-bold flex items-center gap-1">
+                    <span className="text-green-400 font-semibold flex items-center gap-1">
                       <ShieldCheck size={13} />
                       VALID COMMERCIAL SEAL
                     </span>
@@ -280,16 +280,16 @@ export default function DocumentPreviewModal({
                 </div>
               ) : (
                 /* Standard Generic Verification Document */
-                <div className="w-[450px] h-[300px] bg-zinc-900 border border-white/15 rounded-2xl p-6 shadow-2xl flex flex-col justify-between">
+                <div className="w-[450px] h-[300px] bg-zinc-900 border border-white/15 rounded-xl p-4 sm:p-6 shadow-2xl flex flex-col justify-between">
                   <div className="flex items-center gap-3 border-b border-white/10 pb-3">
-                    <FileText size={24} className="text-blue-500" />
+                    <FileText size={24} className="text-accent-fg" />
                     <div>
-                      <h4 className="font-bold text-white text-sm">{docName}</h4>
+                      <h4 className="font-semibold text-white text-sm">{docName}</h4>
                       <p className="text-xs text-zinc-500">{request.name} • {request.category}</p>
                     </div>
                   </div>
 
-                  <div className="bg-black/30 p-4 rounded-xl border border-white/5 text-xs space-y-2 text-zinc-400">
+                  <div className="bg-well p-4 rounded-xl border border-white/5 text-xs space-y-2 text-zinc-400">
                     <p>Submitted Document Verification File: <strong className="text-zinc-200">{docName}</strong></p>
                     <p>Applicant: <strong className="text-zinc-200">{request.name}</strong></p>
                     <p>Registration ID: <strong className="font-mono text-zinc-200">{request.id}</strong></p>
@@ -298,7 +298,7 @@ export default function DocumentPreviewModal({
 
                   <div className="text-[11px] text-zinc-500 flex justify-between items-center">
                     <span>Format: Official Digital Submission</span>
-                    <span className="text-blue-400 font-semibold">Ready for Review</span>
+                    <span className="text-accent-fg font-semibold">Ready for Review</span>
                   </div>
                 </div>
               )}
@@ -307,7 +307,7 @@ export default function DocumentPreviewModal({
         </div>
 
         {/* Footer with Quick Review Actions */}
-        <div className="p-5 border-t border-white/5 bg-black/40 flex items-center justify-between shrink-0">
+        <div className="p-5 border-t border-white/5 bg-well flex items-center justify-between shrink-0">
           <div className="text-xs text-zinc-500">
             Verify all applicant credentials before taking action.
           </div>
@@ -319,7 +319,7 @@ export default function DocumentPreviewModal({
                 onReject(request.id);
                 onClose();
               }}
-              className="px-5 py-2.5 bg-red-600/10 hover:bg-red-600 text-red-500 hover:text-white border border-red-500/20 rounded-xl font-bold text-xs flex items-center gap-2 transition-all active:scale-95 cursor-pointer"
+              className="px-5 py-2.5 bg-red-600/10 hover:bg-red-600 text-red-500 hover:text-white border border-red-500/20 rounded-xl font-semibold text-xs flex items-center gap-2 transition-colors active:scale-95 cursor-pointer"
             >
               <AlertTriangle size={15} />
               Reject Request
@@ -330,7 +330,7 @@ export default function DocumentPreviewModal({
                 onApprove(request.id);
                 onClose();
               }}
-              className="px-5 py-2.5 bg-green-600 hover:bg-green-500 text-white rounded-xl font-bold text-xs flex items-center gap-2 transition-all active:scale-95 shadow-lg shadow-green-600/20 cursor-pointer"
+              className="px-5 py-2.5 bg-green-600 hover:bg-green-500 text-white rounded-xl font-semibold text-xs flex items-center gap-2 transition-colors active:scale-95 cursor-pointer"
             >
               <Check size={15} />
               Approve Verification

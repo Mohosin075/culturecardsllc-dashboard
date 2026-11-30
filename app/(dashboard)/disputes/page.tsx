@@ -83,9 +83,9 @@ export default function DisputesPage() {
       name: "Total Disputes Filed",
       value: totalCount.toLocaleString(),
       icon: FolderLock,
-      color: "text-blue-400 border-blue-500/20",
+      color: "text-accent-fg border-accent/20",
       bgGrad: "from-blue-500/10 to-indigo-500/5",
-      glow: "hover:shadow-[0_0_30px_rgba(59,130,246,0.15)]",
+      glow: "",
     },
     {
       name: "Pending Review",
@@ -93,7 +93,7 @@ export default function DisputesPage() {
       icon: Clock,
       color: "text-amber-400 border-amber-500/20",
       bgGrad: "from-amber-500/10 to-orange-500/5",
-      glow: "hover:shadow-[0_0_30px_rgba(245,158,11,0.15)]",
+      glow: "",
     },
     {
       name: "Resolved Cases",
@@ -101,7 +101,7 @@ export default function DisputesPage() {
       icon: UserCheck,
       color: "text-emerald-400 border-emerald-500/20",
       bgGrad: "from-emerald-500/10 to-teal-500/5",
-      glow: "hover:shadow-[0_0_30px_rgba(16,185,129,0.15)]",
+      glow: "",
     },
     {
       name: "High Priority Cases",
@@ -109,7 +109,7 @@ export default function DisputesPage() {
       icon: ShieldAlert,
       color: "text-red-400 border-red-500/20",
       bgGrad: "from-red-500/10 to-pink-500/5",
-      glow: "hover:shadow-[0_0_30px_rgba(239,68,68,0.15)]",
+      glow: "",
     },
   ];
 
@@ -144,11 +144,11 @@ export default function DisputesPage() {
         const mapped = res.messages.map((m: any) => {
           let color = "text-zinc-500 bg-zinc-800/20 border-zinc-700/20";
           if (m.senderId === adminId) {
-            color = "text-white bg-[#155DFC]/20 border-[#155DFC]/30";
+            color = "text-white bg-accent/20 border-accent/30";
           } else if (m.senderName === reportedName) {
             color = "text-teal-400 bg-teal-500/10 border-teal-500/20";
           } else if (m.senderName === reporterName) {
-            color = "text-blue-400 bg-blue-500/10 border-blue-500/20";
+            color = "text-accent-fg bg-accent/10 border-accent/20";
           }
 
           return {
@@ -213,7 +213,7 @@ export default function DisputesPage() {
           senderName: "Moderator (You)",
           text: messageText,
           time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-          color: "text-white bg-[#155DFC]/20 border-[#155DFC]/30"
+          color: "text-white bg-accent/20 border-accent/30"
         }
       ]);
     } catch (err: any) {
@@ -260,7 +260,7 @@ export default function DisputesPage() {
   if (loading && disputes.length === 0) {
     return (
       <div className="flex h-[80vh] items-center justify-center">
-        <Loader2 className="animate-spin text-[#155DFC]" size={40} />
+        <Loader2 className="animate-spin text-accent-fg" size={40} />
       </div>
     );
   }
@@ -269,13 +269,13 @@ export default function DisputesPage() {
   }
 
   return (
-    <div className="space-y-8 pb-12 animate-in fade-in duration-300">
+    <div className="space-y-6 sm:space-y-8 pb-12 animate-in fade-in duration-300">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-white flex items-center gap-3">
+          <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight flex items-center gap-3">
             Dispute Management
-            {loading && <Loader2 className="animate-spin text-[#155DFC]" size={20} />}
+            {loading && <Loader2 className="animate-spin text-accent-fg" size={20} />}
           </h1>
           <p className="text-zinc-500 text-sm mt-1">
             Review user-reported cases, audit transaction trade evidence, and moderate chat support channels.
@@ -284,18 +284,18 @@ export default function DisputesPage() {
       </div>
 
       {/* Dynamic Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         {stats.map((stat, idx) => (
           <div
             key={idx}
-            className={`group bg-gradient-to-br ${stat.bgGrad} border border-white/5 p-6 rounded-2xl transition-all duration-300 hover:scale-[1.02] hover:border-white/10 ${stat.glow} flex items-center justify-between`}
+            className={`group bg-surface border border-white/5 p-4 sm:p-6 rounded-xl transition-colors duration-300 hover:border-white/10 flex items-center justify-between`}
           >
             <div className="space-y-2">
-              <p className="text-zinc-500 text-xs font-bold uppercase tracking-wider">{stat.name}</p>
-              <h3 className="text-2xl font-bold text-white tracking-tight">{stat.value}</h3>
+              <p className="text-zinc-500 text-xs font-semibold capitalize">{stat.name}</p>
+              <h3 className="text-2xl font-semibold text-white tracking-tight">{stat.value}</h3>
             </div>
-            <div className={`w-12 h-12 rounded-xl bg-black/40 border ${stat.color} flex items-center justify-center`}>
-              <stat.icon size={22} />
+            <div className={`w-10 h-10 rounded-lg bg-well border border-white/[0.06] text-zinc-400 flex items-center justify-center shrink-0`}>
+              <stat.icon size={18} />
             </div>
           </div>
         ))}
@@ -310,7 +310,7 @@ export default function DisputesPage() {
             placeholder="Search disputes by ID, user, target, description..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-[#111111] border border-white/5 rounded-xl py-3 pl-12 pr-4 text-zinc-300 focus:outline-none focus:border-[#155DFC] transition-colors"
+            className="w-full bg-surface border border-white/5 rounded-xl py-3 pl-12 pr-4 text-zinc-300 focus:outline-none focus:border-accent transition-colors"
           />
         </div>
 
@@ -318,16 +318,16 @@ export default function DisputesPage() {
         <div className="relative">
           <button
             onClick={() => setIsFilterOpen(!isFilterOpen)}
-            className={`flex items-center gap-2 bg-[#111111] border px-4 py-3 rounded-xl text-zinc-300 hover:bg-white/5 transition-colors cursor-pointer ${
+            className={`flex items-center gap-2 bg-surface border px-4 py-3 rounded-xl text-zinc-300 hover:bg-white/5 transition-colors cursor-pointer ${
               isFilterOpen || statusFilter !== "All" || priorityFilter !== "All"
-                ? "border-[#155DFC] text-white"
+                ? "border-accent text-white"
                 : "border-white/5"
             }`}
           >
             <Filter size={18} />
             <span className="font-medium">Filter</span>
             {(statusFilter !== "All" || priorityFilter !== "All") && (
-              <span className="w-2 h-2 rounded-full bg-[#155DFC]" />
+              <span className="w-2 h-2 rounded-full bg-accent" />
             )}
           </button>
 
@@ -336,15 +336,15 @@ export default function DisputesPage() {
               {/* Overlay to close popover */}
               <div className="fixed inset-0 z-40" onClick={() => setIsFilterOpen(false)} />
               
-              <div className="absolute right-0 mt-2 w-64 bg-[#111111]/95 border border-white/10 rounded-2xl p-5 shadow-2xl z-50 space-y-4 animate-in fade-in slide-in-from-top-2 duration-150 backdrop-blur-md">
+              <div className="absolute right-0 mt-2 w-64 bg-surface border border-white/10 rounded-xl p-5 shadow-2xl z-50 space-y-4 animate-in fade-in slide-in-from-top-2 duration-150 backdrop-blur-md">
                 <div className="flex justify-between items-center pb-2 border-b border-white/5">
-                  <span className="text-xs font-bold text-white uppercase tracking-wider">Filters</span>
+                  <span className="text-xs font-semibold text-white capitalize">Filters</span>
                   <button
                     onClick={() => {
                       setStatusFilter("All");
                       setPriorityFilter("All");
                     }}
-                    className="text-[10px] text-[#155DFC] hover:underline font-bold"
+                    className="text-[11px] text-accent-fg hover:underline font-semibold"
                   >
                     Clear All
                   </button>
@@ -352,16 +352,16 @@ export default function DisputesPage() {
 
                 {/* Status Filter Pills */}
                 <div className="space-y-2">
-                  <label className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider block">Status</label>
+                  <label className="text-[11px] text-zinc-500 font-semibold capitalize block">Status</label>
                   <div className="flex flex-wrap gap-1.5">
                     {["All", "Open", "Reviewing", "Resolved", "Rejected"].map((status) => (
                       <button
                         key={status}
                         onClick={() => setStatusFilter(status)}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                        className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                           statusFilter.toLowerCase() === status.toLowerCase()
-                            ? "bg-[#155DFC] text-white shadow-lg shadow-[#155DFC]/20"
-                            : "bg-black/40 text-zinc-400 hover:text-white border border-white/5"
+                            ? "bg-accent text-white"
+                            : "bg-well text-zinc-400 hover:text-white border border-white/5"
                         }`}
                       >
                         {status}
@@ -372,16 +372,16 @@ export default function DisputesPage() {
 
                 {/* Priority Filter Pills */}
                 <div className="space-y-2">
-                  <label className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider block">Priority</label>
+                  <label className="text-[11px] text-zinc-500 font-semibold capitalize block">Priority</label>
                   <div className="flex flex-wrap gap-1.5">
                     {["All", "High", "Medium", "Low"].map((priority) => (
                       <button
                         key={priority}
                         onClick={() => setPriorityFilter(priority)}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                        className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                           priorityFilter.toLowerCase() === priority.toLowerCase()
-                            ? "bg-[#155DFC] text-white shadow-lg shadow-[#155DFC]/20"
-                            : "bg-black/40 text-zinc-400 hover:text-white border border-white/5"
+                            ? "bg-accent text-white"
+                            : "bg-well text-zinc-400 hover:text-white border border-white/5"
                         }`}
                       >
                         {priority}
@@ -398,12 +398,12 @@ export default function DisputesPage() {
       {/* Disputes Cards List */}
       <div className="space-y-6">
         {filteredDisputes.length === 0 ? (
-          <div className="bg-[#111111] border border-white/5 rounded-2xl p-12 text-center flex flex-col items-center justify-center space-y-4">
+          <div className="bg-surface border border-white/5 rounded-xl p-12 text-center flex flex-col items-center justify-center space-y-4">
             <div className="w-16 h-16 rounded-full bg-zinc-900 border border-white/5 flex items-center justify-center text-zinc-500">
               <Clock size={32} />
             </div>
             <div className="space-y-1">
-              <h3 className="text-lg font-bold text-zinc-200">No Disputes Found</h3>
+              <h3 className="text-lg font-semibold text-zinc-200">No Disputes Found</h3>
               <p className="text-sm text-zinc-500 max-w-sm">
                 There are currently no active disputes or support tickets matching your filters.
               </p>
@@ -412,12 +412,12 @@ export default function DisputesPage() {
         ) : (
           <>
             {paginatedDisputes.map((dispute: DisputeItem) => (
-              <div key={dispute.id} className="bg-[#111111] border border-white/5 rounded-2xl p-6 space-y-6 hover:border-white/10 transition-colors">
+              <div key={dispute.id} className="bg-surface border border-white/5 rounded-xl p-4 sm:p-6 space-y-6 hover:border-white/10 transition-colors">
                 {/* Header */}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <h2 className="text-xl font-bold text-white tracking-tight">{dispute.id}</h2>
-                    <span className={`px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
+                    <h2 className="text-base sm:text-lg font-medium font-mono text-zinc-100 break-all">{dispute.id}</h2>
+                    <span className={`px-3 py-0.5 rounded-full text-[11px] font-semibold capitalize border ${
                       dispute.status === 'Open' || dispute.status === 'Reviewing'
                         ? 'bg-yellow-500/10 text-yellow-500 border-yellow-500/20'
                         : dispute.status === 'Resolved'
@@ -426,12 +426,12 @@ export default function DisputesPage() {
                     }`}>
                       {dispute.status}
                     </span>
-                    <span className={`px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${
+                    <span className={`px-3 py-0.5 rounded-full text-[11px] font-semibold capitalize border ${
                       dispute.priority === 'High' 
                         ? 'bg-red-500/10 text-red-500 border-red-500/20' 
                         : dispute.priority === 'Medium' 
                         ? 'bg-orange-500/10 text-orange-500 border-orange-500/20'
-                        : 'bg-blue-500/10 text-blue-500 border-blue-500/20'
+                        : 'bg-accent/10 text-accent-fg border-accent/20'
                     }`}>
                       {dispute.priority}
                     </span>
@@ -444,12 +444,12 @@ export default function DisputesPage() {
 
                 {/* Info Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="p-4 bg-black/40 border border-white/5 rounded-xl space-y-3">
-                    <p className="text-xs font-bold text-zinc-500 uppercase tracking-wider">Users Involved:</p>
+                  <div className="p-4 bg-well border border-white/5 rounded-xl space-y-3">
+                    <p className="text-xs font-semibold text-zinc-500 capitalize">Users Involved:</p>
                     <div className="flex gap-4">
                       {dispute.users?.map((user: any, i: number) => (
                         <div key={i} className="flex items-center gap-2">
-                          <div className={`w-6 h-6 rounded-full ${user.color || 'bg-blue-500'} flex items-center justify-center text-[10px] font-bold text-white`}>
+                          <div className={`w-6 h-6 rounded-full ${user.color || 'bg-blue-500'} flex items-center justify-center text-[11px] font-semibold text-white`}>
                             {user.initial || user.name?.charAt(0)}
                           </div>
                           <span className="text-sm font-semibold text-zinc-300">{user.name}</span>
@@ -457,10 +457,10 @@ export default function DisputesPage() {
                       ))}
                     </div>
                   </div>
-                  <div className="p-4 bg-black/40 border border-white/5 rounded-xl space-y-3">
+                  <div className="p-4 bg-well border border-white/5 rounded-xl space-y-3">
                     <div className="flex justify-between items-center text-sm">
                       <span className="text-zinc-500 text-xs font-semibold">Order/Trade ID:</span>
-                      <span className="text-zinc-200 font-mono font-bold">{dispute.targetId}</span>
+                      <span className="text-zinc-200 font-mono font-semibold">{dispute.targetId}</span>
                     </div>
                     <div className="flex justify-between items-center text-sm">
                       <span className="text-zinc-500 text-xs font-semibold">Issue Type:</span>
@@ -470,41 +470,41 @@ export default function DisputesPage() {
                 </div>
 
                 {/* Description */}
-                <div className="p-4 bg-black/40 border border-white/5 rounded-xl">
-                  <p className="text-xs font-bold text-zinc-500 uppercase tracking-wider mb-2">Description:</p>
+                <div className="p-4 bg-well border border-white/5 rounded-xl">
+                  <p className="text-xs font-semibold text-zinc-500 capitalize mb-2">Description:</p>
                   <p className="text-sm text-zinc-400 leading-relaxed">{dispute.description}</p>
                 </div>
 
                 {/* Actions */}
-                <div className="flex items-center justify-between pt-4 border-t border-white/5">
-                  <div className="flex gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/5">
+                  <div className="flex flex-wrap gap-2 sm:gap-3">
                     <button 
                       onClick={() => setSelectedDispute(dispute)}
-                      className="flex items-center gap-2 bg-[#155DFC] hover:bg-blue-600 text-white px-4 py-2.5 rounded-xl text-sm font-bold transition-all active:scale-95 cursor-pointer"
+                      className="flex items-center gap-2 bg-accent hover:bg-accent-hover text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors active:scale-95 cursor-pointer"
                     >
                       <Eye size={18} />
                       View Evidence
                     </button>
                     <button
                       onClick={() => setActiveChatDispute(dispute)}
-                      className="flex items-center gap-2 bg-black/40 hover:bg-[#155DFC]/20 border border-white/5 hover:border-[#155DFC]/30 text-zinc-400 hover:text-white px-4 py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer"
+                      className="flex items-center gap-2 bg-well hover:bg-accent/20 border border-white/5 hover:border-accent/30 text-zinc-400 hover:text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors cursor-pointer"
                     >
                       <MessageSquare size={18} />
                       Chat with Users
                     </button>
                   </div>
                   {dispute.status !== "Resolved" && dispute.status !== "Rejected" && (
-                    <div className="flex gap-3">
+                    <div className="flex flex-wrap gap-2 sm:gap-3">
                       <button
                         onClick={() => handleResolve(dispute.id)}
-                        className="flex items-center gap-2 bg-green-600 hover:bg-green-500 text-white px-4 py-2.5 rounded-xl text-sm font-bold transition-all shadow-lg shadow-green-600/10 cursor-pointer"
+                        className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors cursor-pointer"
                       >
                         <Check size={18} />
                         Resolve
                       </button>
                       <button
                         onClick={() => handleReject(dispute.id)}
-                        className="flex items-center gap-2 bg-red-600 hover:bg-red-500 text-white px-4 py-2.5 rounded-xl text-sm font-bold transition-all shadow-lg shadow-red-600/10 cursor-pointer"
+                        className="flex items-center gap-2 bg-red-600 hover:bg-red-500 text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors cursor-pointer"
                       >
                         <X size={18} />
                         Reject
@@ -537,11 +537,11 @@ export default function DisputesPage() {
           />
           
           {/* Modal Content */}
-          <div className="relative w-full max-w-xl bg-[#111111] border border-white/10 rounded-3xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200">
-            <div className="p-6 space-y-6">
+          <div className="relative w-full max-w-xl bg-surface border border-white/10 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200">
+            <div className="p-4 sm:p-6 space-y-6">
               <div className="flex justify-between items-start">
                 <div>
-                  <h2 className="text-2xl font-bold text-white">{selectedDispute.id} - Evidence</h2>
+                  <h2 className="text-2xl font-semibold text-white">{selectedDispute.id} - Evidence</h2>
                   <p className="text-sm text-zinc-500 mt-1">{selectedDispute.issueType}</p>
                 </div>
                 <button 
@@ -554,22 +554,22 @@ export default function DisputesPage() {
 
               <div className="space-y-4">
                 <div className="space-y-2">
-                  <p className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Description:</p>
-                  <div className="p-4 bg-black/40 border border-white/5 rounded-2xl text-sm text-zinc-300 leading-relaxed">
+                  <p className="text-xs font-semibold text-zinc-500 capitalize">Description:</p>
+                  <div className="p-4 bg-well border border-white/5 rounded-xl text-sm text-zinc-300 leading-relaxed">
                     {selectedDispute.description}
                   </div>
                 </div>
 
                 <div className="space-y-3">
-                  <p className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Submitted Evidence:</p>
+                  <p className="text-xs font-semibold text-zinc-500 capitalize">Submitted Evidence:</p>
                   <div className="space-y-2">
-                    <div className="flex items-center gap-3 p-4 bg-black/40 border border-white/5 rounded-2xl text-zinc-300 hover:border-white/10 transition-colors cursor-pointer group">
-                      <FileImage size={20} className="text-blue-500" />
+                    <div className="flex items-center gap-3 p-4 bg-well border border-white/5 rounded-xl text-zinc-300 hover:border-white/10 transition-colors cursor-pointer group">
+                      <FileImage size={20} className="text-accent-fg" />
                       <div>
                         <p className="text-sm font-medium">Photo evidence (3 images)</p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-3 p-4 bg-black/40 border border-white/5 rounded-2xl text-zinc-300 hover:border-white/10 transition-colors cursor-pointer group">
+                    <div className="flex items-center gap-3 p-4 bg-well border border-white/5 rounded-xl text-zinc-300 hover:border-white/10 transition-colors cursor-pointer group">
                       <FileText size={20} className="text-zinc-500" />
                       <div>
                         <p className="text-sm font-medium">Communication logs</p>
@@ -591,11 +591,11 @@ export default function DisputesPage() {
             onClick={() => setActiveChatDispute(null)}
           />
 
-          <div className="relative w-full max-w-lg bg-[#111111] border border-white/10 rounded-3xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200 flex flex-col h-[550px]">
+          <div className="relative w-full max-w-lg bg-surface border border-white/10 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200 flex flex-col h-[550px]">
             {/* Header */}
-            <div className="p-6 border-b border-white/5 flex justify-between items-center bg-black/20">
+            <div className="p-4 sm:p-6 border-b border-white/5 flex justify-between items-center bg-well">
               <div>
-                <h3 className="text-lg font-bold text-white">Dispute Moderator Chat</h3>
+                <h3 className="text-lg font-semibold text-white">Dispute Moderator Chat</h3>
                 <p className="text-xs text-zinc-500 mt-0.5">Dispute ID: {activeChatDispute.id}</p>
               </div>
               <button 
@@ -607,10 +607,10 @@ export default function DisputesPage() {
             </div>
 
             {/* Messages Body */}
-            <div className="flex-1 overflow-y-auto p-6 space-y-4">
+            <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
               {chatLoading && chatMessages.length === 0 ? (
                 <div className="flex h-full items-center justify-center">
-                  <Loader2 className="animate-spin text-[#155DFC]" size={30} />
+                  <Loader2 className="animate-spin text-accent-fg" size={30} />
                 </div>
               ) : (
                 chatMessages.map((msg, i) => (
@@ -619,10 +619,10 @@ export default function DisputesPage() {
                     className={`flex flex-col ${msg.senderName.startsWith("Moderator") ? "items-end" : "items-start"}`}
                   >
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider">{msg.senderName}</span>
-                      <span className="text-[9px] text-zinc-600">{msg.time}</span>
+                      <span className="text-[11px] text-zinc-500 font-semibold capitalize">{msg.senderName}</span>
+                      <span className="text-[11px] text-zinc-600">{msg.time}</span>
                     </div>
-                    <div className={`max-w-[85%] px-4 py-2.5 rounded-2xl border text-sm leading-relaxed ${msg.color}`}>
+                    <div className={`max-w-[85%] px-4 py-2.5 rounded-xl border text-sm leading-relaxed ${msg.color}`}>
                       {msg.text}
                     </div>
                   </div>
@@ -631,17 +631,17 @@ export default function DisputesPage() {
             </div>
 
             {/* Input Footer */}
-            <form onSubmit={handleSendMessage} className="p-4 border-t border-white/5 bg-black/20 flex gap-2">
+            <form onSubmit={handleSendMessage} className="p-4 border-t border-white/5 bg-well flex gap-2">
               <input
                 type="text"
                 value={newMessage}
                 onChange={(e) => setNewMessage(e.target.value)}
                 placeholder="Type system alert or moderator message..."
-                className="flex-1 bg-[#111111] border border-white/5 rounded-xl px-4 py-2.5 text-sm text-zinc-300 focus:outline-none focus:border-[#155DFC]"
+                className="flex-1 bg-surface border border-white/5 rounded-xl px-4 py-2.5 text-sm text-zinc-300 focus:outline-none focus:border-accent"
               />
               <button
                 type="submit"
-                className="bg-[#155DFC] hover:bg-[#004ade] text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-all active:scale-95 cursor-pointer"
+                className="bg-accent hover:bg-accent-hover text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors active:scale-95 cursor-pointer"
               >
                 Send
               </button>

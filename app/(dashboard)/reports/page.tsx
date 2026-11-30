@@ -49,8 +49,8 @@ const COLORS = ["#6366f1", "#10b981", "#f59e0b", "#ef4444", "#a855f7", "#ec4899"
 const CustomTooltip = ({ active, payload, label }: any) => {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-[#121214]/90 border border-white/10 backdrop-blur-md px-4 py-3 rounded-xl shadow-2xl space-y-1">
-        <p className="text-zinc-400 text-xs font-semibold uppercase tracking-wider">{label}</p>
+      <div className="bg-surface border border-white/10 backdrop-blur-md px-4 py-3 rounded-xl shadow-2xl space-y-1">
+        <p className="text-zinc-400 text-xs font-semibold capitalize">{label}</p>
         {payload.map((entry: any, index: number) => {
           const value = typeof entry.value === "number" ? entry.value : 0;
           const formattedVal =
@@ -123,8 +123,8 @@ export default function ReportsPage() {
     return (
       <div className="flex h-[80vh] items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="animate-spin text-[#155DFC]" size={48} />
-          <p className="text-zinc-500 text-sm font-medium tracking-wide animate-pulse">
+          <Loader2 className="animate-spin text-accent-fg" size={48} />
+          <p className="text-zinc-500 text-sm font-medium">
             Analyzing statistics & aggregations...
           </p>
         </div>
@@ -155,7 +155,7 @@ export default function ReportsPage() {
       bg: "bg-indigo-500/10",
       border: "hover:border-indigo-500/30",
       bgGrad: "bg-gradient-to-r from-indigo-500 to-purple-600",
-      shadow: "hover:shadow-[0_0_30px_rgba(99,102,241,0.15)]",
+      shadow: "",
       isPositive: !(summary.totalSalesChange || "").startsWith("-"),
     },
     {
@@ -166,7 +166,7 @@ export default function ReportsPage() {
       bg: "bg-sky-500/10",
       border: "hover:border-sky-500/30",
       bgGrad: "bg-gradient-to-r from-sky-500 to-blue-600",
-      shadow: "hover:shadow-[0_0_30px_rgba(14,165,233,0.15)]",
+      shadow: "",
       isPositive: !(summary.platformFeesChange || "").startsWith("-"),
     },
     {
@@ -177,7 +177,7 @@ export default function ReportsPage() {
       bg: "bg-emerald-500/10",
       border: "hover:border-emerald-500/30",
       bgGrad: "bg-gradient-to-r from-emerald-500 to-teal-600",
-      shadow: "hover:shadow-[0_0_30px_rgba(16,185,129,0.15)]",
+      shadow: "",
       isPositive: !(summary.activeUsersChange || "").startsWith("-"),
     },
     {
@@ -188,7 +188,7 @@ export default function ReportsPage() {
       bg: "bg-amber-500/10",
       border: "hover:border-amber-500/30",
       bgGrad: "bg-gradient-to-r from-amber-500 to-orange-600",
-      shadow: "hover:shadow-[0_0_30px_rgba(245,158,11,0.15)]",
+      shadow: "",
       isPositive: !(summary.avgTransactionChange || "").startsWith("-"),
     },
   ];
@@ -242,7 +242,7 @@ export default function ReportsPage() {
       {/* Header Panel */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-white flex items-center gap-3">
+          <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight flex items-center gap-3">
             Reports & Analytics
             {loading && <Loader2 className="animate-spin text-indigo-500" size={24} />}
           </h1>
@@ -252,13 +252,13 @@ export default function ReportsPage() {
         </div>
 
         {/* Premium Frame Picker */}
-        <div className="flex bg-[#121214] p-1.5 rounded-xl border border-white/5 backdrop-blur-md items-center gap-1 self-start md:self-auto">
+        <div className="flex bg-surface p-1.5 rounded-xl border border-white/5 backdrop-blur-md items-center gap-1 self-start md:self-auto">
           <Calendar size={14} className="text-zinc-500 ml-2 mr-1" />
           {ranges.map((r) => (
             <button
               key={r.value}
               onClick={() => setRange(r.value)}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all duration-300 ${
+              className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors duration-300 ${
                 range === r.value
                   ? "bg-white/10 text-white shadow-md"
                   : "text-zinc-500 hover:text-zinc-300"
@@ -271,19 +271,14 @@ export default function ReportsPage() {
       </div>
 
       {/* Interactive Stats Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
         {stats.map((stat) => {
           const Icon = getIconByName(stat.name);
           return (
             <div
               key={stat.name}
-              className={`group relative bg-[#111111] border border-white/5 p-6 rounded-2xl space-y-4 hover:border-white/10 ${stat.shadow} transition-all duration-300 transform hover:-translate-y-1 overflow-hidden`}
+              className={`group relative bg-surface border border-white/5 p-4 sm:p-6 rounded-xl space-y-4 hover:border-white/10 ${stat.shadow} transition-colors duration-300 transform overflow-hidden`}
             >
-              {/* Colored Glow/Gradient Strip */}
-              <div
-                className={`absolute top-0 left-0 right-0 h-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${stat.bgGrad}`}
-              />
-
               <div className="flex items-center justify-between">
                 <p className="text-zinc-500 text-sm font-medium">{stat.name}</p>
                 <div className={`w-10 h-10 ${stat.bg} ${stat.color} rounded-xl flex items-center justify-center`}>
@@ -292,7 +287,7 @@ export default function ReportsPage() {
               </div>
 
               <div>
-                <h3 className="text-3xl font-extrabold text-white mt-1 tracking-tight">{stat.value}</h3>
+                <h3 className="text-3xl font-semibold text-white mt-1 tracking-tight">{stat.value}</h3>
                 <div className="flex items-center gap-1.5 mt-2">
                   <span
                     className={`inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-xs font-semibold ${
@@ -311,12 +306,12 @@ export default function ReportsPage() {
       </div>
 
       {/* Main Aggregation Charts */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
         {/* Sales by Category Area/Bar */}
-        <div className="bg-[#111111] border border-white/5 p-6 rounded-2xl space-y-6">
+        <div className="bg-surface border border-white/5 p-4 sm:p-6 rounded-xl space-y-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-zinc-100">Sales by Category</h2>
-            <span className="text-[11px] font-semibold tracking-wider text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-full uppercase">
+            <h2 className="text-lg font-semibold text-zinc-100">Sales by Category</h2>
+            <span className="text-[11px] font-semibold text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-full capitalize">
               Financial
             </span>
           </div>
@@ -337,7 +332,7 @@ export default function ReportsPage() {
                   tick={{ fill: "#71717a", fontSize: 11 }}
                   tickFormatter={(val) => `$${val.toLocaleString()}`}
                 />
-                <Tooltip content={<CustomTooltip />} cursor={{ fill: "rgba(255,255,255,0.02)" }} />
+                <Tooltip content={<CustomTooltip />} cursor={false} />
                 <Bar name="Sales Amount" dataKey="sales" fill="url(#indigoPurpleGrad)" radius={[6, 6, 0, 0]} barSize={40} />
               </BarChart>
             </ResponsiveContainer>
@@ -345,10 +340,10 @@ export default function ReportsPage() {
         </div>
 
         {/* Top Sellers Chart */}
-        <div className="bg-[#111111] border border-white/5 p-6 rounded-2xl space-y-6">
+        <div className="bg-surface border border-white/5 p-4 sm:p-6 rounded-xl space-y-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-zinc-100">Top Sellers</h2>
-            <span className="text-[11px] font-semibold tracking-wider text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full uppercase">
+            <h2 className="text-lg font-semibold text-zinc-100">Top Sellers</h2>
+            <span className="text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full capitalize">
               Performance
             </span>
           </div>
@@ -370,7 +365,7 @@ export default function ReportsPage() {
                   tickFormatter={(val) => `$${val.toLocaleString()}`}
                 />
                 <YAxis dataKey="name" type="category" axisLine={false} tickLine={false} tick={{ fill: "#71717a", fontSize: 11 }} />
-                <Tooltip content={<CustomTooltip />} cursor={{ fill: "rgba(255,255,255,0.02)" }} />
+                <Tooltip content={<CustomTooltip />} cursor={false} />
                 <Bar name="Sales Volume" dataKey="sales" fill="url(#emeraldTealGrad)" radius={[0, 6, 6, 0]} barSize={16} />
               </BarChart>
             </ResponsiveContainer>
@@ -378,10 +373,10 @@ export default function ReportsPage() {
         </div>
 
         {/* Most Traded Items Donut */}
-        <div className="bg-[#111111] border border-white/5 p-6 rounded-2xl space-y-6">
+        <div className="bg-surface border border-white/5 p-4 sm:p-6 rounded-xl space-y-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-zinc-100">Most Traded Items</h2>
-            <span className="text-[11px] font-semibold tracking-wider text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-full uppercase">
+            <h2 className="text-lg font-semibold text-zinc-100">Most Traded Items</h2>
+            <span className="text-[11px] font-semibold text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-full capitalize">
               Trading Swap
             </span>
           </div>
@@ -409,10 +404,10 @@ export default function ReportsPage() {
         </div>
 
         {/* User Engagement AreaChart */}
-        <div className="bg-[#111111] border border-white/5 p-6 rounded-2xl space-y-6">
+        <div className="bg-surface border border-white/5 p-4 sm:p-6 rounded-xl space-y-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-zinc-100">User Engagement</h2>
-            <span className="text-[11px] font-semibold tracking-wider text-purple-400 bg-purple-500/10 px-2.5 py-1 rounded-full uppercase">
+            <h2 className="text-lg font-semibold text-zinc-100">User Engagement</h2>
+            <span className="text-[11px] font-semibold text-purple-400 bg-purple-500/10 px-2.5 py-1 rounded-full capitalize">
               Growth
             </span>
           </div>
@@ -459,7 +454,7 @@ export default function ReportsPage() {
       </div>
 
       {/* Detailed Tables Breakdown */}
-      <div className="bg-[#111111] border border-white/5 rounded-2xl p-6 space-y-6">
+      <div className="bg-surface border border-white/5 rounded-xl p-4 sm:p-6 space-y-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <button
@@ -467,7 +462,7 @@ export default function ReportsPage() {
                 setActiveTab("categories");
                 setSearchQuery("");
               }}
-              className={`px-4 py-2 text-sm font-semibold rounded-lg transition-all ${
+              className={`px-4 py-2 text-sm font-semibold rounded-lg transition-colors ${
                 activeTab === "categories"
                   ? "bg-white/10 text-white"
                   : "text-zinc-500 hover:text-zinc-300"
@@ -480,7 +475,7 @@ export default function ReportsPage() {
                 setActiveTab("sellers");
                 setSearchQuery("");
               }}
-              className={`px-4 py-2 text-sm font-semibold rounded-lg transition-all ${
+              className={`px-4 py-2 text-sm font-semibold rounded-lg transition-colors ${
                 activeTab === "sellers"
                   ? "bg-white/10 text-white"
                   : "text-zinc-500 hover:text-zinc-300"
@@ -507,7 +502,7 @@ export default function ReportsPage() {
             <button
               onClick={handleExport}
               disabled={exporting}
-              className="flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-800 text-white px-4 py-2 rounded-xl text-sm font-semibold shadow-md active:scale-95 transition-all duration-150"
+              className="flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-800 text-white px-4 py-2 rounded-xl text-sm font-semibold shadow-md active:scale-95 transition-colors duration-150"
             >
               {exporting ? (
                 <Loader2 className="animate-spin" size={14} />
@@ -523,9 +518,9 @@ export default function ReportsPage() {
 
         {/* Leaderboard list */}
         <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-left">
+          <table className="w-full min-w-[720px] whitespace-nowrap border-collapse text-left">
             <thead>
-              <tr className="border-b border-white/5 text-zinc-500 text-xs font-semibold uppercase tracking-wider">
+              <tr className="border-b border-white/5 text-zinc-500 text-xs font-semibold capitalize">
                 <th className="py-4 px-4">#</th>
                 <th className="py-4 px-4">{activeTab === "categories" ? "Category Name" : "Seller Name"}</th>
                 <th className="py-4 px-4 text-right">Revenue Generated</th>
@@ -536,7 +531,7 @@ export default function ReportsPage() {
               {filteredTableData.length > 0 ? (
                 filteredTableData.map((item: any, idx: number) => (
                   <tr key={idx} className="hover:bg-white/[0.02] transition duration-200">
-                    <td className="py-4 px-4 text-zinc-600 text-xs font-bold">{idx + 1}</td>
+                    <td className="py-4 px-4 text-zinc-600 text-xs font-semibold">{idx + 1}</td>
                     <td className="py-4 px-4 flex items-center gap-2 text-white">
                       <div className="w-2 h-2 rounded-full" style={{ backgroundColor: COLORS[idx % COLORS.length] }} />
                       {item.name}
@@ -545,7 +540,7 @@ export default function ReportsPage() {
                       ${item.sales.toLocaleString()}
                     </td>
                     <td className="py-4 px-4 text-right">
-                      <span className="inline-flex items-center gap-0.5 text-xs text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded-full">
+                      <span className="inline-flex items-center gap-0.5 text-xs text-emerald-400 font-semibold bg-emerald-500/10 px-2 py-0.5 rounded-full">
                         <ArrowUpRight size={12} />
                         +{Math.round((item.sales / (summary.totalSales || 1)) * 100)}%
                       </span>

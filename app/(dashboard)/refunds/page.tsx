@@ -69,7 +69,7 @@ export default function RefundsPage() {
   if (loading) {
     return (
       <div className="flex h-[80vh] items-center justify-center">
-        <Loader2 className="animate-spin text-[#155DFC]" size={40} />
+        <Loader2 className="animate-spin text-accent-fg" size={40} />
       </div>
     );
   }
@@ -84,9 +84,9 @@ export default function RefundsPage() {
   }
 
   return (
-    <div className="space-y-8 pb-12">
+    <div className="space-y-6 sm:space-y-8 pb-12">
       <div>
-        <h1 className="text-3xl font-semibold text-white">Refund Requests</h1>
+        <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight">Refund Requests</h1>
         <p className="text-zinc-500 text-sm mt-1">
           Approving a refund reverses the charge on the seller&apos;s Stripe
           account. The money comes out of their balance, not ARIES&apos;s.
@@ -94,19 +94,19 @@ export default function RefundsPage() {
       </div>
 
       {requests.length === 0 ? (
-        <div className="flex flex-col items-center justify-center p-16 bg-[#111111] border border-white/5 rounded-3xl text-center space-y-4 max-w-xl mx-auto mt-12">
-          <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center border border-white/10">
+        <div className="flex flex-col items-center justify-center p-16 bg-surface border border-white/5 rounded-2xl text-center space-y-4 max-w-xl mx-auto mt-12">
+          <div className="w-16 h-16 rounded-xl bg-white/5 flex items-center justify-center border border-white/10">
             <Undo2 size={28} className="text-green-500" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-xl font-bold text-white">Nothing to review</h3>
+            <h3 className="text-xl font-semibold text-white">Nothing to review</h3>
             <p className="text-zinc-500 text-sm max-w-sm">
               There are no refund requests waiting for a decision.
             </p>
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
           {requests.map((request: RefundRequestItem) => {
             const isPartial =
               typeof request.orderTotal === "number" &&
@@ -115,14 +115,14 @@ export default function RefundsPage() {
             return (
               <div
                 key={request.id}
-                className="bg-[#111111] border border-white/5 rounded-2xl p-6 space-y-6 flex flex-col"
+                className="bg-surface border border-white/5 rounded-xl p-4 sm:p-6 space-y-6 flex flex-col"
               >
                 <div className="flex justify-between items-start gap-4">
                   <div>
-                    <h2 className="text-xl font-bold text-zinc-100">
+                    <h2 className="text-xl font-semibold text-zinc-100">
                       {money(request.requestedAmount)}
                       {isPartial ? (
-                        <span className="ml-2 text-xs font-semibold text-amber-400 uppercase tracking-wide">
+                        <span className="ml-2 text-xs font-semibold text-amber-400 capitalize">
                           Partial
                         </span>
                       ) : null}
@@ -131,7 +131,7 @@ export default function RefundsPage() {
                       of {money(request.orderTotal)} order total
                     </p>
                   </div>
-                  <span className="bg-yellow-500/10 text-yellow-500 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-yellow-500/20">
+                  <span className="bg-yellow-500/10 text-yellow-500 text-[11px] font-semibold capitalize px-3 py-1 rounded-full border border-yellow-500/20">
                     {request.status}
                   </span>
                 </div>
@@ -157,7 +157,7 @@ export default function RefundsPage() {
                   </div>
                   <div className="flex justify-between text-sm gap-4">
                     <span className="text-zinc-500 shrink-0">Reason:</span>
-                    <span className="bg-blue-500/10 text-blue-400 text-[10px] font-bold px-2 py-0.5 rounded border border-blue-500/20 uppercase">
+                    <span className="bg-accent/10 text-accent-fg text-[11px] font-semibold px-2 py-0.5 rounded border border-accent/20 capitalize">
                       {REASON_LABELS[request.reason] || request.reason}
                     </span>
                   </div>
@@ -165,8 +165,8 @@ export default function RefundsPage() {
 
                 <div className="flex-1 space-y-3">
                   {request.details ? (
-                    <div className="p-3 bg-black/40 border border-white/5 rounded-xl">
-                      <p className="text-[10px] font-semibold text-zinc-500 uppercase tracking-wider mb-1">
+                    <div className="p-3 bg-well border border-white/5 rounded-xl">
+                      <p className="text-[11px] font-semibold text-zinc-500 capitalize mb-1">
                         What the buyer said
                       </p>
                       <p className="text-sm text-zinc-200 leading-relaxed">
@@ -183,9 +183,9 @@ export default function RefundsPage() {
                           href={url}
                           target="_blank"
                           rel="noreferrer"
-                          className="flex items-center gap-2 px-3 py-2 bg-black/40 border border-white/5 hover:border-[#155DFC]/40 rounded-xl text-xs text-zinc-300 transition-all"
+                          className="flex items-center gap-2 px-3 py-2 bg-well border border-white/5 hover:border-accent/40 rounded-xl text-xs text-zinc-300 transition-colors"
                         >
-                          <ImageIcon size={14} className="text-blue-500" />
+                          <ImageIcon size={14} className="text-accent-fg" />
                           Evidence {i + 1}
                         </a>
                       ))}
@@ -197,7 +197,7 @@ export default function RefundsPage() {
                   <button
                     type="button"
                     onClick={() => handleApprove(request)}
-                    className="flex-1 bg-green-600 hover:bg-green-500 text-white py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer"
+                    className="flex-1 bg-green-600 hover:bg-green-500 text-white py-2.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-colors active:scale-95 cursor-pointer"
                   >
                     <Check size={18} />
                     Approve
@@ -205,7 +205,7 @@ export default function RefundsPage() {
                   <button
                     type="button"
                     onClick={() => handleReject(request)}
-                    className="flex-1 bg-red-600 hover:bg-red-500 text-white py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer"
+                    className="flex-1 bg-red-600 hover:bg-red-500 text-white py-2.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-colors active:scale-95 cursor-pointer"
                   >
                     <X size={18} />
                     Reject

@@ -192,12 +192,12 @@ export default function LegalDocumentsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-blue-500/10 text-blue-400 border border-blue-500/20">
+            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold capitalize bg-accent/10 text-accent-fg border border-accent/20">
               MongoDB Stored
             </span>
             <span className="text-xs text-zinc-500">• Instant Live Updates</span>
           </div>
-          <h1 className="text-3xl font-bold text-white tracking-tight">Legal Document Editor</h1>
+          <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight">Legal Document Editor</h1>
           <p className="text-sm text-zinc-400 mt-1">
             Edits are stored directly in the database. The public web pages and mobile app will update instantly.
           </p>
@@ -212,15 +212,15 @@ export default function LegalDocumentsPage() {
             className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-200 text-sm font-medium border border-white/10 transition-colors"
           >
             <span>View Live URL</span>
-            <ExternalLink size={15} className="text-blue-400" />
+            <ExternalLink size={15} className="text-accent-fg" />
           </a>
 
           <button
             onClick={handleSave}
             disabled={saving || loading || !hasChanges}
-            className={`flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold transition-all shadow-lg ${
+            className={`flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-lg ${
               hasChanges && !saving && !loading
-                ? "bg-[#155DFC] hover:bg-blue-600 text-white shadow-blue-500/25 scale-[1.02]"
+                ? "bg-accent hover:bg-accent-hover text-white scale-[1.02]"
                 : "bg-white/10 text-zinc-400 cursor-not-allowed"
             }`}
           >
@@ -240,18 +240,18 @@ export default function LegalDocumentsPage() {
       </div>
 
       {/* Control Bar: Document Switcher & Modes */}
-      <div className="bg-[#111111] border border-white/5 rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="bg-surface border border-white/5 rounded-xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
         {/* Document Tabs */}
-        <div className="flex items-center gap-2 bg-black/40 p-1.5 rounded-xl border border-white/5 w-full md:w-auto overflow-x-auto">
+        <div className="flex items-center gap-2 bg-well p-1.5 rounded-xl border border-white/5 w-full md:w-auto overflow-x-auto">
           {LEGAL_DOCS.map((doc) => {
             const Icon = doc.icon;
             return (
               <button
                 key={doc.type}
                 onClick={() => setActiveDoc(doc.type)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all whitespace-nowrap ${
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap ${
                   activeDoc === doc.type
-                    ? "bg-[#155DFC] text-white shadow-md shadow-blue-500/20"
+                    ? "bg-accent text-white"
                     : "text-zinc-400 hover:text-white"
                 }`}
               >
@@ -263,7 +263,7 @@ export default function LegalDocumentsPage() {
         </div>
 
         {/* View Mode Buttons & Status */}
-        <div className="flex items-center gap-4 w-full md:w-auto justify-between md:justify-end">
+        <div className="flex flex-wrap items-center gap-3 w-full md:w-auto justify-between md:justify-end">
           {lastSaved && (
             <div className="flex items-center gap-1.5 text-xs text-zinc-500">
               <Clock size={13} />
@@ -272,15 +272,15 @@ export default function LegalDocumentsPage() {
           )}
 
           {hasChanges && (
-            <span className="px-2.5 py-1 bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded-full text-xs font-semibold animate-pulse">
+            <span className="px-2.5 py-1 bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded-full text-xs font-semibold">
               Unsaved Changes
             </span>
           )}
 
-          <div className="flex items-center bg-black/40 p-1 rounded-xl border border-white/5">
+          <div className="flex items-center bg-well p-1 rounded-xl border border-white/5">
             <button
               onClick={() => setEditorTab("visual")}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                 editorTab === "visual"
                   ? "bg-white/15 text-white shadow-sm"
                   : "text-zinc-400 hover:text-white"
@@ -291,7 +291,7 @@ export default function LegalDocumentsPage() {
             </button>
             <button
               onClick={() => setEditorTab("html")}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                 editorTab === "html"
                   ? "bg-white/15 text-white shadow-sm"
                   : "text-zinc-400 hover:text-white"
@@ -302,7 +302,7 @@ export default function LegalDocumentsPage() {
             </button>
             <button
               onClick={() => setEditorTab("preview")}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                 editorTab === "preview"
                   ? "bg-white/15 text-white shadow-sm"
                   : "text-zinc-400 hover:text-white"
@@ -318,16 +318,16 @@ export default function LegalDocumentsPage() {
             title="Reload from MongoDB"
             className="p-2 rounded-xl text-zinc-400 hover:text-white bg-white/5 hover:bg-white/10 border border-white/5 transition-colors"
           >
-            <RefreshCw size={15} className={loading ? "animate-spin text-blue-400" : ""} />
+            <RefreshCw size={15} className={loading ? "animate-spin text-accent-fg" : ""} />
           </button>
         </div>
       </div>
 
       {/* Editor Box */}
-      <div className="bg-[#111111] border border-white/5 rounded-2xl overflow-hidden shadow-xl flex flex-col min-h-[650px]">
+      <div className="bg-surface border border-white/5 rounded-xl overflow-hidden shadow-xl flex flex-col min-h-[650px]">
         {/* WYSIWYG Toolbar (Active in visual mode) */}
         {editorTab === "visual" && (
-          <div className="bg-black/50 border-b border-white/5 p-2.5 flex flex-wrap items-center gap-1">
+          <div className="bg-well border-b border-white/5 p-2.5 flex flex-wrap items-center gap-1">
             {/* Text Style Group */}
             <div className="flex items-center bg-white/5 rounded-lg p-0.5 mr-2">
               <button
@@ -370,7 +370,7 @@ export default function LegalDocumentsPage() {
                 type="button"
                 onClick={() => executeCommand("formatBlock", "<h1>")}
                 title="Heading 1"
-                className="px-2.5 py-1 text-xs font-bold text-zinc-300 hover:text-white hover:bg-white/10 rounded transition-colors"
+                className="px-2.5 py-1 text-xs font-semibold text-zinc-300 hover:text-white hover:bg-white/10 rounded transition-colors"
               >
                 H1
               </button>
@@ -378,7 +378,7 @@ export default function LegalDocumentsPage() {
                 type="button"
                 onClick={() => executeCommand("formatBlock", "<h2>")}
                 title="Heading 2 (Section Title)"
-                className="px-2.5 py-1 text-xs font-bold text-zinc-300 hover:text-white hover:bg-white/10 rounded transition-colors"
+                className="px-2.5 py-1 text-xs font-semibold text-zinc-300 hover:text-white hover:bg-white/10 rounded transition-colors"
               >
                 H2
               </button>
@@ -386,7 +386,7 @@ export default function LegalDocumentsPage() {
                 type="button"
                 onClick={() => executeCommand("formatBlock", "<h3>")}
                 title="Heading 3 (Subsection)"
-                className="px-2.5 py-1 text-xs font-bold text-zinc-300 hover:text-white hover:bg-white/10 rounded transition-colors"
+                className="px-2.5 py-1 text-xs font-semibold text-zinc-300 hover:text-white hover:bg-white/10 rounded transition-colors"
               >
                 H3
               </button>
@@ -471,10 +471,10 @@ export default function LegalDocumentsPage() {
         )}
 
         {/* Content Area */}
-        <div className="flex-1 p-6">
+        <div className="flex-1 p-4 sm:p-6">
           {loading ? (
             <div className="h-full flex flex-col items-center justify-center py-32 gap-3 text-zinc-400">
-              <Loader2 className="animate-spin text-blue-500" size={36} />
+              <Loader2 className="animate-spin text-accent-fg" size={36} />
               <p className="text-sm font-medium">Loading document from database...</p>
             </div>
           ) : editorTab === "visual" ? (
@@ -483,7 +483,7 @@ export default function LegalDocumentsPage() {
                 ref={visualEditorRef}
                 contentEditable
                 onInput={handleVisualInput}
-                className="w-full min-h-[550px] p-6 rounded-xl bg-black/60 border border-white/10 text-zinc-100 focus:outline-none focus:border-blue-500 leading-relaxed text-base prose prose-invert max-w-none transition-colors"
+                className="w-full min-h-[550px] p-4 sm:p-6 rounded-xl bg-black/60 border border-white/10 text-zinc-100 focus:outline-none focus:border-accent leading-relaxed text-base prose prose-invert max-w-none transition-colors"
                 style={{
                   outline: "none",
                 }}
@@ -498,17 +498,17 @@ export default function LegalDocumentsPage() {
                 value={content}
                 onChange={handleHtmlChange}
                 placeholder="Paste or write HTML markup here..."
-                className="w-full min-h-[550px] p-5 rounded-xl bg-black/60 border border-white/10 text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-blue-500 font-mono text-sm leading-relaxed custom-scrollbar resize-y transition-colors"
+                className="w-full min-h-[550px] p-5 rounded-xl bg-black/60 border border-white/10 text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-accent font-mono text-sm leading-relaxed custom-scrollbar resize-y transition-colors"
               />
             </div>
           ) : (
             /* Live Preview Mode */
-            <div className="bg-slate-50 text-slate-900 rounded-xl p-8 max-w-4xl mx-auto shadow-inner border border-slate-200">
+            <div className="bg-slate-50 text-slate-900 rounded-xl p-5 sm:p-8 max-w-4xl mx-auto shadow-inner border border-slate-200">
               <div className="text-center pb-8 border-b border-slate-200 mb-8">
-                <span className="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded-full uppercase tracking-wider">
+                <span className="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-semibold rounded-full capitalize">
                   Live Public Preview
                 </span>
-                <h1 className="text-3xl font-extrabold text-slate-900 mt-3 mb-2">
+                <h1 className="text-3xl font-semibold text-slate-900 mt-3 mb-2">
                   {docLabel(activeDoc)}
                 </h1>
                 <p className="text-xs text-slate-500">
@@ -525,7 +525,7 @@ export default function LegalDocumentsPage() {
         </div>
 
         {/* Footer Info & Metrics */}
-        <div className="bg-black/40 border-t border-white/5 px-6 py-3 flex items-center justify-between text-xs text-zinc-500">
+        <div className="bg-well border-t border-white/5 px-6 py-3 flex items-center justify-between text-xs text-zinc-500">
           <div className="flex items-center gap-4">
             <span>{wordCount} words</span>
             <span>•</span>
@@ -541,12 +541,12 @@ export default function LegalDocumentsPage() {
       </div>
 
       {/* Help & Documentation Banner */}
-      <div className="flex items-start gap-4 bg-gradient-to-r from-blue-900/20 to-blue-800/10 border border-blue-500/20 rounded-2xl p-6 text-sm">
-        <Sparkles size={24} className="text-blue-400 shrink-0 mt-0.5" />
+      <div className="flex items-start gap-4 bg-accent/[0.06] border border-accent/20 rounded-xl p-4 sm:p-6 text-sm">
+        <Sparkles size={24} className="text-accent-fg shrink-0 mt-0.5" />
         <div className="space-y-1.5">
           <h3 className="font-semibold text-white text-base">Industry Standard Legal Architecture</h3>
           <p className="text-zinc-400 text-xs leading-relaxed">
-            Legal policies are maintained directly inside MongoDB for instant administrative updates without needing server deployments. When you click <strong className="text-zinc-200">Save Changes</strong>, the live web routes (<code className="text-blue-300 bg-blue-900/30 px-1.5 py-0.5 rounded text-[11px]">{publicUrl}</code>) and mobile app API (<code className="text-blue-300 bg-blue-900/30 px-1.5 py-0.5 rounded text-[11px]">/api/v1/public/{activeDoc}</code>) immediately render the updated policy with a dynamically generated Table of Contents.
+            Legal policies are maintained directly inside MongoDB for instant administrative updates without needing server deployments. When you click <strong className="text-zinc-200">Save Changes</strong>, the live web routes (<code className="text-accent-fg bg-accent/15 px-1.5 py-0.5 rounded text-[11px]">{publicUrl}</code>) and mobile app API (<code className="text-accent-fg bg-accent/15 px-1.5 py-0.5 rounded text-[11px]">/api/v1/public/{activeDoc}</code>) immediately render the updated policy with a dynamically generated Table of Contents.
           </p>
         </div>
       </div>

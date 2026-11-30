@@ -201,13 +201,13 @@ export default function GiveawayPage() {
   ];
 
   return (
-    <div className="space-y-8 pb-12">
+    <div className="space-y-6 sm:space-y-8 pb-12">
       {/* Page Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-3">
-            <h1 className="text-3xl font-bold text-white">Giveaway Management</h1>
-            <span className={`px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-full border ${
+            <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight">Giveaway Management</h1>
+            <span className={`px-3 py-1 text-xs font-semibold capitalize rounded-full border ${
               isActive ? "bg-green-500/10 text-green-400 border-green-500/20" : "bg-red-500/10 text-red-400 border-red-500/20"
             }`}>
               {isActive ? "LIVE / ACTIVE" : "INACTIVE"}
@@ -225,7 +225,7 @@ export default function GiveawayPage() {
               dispatch(fetchGiveawayParticipants({ page, search }));
               dispatch(fetchGiveawayWinners());
             }}
-            className="flex items-center gap-2 px-4 py-2.5 bg-black/40 hover:bg-white/5 border border-white/10 rounded-xl text-zinc-300 hover:text-white transition-all text-sm font-semibold cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2.5 bg-well hover:bg-white/5 border border-white/10 rounded-xl text-zinc-300 hover:text-white transition-colors text-sm font-semibold cursor-pointer"
           >
             <RefreshCw size={16} />
             Refresh Data
@@ -235,40 +235,40 @@ export default function GiveawayPage() {
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-[#111111] border border-white/5 p-5 rounded-2xl flex items-center justify-between">
+        <div className="bg-surface border border-white/5 p-5 rounded-xl flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Total Entrants</p>
-            <h3 className="text-2xl font-bold text-white mt-1">{pagination.total || participants.length || 0}</h3>
+            <p className="text-xs font-semibold text-zinc-500 capitalize">Total Entrants</p>
+            <h3 className="text-2xl font-semibold text-white mt-1">{pagination.total || participants.length || 0}</h3>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-500">
+          <div className="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent-fg">
             <Users size={24} />
           </div>
         </div>
 
-        <div className="bg-[#111111] border border-white/5 p-5 rounded-2xl flex items-center justify-between">
+        <div className="bg-surface border border-white/5 p-5 rounded-xl flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Draw Date</p>
-            <h3 className="text-xl font-bold text-white mt-1">{drawDate || "Sept 25, 2026"}</h3>
+            <p className="text-xs font-semibold text-zinc-500 capitalize">Draw Date</p>
+            <h3 className="text-xl font-semibold text-white mt-1">{drawDate || "Sept 25, 2026"}</h3>
           </div>
           <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500">
             <Calendar size={24} />
           </div>
         </div>
 
-        <div className="bg-[#111111] border border-white/5 p-5 rounded-2xl flex items-center justify-between">
+        <div className="bg-surface border border-white/5 p-5 rounded-xl flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Current Prize</p>
-            <h3 className="text-sm font-bold text-white mt-1 truncate max-w-[150px]">Michael Vick Jersey</h3>
+            <p className="text-xs font-semibold text-zinc-500 capitalize">Current Prize</p>
+            <h3 className="text-sm font-semibold text-white mt-1 truncate max-w-[150px]">Michael Vick Jersey</h3>
           </div>
           <div className="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
             <Trophy size={24} />
           </div>
         </div>
 
-        <div className="bg-[#111111] border border-white/5 p-5 rounded-2xl flex items-center justify-between">
+        <div className="bg-surface border border-white/5 p-5 rounded-xl flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Drawn Winners</p>
-            <h3 className="text-2xl font-bold text-white mt-1">{winners.length}</h3>
+            <p className="text-xs font-semibold text-zinc-500 capitalize">Drawn Winners</p>
+            <h3 className="text-2xl font-semibold text-white mt-1">{winners.length}</h3>
           </div>
           <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500">
             <Award size={24} />
@@ -277,12 +277,12 @@ export default function GiveawayPage() {
       </div>
 
       {/* Tabs Navigation */}
-      <div className="flex border-b border-white/10 gap-2">
+      <div className="flex border-b border-white/10 gap-1 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
         <button
           onClick={() => setActiveTab("wheel")}
-          className={`flex items-center gap-2 px-6 py-3 font-semibold text-sm border-b-2 transition-all cursor-pointer ${
+          className={`flex shrink-0 items-center gap-2 px-4 py-3 font-medium text-sm whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
             activeTab === "wheel"
-              ? "border-[#155DFC] text-[#155DFC]"
+              ? "border-accent text-accent-fg"
               : "border-transparent text-zinc-400 hover:text-white"
           }`}
         >
@@ -292,9 +292,9 @@ export default function GiveawayPage() {
 
         <button
           onClick={() => setActiveTab("participants")}
-          className={`flex items-center gap-2 px-6 py-3 font-semibold text-sm border-b-2 transition-all cursor-pointer ${
+          className={`flex shrink-0 items-center gap-2 px-4 py-3 font-medium text-sm whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
             activeTab === "participants"
-              ? "border-[#155DFC] text-[#155DFC]"
+              ? "border-accent text-accent-fg"
               : "border-transparent text-zinc-400 hover:text-white"
           }`}
         >
@@ -304,9 +304,9 @@ export default function GiveawayPage() {
 
         <button
           onClick={() => setActiveTab("winners")}
-          className={`flex items-center gap-2 px-6 py-3 font-semibold text-sm border-b-2 transition-all cursor-pointer ${
+          className={`flex shrink-0 items-center gap-2 px-4 py-3 font-medium text-sm whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
             activeTab === "winners"
-              ? "border-[#155DFC] text-[#155DFC]"
+              ? "border-accent text-accent-fg"
               : "border-transparent text-zinc-400 hover:text-white"
           }`}
         >
@@ -316,9 +316,9 @@ export default function GiveawayPage() {
 
         <button
           onClick={() => setActiveTab("settings")}
-          className={`flex items-center gap-2 px-6 py-3 font-semibold text-sm border-b-2 transition-all cursor-pointer ${
+          className={`flex shrink-0 items-center gap-2 px-4 py-3 font-medium text-sm whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
             activeTab === "settings"
-              ? "border-[#155DFC] text-[#155DFC]"
+              ? "border-accent text-accent-fg"
               : "border-transparent text-zinc-400 hover:text-white"
           }`}
         >
@@ -331,10 +331,10 @@ export default function GiveawayPage() {
       {activeTab === "wheel" && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Wheel Display Section */}
-          <div className="lg:col-span-7 bg-[#111111] border border-white/5 rounded-3xl p-8 flex flex-col items-center justify-center space-y-6 relative overflow-hidden">
+          <div className="lg:col-span-7 bg-surface border border-white/5 rounded-2xl p-5 sm:p-8 flex flex-col items-center justify-center space-y-6 relative overflow-hidden">
             <div className="flex items-center justify-between w-full">
               <div>
-                <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                <h2 className="text-xl font-semibold text-white flex items-center gap-2">
                   <Flame className="text-amber-500" size={20} />
                   Random Winner Wheel
                 </h2>
@@ -344,7 +344,7 @@ export default function GiveawayPage() {
               </div>
               <button
                 onClick={handleRefreshPool}
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-white/5 hover:bg-white/10 text-xs font-semibold text-zinc-300 rounded-lg transition-all border border-white/5 cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-white/5 hover:bg-white/10 text-xs font-semibold text-zinc-300 rounded-lg transition-colors border border-white/5 cursor-pointer"
               >
                 <RotateCw size={14} />
                 Refresh Pool
@@ -357,7 +357,7 @@ export default function GiveawayPage() {
 
               {/* Wheel Container */}
               <div
-                className="w-80 h-80 sm:w-96 sm:h-96 rounded-full border-4 border-amber-500/40 shadow-[0_0_50px_rgba(21,93,252,0.2)] flex items-center justify-center relative overflow-hidden transition-transform duration-[4500ms] cubic-bezier(0.15, 0.9, 0.2, 1.0)"
+                className="w-80 h-80 sm:w-96 sm:h-96 rounded-full border-4 border-amber-500/40 flex items-center justify-center relative overflow-hidden transition-transform duration-[4500ms] cubic-bezier(0.15, 0.9, 0.2, 1.0)"
                 style={{ transform: `rotate(${rotation}deg)` }}
               >
                 <svg viewBox="0 0 100 100" className="w-full h-full transform -rotate-90">
@@ -381,8 +381,8 @@ export default function GiveawayPage() {
                   })}
                 </svg>
                 {/* Center Hub */}
-                <div className="absolute w-20 h-20 bg-[#111111] border-4 border-amber-400 rounded-full flex flex-col items-center justify-center z-10 shadow-2xl">
-                  <Gift size={24} className="text-amber-400 animate-pulse" />
+                <div className="absolute w-20 h-20 bg-surface border-4 border-amber-400 rounded-full flex flex-col items-center justify-center z-10 shadow-2xl">
+                  <Gift size={24} className="text-amber-400" />
                 </div>
               </div>
             </div>
@@ -391,10 +391,10 @@ export default function GiveawayPage() {
             <button
               onClick={handleSpinClick}
               disabled={spinning || poolLoading || randomPool.length === 0}
-              className={`w-full py-4 rounded-2xl font-bold text-lg flex items-center justify-center gap-3 transition-all cursor-pointer shadow-xl ${
+              className={`w-full py-4 rounded-xl font-semibold text-lg flex items-center justify-center gap-3 transition-colors cursor-pointer shadow-xl ${
                 spinning
                   ? "bg-amber-600 text-white opacity-80 cursor-not-allowed"
-                  : "bg-gradient-to-r from-[#155DFC] to-blue-600 hover:from-blue-600 hover:to-[#155DFC] text-white active:scale-95 shadow-blue-600/25"
+                  : "bg-accent  text-white active:scale-95"
               }`}
             >
               <Sparkles size={22} className={spinning ? "animate-spin" : ""} />
@@ -403,27 +403,27 @@ export default function GiveawayPage() {
           </div>
 
           {/* Random Pool Entrants Sidebar */}
-          <div className="lg:col-span-5 bg-[#111111] border border-white/5 rounded-3xl p-6 space-y-4">
+          <div className="lg:col-span-5 bg-surface border border-white/5 rounded-2xl p-4 sm:p-6 space-y-4">
             <div className="flex justify-between items-center pb-3 border-b border-white/5">
-              <h3 className="font-bold text-white text-base flex items-center gap-2">
-                <Users size={18} className="text-blue-400" />
+              <h3 className="font-semibold text-white text-base flex items-center gap-2">
+                <Users size={18} className="text-accent-fg" />
                 Wheel Candidate Pool ({randomPool.length})
               </h3>
             </div>
 
             <div className="space-y-2 max-h-[420px] overflow-y-auto custom-scrollbar pr-1">
               {poolLoading ? (
-                <div className="p-8 text-center text-zinc-500 text-sm">Loading candidate pool...</div>
+                <div className="p-5 sm:p-8 text-center text-zinc-500 text-sm">Loading candidate pool...</div>
               ) : randomPool.length === 0 ? (
-                <div className="p-8 text-center text-zinc-500 text-sm">No entrants available in pool</div>
+                <div className="p-5 sm:p-8 text-center text-zinc-500 text-sm">No entrants available in pool</div>
               ) : (
                 randomPool.map((user, idx) => (
                   <div
                     key={user.id + idx}
-                    className="p-3 bg-black/40 border border-white/5 rounded-xl flex items-center justify-between hover:border-white/10 transition-all"
+                    className="p-3 bg-well border border-white/5 rounded-xl flex items-center justify-between hover:border-white/10 transition-colors"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-8 h-8 rounded-full bg-blue-500/20 text-blue-400 font-bold flex items-center justify-center text-xs shrink-0 border border-blue-500/30">
+                      <div className="w-8 h-8 rounded-full bg-accent/20 text-accent-fg font-semibold flex items-center justify-center text-xs shrink-0 border border-accent/30">
                         {user.name ? user.name.charAt(0).toUpperCase() : "U"}
                       </div>
                       <div className="min-w-0">
@@ -436,7 +436,7 @@ export default function GiveawayPage() {
                         setSelectedWinner(user);
                         setShowWinnerModal(true);
                       }}
-                      className="px-2.5 py-1 bg-white/5 hover:bg-amber-500/20 text-zinc-400 hover:text-amber-400 border border-white/5 rounded-lg text-[10px] font-bold transition-all shrink-0 cursor-pointer"
+                      className="px-2.5 py-1 bg-white/5 hover:bg-amber-500/20 text-zinc-400 hover:text-amber-400 border border-white/5 rounded-lg text-[11px] font-semibold transition-colors shrink-0 cursor-pointer"
                     >
                       Pick Directly
                     </button>
@@ -450,9 +450,9 @@ export default function GiveawayPage() {
 
       {/* TAB 2: PARTICIPANTS LIST */}
       {activeTab === "participants" && (
-        <div className="bg-[#111111] border border-white/5 rounded-3xl p-6 space-y-6">
+        <div className="bg-surface border border-white/5 rounded-2xl p-4 sm:p-6 space-y-6">
           <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-            <h2 className="text-xl font-bold text-white">Registered Participants</h2>
+            <h2 className="text-xl font-semibold text-white">Registered Participants</h2>
 
             <form onSubmit={handleSearch} className="flex gap-2 w-full sm:w-80">
               <div className="relative flex-1">
@@ -462,12 +462,12 @@ export default function GiveawayPage() {
                   placeholder="Search by name or email..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="w-full bg-black/40 border border-white/10 rounded-xl pl-9 pr-4 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#155DFC]"
+                  className="w-full bg-well border border-white/10 rounded-xl pl-9 pr-4 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-accent"
                 />
               </div>
               <button
                 type="submit"
-                className="px-4 py-2 bg-[#155DFC] hover:bg-blue-600 text-white rounded-xl text-sm font-semibold transition-all cursor-pointer"
+                className="px-4 py-2 bg-accent hover:bg-accent-hover text-white rounded-xl text-sm font-semibold transition-colors cursor-pointer"
               >
                 Search
               </button>
@@ -475,9 +475,9 @@ export default function GiveawayPage() {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+            <table className="w-full min-w-[720px] whitespace-nowrap text-left border-collapse">
               <thead>
-                <tr className="border-b border-white/5 text-zinc-500 text-xs uppercase font-semibold">
+                <tr className="border-b border-white/5 text-zinc-500 text-xs capitalize font-semibold">
                   <th className="py-3 px-4">User</th>
                   <th className="py-3 px-4">Email</th>
                   <th className="py-3 px-4">Entry Date</th>
@@ -499,7 +499,7 @@ export default function GiveawayPage() {
                     <tr key={p.id} className="hover:bg-white/[0.02]">
                       <td className="py-3 px-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-full bg-blue-500/10 text-blue-400 font-bold flex items-center justify-center text-sm border border-blue-500/20">
+                          <div className="w-9 h-9 rounded-full bg-accent/10 text-accent-fg font-semibold flex items-center justify-center text-sm border border-accent/20">
                             {p.name.charAt(0).toUpperCase()}
                           </div>
                           <span className="font-medium text-white">{p.name}</span>
@@ -508,7 +508,7 @@ export default function GiveawayPage() {
                       <td className="py-3 px-4 text-zinc-400 font-mono text-xs">{p.email}</td>
                       <td className="py-3 px-4 text-zinc-400 text-xs">{p.enteredAt}</td>
                       <td className="py-3 px-4">
-                        <span className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-bold px-2.5 py-0.5 rounded-full">
+                        <span className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
                           Entered & Verified
                         </span>
                       </td>
@@ -518,7 +518,7 @@ export default function GiveawayPage() {
                             setSelectedWinner(p);
                             setShowWinnerModal(true);
                           }}
-                          className="px-3 py-1 bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/20 rounded-lg text-xs font-bold transition-all cursor-pointer"
+                          className="px-3 py-1 bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/20 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
                         >
                           Pick Winner
                         </button>
@@ -540,14 +540,14 @@ export default function GiveawayPage() {
                 <button
                   disabled={pagination.page <= 1}
                   onClick={() => handlePageChange(pagination.page - 1)}
-                  className="px-3 py-1.5 bg-black/40 disabled:opacity-40 border border-white/10 rounded-lg text-xs font-semibold text-white flex items-center gap-1 cursor-pointer"
+                  className="px-3 py-1.5 bg-well disabled:opacity-40 border border-white/10 rounded-lg text-xs font-semibold text-white flex items-center gap-1 cursor-pointer"
                 >
                   <ChevronLeft size={14} /> Previous
                 </button>
                 <button
                   disabled={pagination.page >= pagination.totalPages}
                   onClick={() => handlePageChange(pagination.page + 1)}
-                  className="px-3 py-1.5 bg-black/40 disabled:opacity-40 border border-white/10 rounded-lg text-xs font-semibold text-white flex items-center gap-1 cursor-pointer"
+                  className="px-3 py-1.5 bg-well disabled:opacity-40 border border-white/10 rounded-lg text-xs font-semibold text-white flex items-center gap-1 cursor-pointer"
                 >
                   Next <ChevronRight size={14} />
                 </button>
@@ -559,14 +559,14 @@ export default function GiveawayPage() {
 
       {/* TAB 3: PAST WINNERS */}
       {activeTab === "winners" && (
-        <div className="bg-[#111111] border border-white/5 rounded-3xl p-6 space-y-6">
-          <h2 className="text-xl font-bold text-white flex items-center gap-2">
+        <div className="bg-surface border border-white/5 rounded-2xl p-4 sm:p-6 space-y-6">
+          <h2 className="text-xl font-semibold text-white flex items-center gap-2">
             <Trophy className="text-amber-400" size={22} />
             Drawn Winner History
           </h2>
 
           {winners.length === 0 ? (
-            <div className="p-12 text-center border border-white/5 rounded-2xl bg-black/20 space-y-3">
+            <div className="p-12 text-center border border-white/5 rounded-xl bg-well space-y-3">
               <Trophy size={40} className="mx-auto text-zinc-600" />
               <p className="text-zinc-400 text-sm">No winners have been drawn yet.</p>
               <p className="text-xs text-zinc-600">Use the Spin Wheel tab to draw the official winner!</p>
@@ -574,18 +574,18 @@ export default function GiveawayPage() {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {winners.map((winner) => (
-                <div key={winner.id} className="bg-black/40 border border-amber-500/20 rounded-2xl p-5 space-y-3">
+                <div key={winner.id} className="bg-well border border-amber-500/20 rounded-xl p-5 space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-400 font-bold flex items-center justify-center">
+                      <div className="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-400 font-semibold flex items-center justify-center">
                         🏆
                       </div>
                       <div>
-                        <h3 className="font-bold text-white text-base">{winner.userName}</h3>
+                        <h3 className="font-semibold text-white text-base">{winner.userName}</h3>
                         <p className="text-xs text-zinc-400 font-mono">{winner.userEmail}</p>
                       </div>
                     </div>
-                    <span className="bg-amber-500/10 text-amber-400 border border-amber-500/20 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">
+                    <span className="bg-amber-500/10 text-amber-400 border border-amber-500/20 text-[11px] font-semibold px-2.5 py-1 rounded-full capitalize">
                       Official Winner
                     </span>
                   </div>
@@ -615,38 +615,38 @@ export default function GiveawayPage() {
 
       {/* TAB 4: GIVEAWAY SETTINGS */}
       {activeTab === "settings" && (
-        <div className="bg-[#111111] border border-white/5 rounded-3xl p-6 max-w-2xl space-y-6">
-          <h2 className="text-xl font-bold text-white">Giveaway Campaign Settings</h2>
+        <div className="bg-surface border border-white/5 rounded-2xl p-4 sm:p-6 max-w-2xl space-y-6">
+          <h2 className="text-xl font-semibold text-white">Giveaway Campaign Settings</h2>
 
           <form onSubmit={handleUpdateConfigSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-zinc-400 capitalize mb-2">
                 Giveaway Title
               </label>
               <input
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#155DFC]"
+                className="w-full bg-well border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-accent"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-zinc-400 capitalize mb-2">
                 Description / Rules
               </label>
               <textarea
                 rows={3}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#155DFC]"
+                className="w-full bg-well border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-accent"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-zinc-400 capitalize mb-2">
                 Giveaway Banner Image
               </label>
 
@@ -661,7 +661,7 @@ export default function GiveawayPage() {
                 />
 
                 {bannerUrl ? (
-                  <div className="relative group rounded-2xl overflow-hidden border border-white/10 bg-black/50 p-2">
+                  <div className="relative group rounded-xl overflow-hidden border border-white/10 bg-well p-2">
                     <div className="relative h-44 w-full rounded-xl overflow-hidden bg-zinc-900 flex items-center justify-center">
                       <img
                         src={bannerUrl}
@@ -676,7 +676,7 @@ export default function GiveawayPage() {
                           type="button"
                           onClick={() => fileInputRef.current?.click()}
                           disabled={uploadingImage}
-                          className="px-4 py-2 bg-[#155DFC] hover:bg-blue-600 text-white rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer shadow-lg"
+                          className="px-4 py-2 bg-accent hover:bg-accent-hover text-white rounded-xl text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer shadow-lg"
                         >
                           <UploadCloud size={16} />
                           Change Image
@@ -684,7 +684,7 @@ export default function GiveawayPage() {
                         <button
                           type="button"
                           onClick={() => setBannerUrl("")}
-                          className="px-4 py-2 bg-red-500/80 hover:bg-red-600 text-white rounded-xl text-xs font-bold flex items-center gap-1 transition-all cursor-pointer shadow-lg"
+                          className="px-4 py-2 bg-red-500/80 hover:bg-red-600 text-white rounded-xl text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer shadow-lg"
                         >
                           <X size={16} />
                           Remove
@@ -701,13 +701,13 @@ export default function GiveawayPage() {
                 ) : (
                   <div
                     onClick={() => !uploadingImage && fileInputRef.current?.click()}
-                    className={`border-2 border-dashed rounded-2xl p-6 text-center cursor-pointer transition-all flex flex-col items-center justify-center gap-3 ${
+                    className={`border-2 border-dashed rounded-xl p-4 sm:p-6 text-center cursor-pointer transition-colors flex flex-col items-center justify-center gap-3 ${
                       uploadingImage
-                        ? "border-[#155DFC]/50 bg-[#155DFC]/5 pointer-events-none"
-                        : "border-white/10 hover:border-[#155DFC]/60 bg-black/30 hover:bg-black/50"
+                        ? "border-accent/50 bg-accent/5 pointer-events-none"
+                        : "border-white/10 hover:border-accent/60 bg-well hover:bg-well"
                     }`}
                   >
-                    <div className="w-12 h-12 rounded-2xl bg-[#155DFC]/10 flex items-center justify-center text-[#155DFC]">
+                    <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center text-accent-fg">
                       {uploadingImage ? (
                         <Loader2 className="animate-spin" size={24} />
                       ) : (
@@ -733,13 +733,13 @@ export default function GiveawayPage() {
                       value={bannerUrl}
                       onChange={(e) => setBannerUrl(e.target.value)}
                       placeholder="Or paste external image URL: https://..."
-                      className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2 text-xs text-zinc-300 focus:outline-none focus:border-[#155DFC] placeholder:text-zinc-600 font-mono"
+                      className="w-full bg-well border border-white/10 rounded-xl px-4 py-2 text-xs text-zinc-300 focus:outline-none focus:border-accent placeholder:text-zinc-600 font-mono"
                     />
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
                       disabled={uploadingImage}
-                      className="px-3 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 rounded-xl text-xs font-semibold whitespace-nowrap flex items-center gap-1.5 transition-all cursor-pointer"
+                      className="px-3 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 rounded-xl text-xs font-semibold whitespace-nowrap flex items-center gap-1.5 transition-colors cursor-pointer"
                     >
                       <ImageIcon size={14} />
                       Browse
@@ -750,7 +750,7 @@ export default function GiveawayPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-zinc-400 capitalize mb-2">
                 Winner Selection / Draw Date
               </label>
               <input
@@ -758,7 +758,7 @@ export default function GiveawayPage() {
                 value={drawDate}
                 onChange={(e) => setDrawDate(e.target.value)}
                 placeholder="2026-09-25"
-                className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#155DFC]"
+                className="w-full bg-well border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-accent"
                 required
               />
             </div>
@@ -769,7 +769,7 @@ export default function GiveawayPage() {
                 id="isActiveToggle"
                 checked={isActive}
                 onChange={(e) => setIsActive(e.target.checked)}
-                className="w-5 h-5 rounded border-white/10 accent-[#155DFC] cursor-pointer"
+                className="w-5 h-5 rounded border-white/10 accent-[#5163e6] cursor-pointer"
               />
               <label htmlFor="isActiveToggle" className="text-sm font-semibold text-zinc-200 cursor-pointer">
                 Giveaway Active (Allows user entries)
@@ -779,7 +779,7 @@ export default function GiveawayPage() {
             <div className="pt-4">
               <button
                 type="submit"
-                className="w-full py-3 bg-[#155DFC] hover:bg-blue-600 text-white rounded-xl font-bold text-sm transition-all shadow-lg shadow-blue-600/20 cursor-pointer"
+                className="w-full py-3 bg-accent hover:bg-accent-hover text-white rounded-xl font-semibold text-sm transition-colors cursor-pointer"
               >
                 Save Giveaway Settings
               </button>
@@ -791,23 +791,23 @@ export default function GiveawayPage() {
       {/* WINNER SELECTION CONFIRMATION MODAL */}
       {showWinnerModal && selectedWinner && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#111111] border border-amber-500/30 rounded-3xl p-8 max-w-md w-full space-y-6 text-center animate-in zoom-in-95 duration-200 shadow-[0_0_50px_rgba(245,158,11,0.2)]">
+          <div className="bg-surface border border-amber-500/30 rounded-2xl p-5 sm:p-8 max-w-md w-full space-y-6 text-center animate-in zoom-in-95 duration-200">
             <div className="w-20 h-20 rounded-full bg-amber-500/20 text-amber-400 border-2 border-amber-500 flex items-center justify-center mx-auto text-4xl shadow-inner">
               🏆
             </div>
 
             <div className="space-y-2">
-              <span className="bg-amber-500/10 text-amber-400 border border-amber-500/20 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+              <span className="bg-amber-500/10 text-amber-400 border border-amber-500/20 text-[11px] font-semibold px-3 py-1 rounded-full capitalize">
                 Winner Drawn
               </span>
-              <h3 className="text-2xl font-bold text-white">{selectedWinner.name}</h3>
+              <h3 className="text-2xl font-semibold text-white">{selectedWinner.name}</h3>
               <p className="text-sm text-zinc-400 font-mono">{selectedWinner.email}</p>
             </div>
 
-            <div className="bg-black/40 border border-white/5 p-4 rounded-xl text-left space-y-2 text-xs">
+            <div className="bg-well border border-white/5 p-4 rounded-xl text-left space-y-2 text-xs">
               <div className="flex justify-between">
                 <span className="text-zinc-500">Prize:</span>
-                <span className="text-amber-400 font-bold">Michael Vick Autographed Jersey</span>
+                <span className="text-amber-400 font-semibold">Michael Vick Autographed Jersey</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-zinc-500">Selection Method:</span>
@@ -819,7 +819,7 @@ export default function GiveawayPage() {
               <button
                 type="button"
                 onClick={() => setShowWinnerModal(false)}
-                className="flex-1 py-3 bg-white/5 hover:bg-white/10 text-zinc-300 rounded-xl font-bold text-sm transition-all cursor-pointer"
+                className="flex-1 py-3 bg-white/5 hover:bg-white/10 text-zinc-300 rounded-xl font-semibold text-sm transition-colors cursor-pointer"
               >
                 Cancel
               </button>
@@ -827,7 +827,7 @@ export default function GiveawayPage() {
                 type="button"
                 onClick={handleConfirmWinner}
                 disabled={drawing}
-                className="flex-1 py-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white rounded-xl font-bold text-sm transition-all shadow-lg shadow-amber-500/20 cursor-pointer"
+                className="flex-1 py-3 bg-amber-400 hover:bg-amber-300 text-zinc-950 rounded-xl font-semibold text-sm transition-colors cursor-pointer"
               >
                 {drawing ? "Confirming..." : "Confirm Official Winner"}
               </button>

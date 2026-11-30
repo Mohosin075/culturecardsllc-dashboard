@@ -31,7 +31,7 @@ const STAGE_LABEL: Record<string, string> = Object.fromEntries(
 
 const STAGE_STYLE: Record<string, string> = {
   awaiting_payment: "bg-yellow-500/10 text-yellow-400 border-yellow-500/20",
-  awaiting_shipment: "bg-blue-500/10 text-blue-400 border-blue-500/20",
+  awaiting_shipment: "bg-accent/10 text-accent-fg border-accent/20",
   in_authentication: "bg-purple-500/10 text-purple-400 border-purple-500/20",
   shipping_back: "bg-teal-500/10 text-teal-400 border-teal-500/20",
   completed: "bg-green-500/10 text-green-500 border-green-500/20",
@@ -94,7 +94,7 @@ export default function TradesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-semibold">Trades</h1>
+        <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight">Trades</h1>
         <p className="text-zinc-500 text-sm mt-1">
           Accepted trades travel through ARIES for authentication before the items reach the other trader.
         </p>
@@ -106,8 +106,8 @@ export default function TradesPage() {
             <button
               key={s.key || "all"}
               onClick={() => setStage(s.key)}
-              className={`px-3 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
-                stage === s.key ? "bg-[#155DFC] text-white" : "bg-[#111111] text-zinc-400 hover:text-white border border-white/5"
+              className={`px-3 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+                stage === s.key ? "bg-accent text-white" : "bg-surface text-zinc-400 hover:text-white border border-white/5"
               }`}
             >
               {s.label}
@@ -120,14 +120,14 @@ export default function TradesPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Trade code, e.g. A-12"
-            className="w-full bg-[#111111] border border-white/5 rounded-xl py-2.5 pl-11 pr-4 text-sm text-zinc-300 focus:outline-none focus:border-[#155DFC]"
+            className="w-full bg-surface border border-white/5 rounded-xl py-2.5 pl-11 pr-4 text-sm text-zinc-300 focus:outline-none focus:border-accent"
           />
         </div>
       </div>
 
-      <div className="bg-[#111111] border border-white/5 rounded-2xl overflow-hidden">
+      <div className="bg-surface border border-white/5 rounded-xl overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
+          <table className="w-full min-w-[720px] whitespace-nowrap text-left border-collapse">
             <thead>
               <tr className="border-b border-white/5 text-zinc-500 text-sm">
                 <th className="px-6 py-4 font-medium">Trade</th>
@@ -142,7 +142,7 @@ export default function TradesPage() {
               {loading ? (
                 <tr>
                   <td colSpan={6} className="px-6 py-12 text-center">
-                    <Loader2 className="animate-spin text-[#155DFC] inline" size={28} />
+                    <Loader2 className="animate-spin text-accent-fg inline" size={28} />
                   </td>
                 </tr>
               ) : trades.length === 0 ? (
@@ -240,10 +240,10 @@ function TradeDrawer({
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
       <div className="absolute inset-0 bg-black/70" onClick={onClose} />
-      <div className="relative w-full max-w-2xl h-full overflow-y-auto bg-[#0c0c0c] border-l border-white/10 p-6 md:p-8 space-y-6">
+      <div className="relative w-full max-w-2xl h-full overflow-y-auto bg-[#0c0c0c] border-l border-white/10 p-4 sm:p-6 md:p-8 space-y-6">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-bold text-white">Trade {trade?.tradeCode || ""}</h2>
+            <h2 className="text-2xl font-semibold text-white">Trade {trade?.tradeCode || ""}</h2>
             {trade && (
               <p className="text-zinc-500 text-sm mt-1">
                 Accepted {fmtDate(trade.acceptedAt)}
@@ -260,7 +260,7 @@ function TradeDrawer({
         </div>
 
         {!trade ? (
-          <Loader2 className="animate-spin text-[#155DFC]" size={28} />
+          <Loader2 className="animate-spin text-accent-fg" size={28} />
         ) : (
           <>
             {trade.cancelReason && (
@@ -340,7 +340,7 @@ function TradeDrawer({
             )}
 
             <div>
-              <h3 className="text-sm font-bold text-zinc-400 uppercase tracking-wider mb-3">History</h3>
+              <h3 className="text-sm font-semibold text-zinc-400 capitalize mb-3">History</h3>
               <ol className="space-y-2">
                 {[...(trade.history || [])].reverse().map((h: any, i: number) => (
                   <li key={i} className="text-sm text-zinc-300 flex gap-3">
@@ -375,7 +375,7 @@ function ActionButton({
       className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors cursor-pointer disabled:opacity-50 ${
         tone === "danger"
           ? "bg-red-500/10 text-red-400 border border-red-500/20 hover:bg-red-500/20"
-          : "bg-[#155DFC] text-white hover:bg-[#155DFC]/90"
+          : "bg-accent text-white hover:bg-accent"
       }`}
     >
       {children}
@@ -408,10 +408,10 @@ function SideCard({
   const shipments = (trade.shipments || []).filter((s: any) => s.party === party && s.status !== "quoted");
 
   return (
-    <div className="p-5 rounded-2xl border border-white/5 bg-[#111111] space-y-4">
+    <div className="p-5 rounded-xl border border-white/5 bg-surface space-y-4">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <span className="text-xs text-zinc-500 uppercase tracking-wider">{party}</span>
+          <span className="text-xs text-zinc-500 capitalize">{party}</span>
           <div className="text-white font-semibold">{nameOf(user)}</div>
         </div>
         <span className="text-sm text-zinc-300">{ITEM_STATUS_LABEL[itemStatus] || "—"}</span>
@@ -433,7 +433,7 @@ function SideCard({
       </ul>
 
       {pay && (
-        <div className="text-xs text-zinc-400 grid grid-cols-2 gap-x-6 gap-y-1 p-3 rounded-xl bg-black/40">
+        <div className="text-xs text-zinc-400 grid grid-cols-2 gap-x-6 gap-y-1 p-3 rounded-xl bg-well">
           <span>Payment</span>
           <span className={pay.status === "paid" ? "text-green-500" : "text-yellow-400"}>{pay.status}</span>
           <span>Fee (4%)</span>
@@ -466,7 +466,7 @@ function SideCard({
                 {s.status}
               </span>
               {s.labelUrl && (
-                <a href={s.labelUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[#6E9BFF] hover:underline">
+                <a href={s.labelUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-accent-fg hover:underline">
                   Label <ExternalLink size={12} />
                 </a>
               )}
@@ -538,7 +538,7 @@ function CancelPanel({
   };
 
   return (
-    <div className="p-5 rounded-2xl border border-red-500/20 bg-red-500/[0.03] space-y-4">
+    <div className="p-5 rounded-xl border border-red-500/20 bg-red-500/[0.03] space-y-4">
       <div className="flex items-center justify-between">
         <h3 className="font-semibold text-white">Cancel this trade</h3>
         <button onClick={onClose} className="text-zinc-500 hover:text-white cursor-pointer" aria-label="Close">
@@ -557,8 +557,8 @@ function CancelPanel({
               setFault(f);
               setPlan(null);
             }}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
-              fault === f ? "bg-red-500 text-white" : "bg-black/40 text-zinc-400 border border-white/5"
+            className={`px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer ${
+              fault === f ? "bg-red-500 text-white" : "bg-well text-zinc-400 border border-white/5"
             }`}
           >
             {f ? `${f} at fault` : "No fault"}
@@ -572,7 +572,7 @@ function CancelPanel({
           setPlan(null);
         }}
         placeholder="Reason (shown to both traders)"
-        className="w-full bg-black/40 border border-white/10 rounded-xl py-2.5 px-4 text-sm text-zinc-200 focus:outline-none focus:border-red-500/50"
+        className="w-full bg-well border border-white/10 rounded-xl py-2.5 px-4 text-sm text-zinc-200 focus:outline-none focus:border-red-500/50"
       />
 
       {plan && (
