@@ -181,12 +181,12 @@ export default function ListingsPage() {
                         onClick={() => setCategoryFilter(cat)}
                         className={`flex w-full h-9 items-center justify-between gap-3 rounded-lg px-3 text-left text-[13px] transition-colors cursor-pointer ${
                           categoryFilter === cat
-                            ? "bg-accent/15 text-zinc-50"
+                            ? "bg-accent text-white"
                             : "text-zinc-300 hover:bg-white/[0.05]"
                         }`}
                       >
                         <span className="truncate">{cat === "All" ? "All categories" : cat}</span>
-                        {categoryFilter === cat && <Check size={14} className="shrink-0 text-accent-fg" />}
+                        {categoryFilter === cat && <Check size={14} className="shrink-0 text-white" />}
                       </button>
                     ))}
                   </div>
@@ -202,7 +202,7 @@ export default function ListingsPage() {
                         onClick={() => setStatusFilter(status)}
                         className={`flex-1 h-8 rounded-md px-2 text-[13px] transition-colors cursor-pointer ${
                           statusFilter === status
-                            ? "bg-raised text-zinc-50 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+                            ? "bg-accent text-white"
                             : "text-zinc-400 hover:text-zinc-100"
                         }`}
                       >
@@ -222,7 +222,7 @@ export default function ListingsPage() {
                         onClick={() => setBoostFilter(boost)}
                         className={`flex-1 h-8 rounded-md px-2 text-[13px] transition-colors cursor-pointer ${
                           boostFilter === boost
-                            ? "bg-raised text-zinc-50 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+                            ? "bg-accent text-white"
                             : "text-zinc-400 hover:text-zinc-100"
                         }`}
                       >

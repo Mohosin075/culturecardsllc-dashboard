@@ -98,14 +98,14 @@ function NavContent({ pathname, onLogout }: { pathname: string; onLogout: () => 
                     aria-current={isActive ? "page" : undefined}
                     className={`group flex h-9 items-center gap-2.5 rounded-lg px-3 text-sm transition-colors duration-150 ${
                       isActive
-                        ? "bg-raised text-zinc-50 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+                        ? "bg-accent text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
                         : "text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-100"
                     }`}
                   >
                     <item.icon
                       size={16}
                       strokeWidth={1.75}
-                      className={`shrink-0 ${isActive ? "text-accent-fg" : "text-zinc-500 group-hover:text-zinc-300"}`}
+                      className={`shrink-0 ${isActive ? "text-white" : "text-zinc-500 group-hover:text-zinc-300"}`}
                     />
                     <span className="truncate">{item.name}</span>
                   </Link>

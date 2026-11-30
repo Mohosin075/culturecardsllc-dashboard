@@ -442,7 +442,7 @@ export default function PaymentsPage() {
                 <div className="w-12 h-12 rounded-full bg-accent/20 border border-accent/30 flex items-center justify-center text-accent-fg mx-auto mb-2">
                   <DollarSign size={24} />
                 </div>
-                <h2 className="text-xl font-semibold text-white capitalize">CultureCards Receipt</h2>
+                <h2 className="text-lg font-medium text-zinc-50">ARIES receipt</h2>
                 <p className="text-zinc-500 text-xs font-medium">Stripe Payment Audit Reference</p>
               </div>
 

@@ -12,7 +12,6 @@ import {
   DollarSign,
   Landmark,
   Download,
-  Sparkles,
   ShieldCheck,
   RefreshCw,
   Mail,
@@ -170,7 +169,7 @@ const fallbackCopy = (text: string) => {
     const magicUrl = origin + "/partner/dashboard?token=" + token;
     copyToClipboard(magicUrl);
     setCopiedId(partnerId);
-    setCopiedNotification("Magic link for " + partnerName + " copied to clipboard!");
+    setCopiedNotification("Portal link for " + partnerName + " copied");
     setTimeout(() => setCopiedId(null), 2500);
     setTimeout(() => setCopiedNotification(null), 4000);
   };
@@ -179,7 +178,7 @@ const fallbackCopy = (text: string) => {
     try {
       setSendingEmailId(partner._id);
       await api.partners.sendEmail(partner._id);
-      setCopiedNotification("Magic link & promo code successfully emailed to " + partner.email + "!");
+      setCopiedNotification("Access email sent to " + partner.email);
       setTimeout(() => setCopiedNotification(null), 4000);
     } catch (err: any) {
       alert("Failed to send email: " + (err?.message || "Unknown error"));
@@ -207,7 +206,7 @@ const fallbackCopy = (text: string) => {
       const createdEmail = formData.email;
       const createdName = formData.name;
       setFormData({ name: "", email: "", promoCode: "", revenueSharePercentage: 50 });
-      setCopiedNotification("Partner " + createdName + " created! Magic link emailed automatically to " + createdEmail + ".");
+      setCopiedNotification("Added " + createdName + ". Access email sent to " + createdEmail);
       setTimeout(() => setCopiedNotification(null), 5000);
       await fetchPartners();
     } catch (err: any) {
@@ -220,7 +219,7 @@ const fallbackCopy = (text: string) => {
   const exportToCSV = () => {
     if (!partners.length) return;
     const origin = typeof window !== "undefined" ? window.location.origin : "";
-    const headers = ["Name", "Email", "Promo Code", "Share %", "Referred Users", "Total Earnings ($)", "Bank Holder", "Bank Name", "Routing No", "Account No", "Magic Link"];
+    const headers = ["Name", "Email", "Promo Code", "Share %", "Referred Users", "Total Earnings ($)", "Bank Holder", "Bank Name", "Routing No", "Account No", "Portal Link"];
     const rows = partners.map(p => [
       '"' + p.name + '"',
       '"' + p.email + '"',
@@ -239,7 +238,7 @@ const fallbackCopy = (text: string) => {
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
     link.setAttribute("href", encodedUri);
-    link.setAttribute("download", "culturecards_partners_" + new Date().toISOString().slice(0, 10) + ".csv");
+    link.setAttribute("download", "aries_partners_" + new Date().toISOString().slice(0, 10) + ".csv");
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -278,86 +277,75 @@ const fallbackCopy = (text: string) => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight">Partner & Affiliate Management</h1>
-            <span className="px-2.5 py-0.5 rounded-full bg-accent/10 text-accent-fg text-xs font-semibold border border-accent/20 flex items-center gap-1">
-              <Sparkles size={12} /> 50/50 Revenue Engine
-            </span>
+            <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight">Partners</h1>
           </div>
-          <p className="text-xs text-zinc-400 mt-1">
-            Manage influencers, review partner metrics, send magic portal links, and view detailed analytics.
+          <p className="text-sm text-zinc-400 mt-1">
+            Creators and affiliates who bring collectors to ARIES with a promo code
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={fetchPartners}
-            className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 transition-colors border border-white/5"
-            title="Refresh Partners"
+            className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/5 hover:bg-white/10 text-zinc-300 transition-colors border border-white/5"
+            title="Refresh" aria-label="Refresh"
           >
             <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
           </button>
           <button
             onClick={exportToCSV}
             disabled={!partners.length}
-            className="flex items-center gap-2 px-4 py-2.5 bg-white/5 hover:bg-white/10 text-zinc-200 text-xs font-semibold rounded-xl border border-white/10 transition-colors disabled:opacity-40"
+            className="flex items-center gap-2 h-10 px-4 bg-white/5 hover:bg-white/10 text-zinc-200 text-sm font-medium rounded-lg border border-white/10 transition-colors disabled:opacity-40"
           >
             <Download size={15} />
             Export CSV
           </button>
           <button
             onClick={() => setIsModalOpen(true)}
-            className="flex items-center gap-2 px-5 py-2.5 bg-accent hover:bg-accent text-white text-xs font-semibold rounded-xl transition-colors"
+            className="flex items-center gap-2 h-10 px-4 bg-accent hover:bg-accent-hover text-white text-sm font-medium rounded-lg transition-colors"
           >
             <Plus size={16} />
-            Add New Partner
+            Add partner
           </button>
         </div>
       </div>
 
       {/* Metrics Banner */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-surface border border-white/5 p-5 rounded-xl relative overflow-hidden group hover:border-accent/30 transition-colors">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="bg-surface border border-white/5 p-4 sm:p-5 rounded-xl">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-zinc-400">Total Partners</span>
-            <div className="w-9 h-9 rounded-xl bg-accent/10 text-accent-fg flex items-center justify-center">
-              <Handshake size={18} />
-            </div>
+            <span className="text-xs font-medium text-zinc-400">Partners</span>
+            <Handshake size={16} className="text-zinc-600" />
           </div>
-          <p className="text-3xl font-semibold text-white mt-2">{partners.length}</p>
-          <span className="text-[11px] text-zinc-500 mt-1 block">Active affiliate managers</span>
+          <p className="text-[28px] leading-none font-medium tabular-nums text-zinc-50 mt-4">{partners.length}</p>
+          <span className="text-xs text-zinc-500 mt-2 block">Creators and affiliates</span>
         </div>
 
-        <div className="bg-surface border border-white/5 p-5 rounded-xl relative overflow-hidden group hover:border-emerald-500/30 transition-colors">
+        <div className="bg-surface border border-white/5 p-4 sm:p-5 rounded-xl">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-zinc-400">Referred Collectors</span>
-            <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
-              <Users size={18} />
-            </div>
+            <span className="text-xs font-medium text-zinc-400">Referred collectors</span>
+            <Users size={16} className="text-zinc-600" />
           </div>
-          <p className="text-3xl font-semibold text-white mt-2">{totalReferredUsersAll}</p>
-          <span className="text-[11px] text-zinc-500 mt-1 block">Signed up with promo codes</span>
+          <p className="text-[28px] leading-none font-medium tabular-nums text-zinc-50 mt-4">{totalReferredUsersAll}</p>
+          <span className="text-xs text-zinc-500 mt-2 block">Signed up with a partner code</span>
         </div>
 
-        <div className="bg-surface border border-white/5 p-5 rounded-xl relative overflow-hidden group hover:border-purple-500/30 transition-colors">
+        <div className="bg-surface border border-white/5 p-4 sm:p-5 rounded-xl">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-zinc-400">Total Partner Earnings</span>
-            <div className="w-9 h-9 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center">
-              <DollarSign size={18} />
-            </div>
+            <span className="text-xs font-medium text-zinc-400">Partner earnings</span>
+            <DollarSign size={16} className="text-zinc-600" />
           </div>
-          <p className="text-3xl font-semibold text-white mt-2">${totalPartnerEarningsAll.toFixed(2)}</p>
-          <span className="text-[11px] text-zinc-500 mt-1 block">Accumulated 50% commission</span>
+          <p className="text-[28px] leading-none font-medium tabular-nums text-zinc-50 mt-4">${totalPartnerEarningsAll.toFixed(2)}</p>
+          <span className="text-xs text-zinc-500 mt-2 block">Partners&apos; share of referred sales</span>
         </div>
 
-        <div className="bg-surface border border-white/5 p-5 rounded-xl relative overflow-hidden group hover:border-amber-500/30 transition-colors">
+        <div className="bg-surface border border-white/5 p-4 sm:p-5 rounded-xl">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-zinc-400">Bank Accounts Set Up</span>
-            <div className="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center">
-              <Landmark size={18} />
-            </div>
+            <span className="text-xs font-medium text-zinc-400">Bank details on file</span>
+            <Landmark size={16} className="text-zinc-600" />
           </div>
-          <p className="text-3xl font-semibold text-white mt-2">{activeBankCount} / {partners.length}</p>
-          <span className="text-[11px] text-zinc-500 mt-1 block">Ready for automated payout</span>
+          <p className="text-[28px] leading-none font-medium tabular-nums text-zinc-50 mt-4">{activeBankCount} / {partners.length}</p>
+          <span className="text-xs text-zinc-500 mt-2 block">Partners who can be paid out</span>
         </div>
       </div>
 
@@ -368,7 +356,7 @@ const fallbackCopy = (text: string) => {
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500" size={16} />
             <input
               type="text"
-              placeholder="Search partner by name, email, or promo code..."
+              placeholder="Search name, email or promo code"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full bg-well border border-white/10 rounded-xl pl-10 pr-4 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-accent"
@@ -389,18 +377,18 @@ const fallbackCopy = (text: string) => {
             <Handshake size={32} className="text-zinc-600 mb-1" />
             <p className="font-semibold text-zinc-300">No partners found</p>
             <p className="text-xs text-zinc-500">
-              {searchQuery ? "Try resetting your search query filter." : "Click 'Add New Partner' to create your first partner."}
+              {searchQuery ? "Try a different search" : "Add a partner to give them a promo code and a portal"}
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto xl:overflow-visible">
             <table className="w-full min-w-[760px] text-left text-xs">
               <thead>
-                <tr className="border-b border-white/10 text-zinc-400 font-semibold capitalize">
-                  <th className="py-3 px-4">Partner Info</th>
-                  <th className="py-3 px-4">Promo Code</th>
-                  <th className="py-3 px-4">Referred Users</th>
-                  <th className="py-3 px-4">Total Earnings</th>
+                <tr className="border-b border-white/10 text-zinc-500 font-medium">
+                  <th className="py-3 px-4">Partner</th>
+                  <th className="py-3 px-4">Promo code</th>
+                  <th className="py-3 px-4">Referred collectors</th>
+                  <th className="py-3 px-4">Earnings</th>
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
@@ -444,7 +432,7 @@ const fallbackCopy = (text: string) => {
                         <button
                           onClick={() => handleOpenDetails(partner)}
                           className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-accent/10 hover:bg-accent/20 text-accent-fg border border-accent/20 text-xs font-semibold transition-colors hover:scale-105"
-                          title="View Partner Details & Analytics"
+                          title="View details"
                         >
                           <Eye size={14} />
                           <span>Details</span>
@@ -461,7 +449,7 @@ const fallbackCopy = (text: string) => {
                               ? "bg-white/10 border-white/20 text-white shadow-lg"
                               : "bg-white/5 hover:bg-white/10 border-white/10"
                           )}
-                          title="More Actions"
+                          title="More actions"
                         >
                           <MoreVertical size={15} />
                         </button>
@@ -477,7 +465,7 @@ const fallbackCopy = (text: string) => {
                               className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-semibold text-zinc-200 hover:bg-white/10 hover:text-white rounded-xl transition-colors"
                             >
                               <Eye size={14} className="text-accent-fg" />
-                              <span>View Full Details</span>
+                              <span>View details</span>
                             </button>
 
                             <button
@@ -489,7 +477,7 @@ const fallbackCopy = (text: string) => {
                               className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-semibold text-purple-300 hover:bg-purple-600/20 rounded-xl transition-colors disabled:opacity-50"
                             >
                               <Mail size={14} className={sendingEmailId === partner._id ? "" : ""} />
-                              <span>{sendingEmailId === partner._id ? "Sending Email..." : "Send Access Email"}</span>
+                              <span>{sendingEmailId === partner._id ? "Sending…" : "Send access email"}</span>
                             </button>
 
                             <button
@@ -502,12 +490,12 @@ const fallbackCopy = (text: string) => {
                               {copiedId === partner._id ? (
                                 <>
                                   <Check size={14} className="text-emerald-400" />
-                                  <span className="text-emerald-400">Link Copied!</span>
+                                  <span className="text-emerald-400">Copied</span>
                                 </>
                               ) : (
                                 <>
                                   <Copy size={14} className="text-zinc-400" />
-                                  <span>Copy Magic Link</span>
+                                  <span>Copy portal link</span>
                                 </>
                               )}
                             </button>
@@ -522,7 +510,7 @@ const fallbackCopy = (text: string) => {
                               className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-semibold text-zinc-300 hover:bg-white/10 hover:text-white rounded-xl transition-colors"
                             >
                               <ExternalLink size={14} className="text-zinc-400" />
-                              <span>Open Live Portal</span>
+                              <span>Open portal</span>
                             </a>
                           </div>
                         )}
@@ -547,13 +535,13 @@ const fallbackCopy = (text: string) => {
                   {getInitials(selectedPartnerDetails.name)}
                 </div>
                 <div>
-                  <div className="flex items-center gap-3">
-                    <h2 className="text-xl font-semibold text-white tracking-tight">{selectedPartnerDetails.name}</h2>
-                    <span className="px-2.5 py-0.5 rounded-full bg-accent/10 text-accent-fg font-mono font-semibold text-xs border border-accent/20">
-                      Code: {selectedPartnerDetails.promoCode}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 className="text-lg font-medium text-zinc-50">{selectedPartnerDetails.name}</h2>
+                    <span className="px-2.5 py-0.5 rounded-full bg-accent/10 text-accent-fg font-mono text-xs border border-accent/20">
+                      {selectedPartnerDetails.promoCode}
                     </span>
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-semibold text-xs border border-emerald-500/20">
-                      {selectedPartnerDetails.revenueSharePercentage}% Revenue Share
+                    <span className="px-2 py-0.5 rounded-full bg-white/5 text-zinc-300 text-xs border border-white/10">
+                      {selectedPartnerDetails.revenueSharePercentage}% share
                     </span>
                   </div>
                   <p className="text-xs text-zinc-400 mt-1">{selectedPartnerDetails.email}</p>
@@ -568,7 +556,7 @@ const fallbackCopy = (text: string) => {
                   className="flex items-center gap-1.5 px-3 py-2 bg-white/5 hover:bg-white/10 text-zinc-300 text-xs font-semibold rounded-xl border border-white/10 transition-colors"
                 >
                   <ExternalLink size={14} />
-                  <span>Open Live Portal</span>
+                  <span>Open portal</span>
                 </a>
                 <button
                   onClick={() => setSelectedPartnerDetails(null)}
@@ -590,7 +578,7 @@ const fallbackCopy = (text: string) => {
                 )}
               >
                 <Activity size={14} />
-                <span>Overview & Analytics</span>
+                <span>Overview</span>
               </button>
               <button
                 onClick={() => setActiveDetailsTab("bank")}
@@ -601,7 +589,7 @@ const fallbackCopy = (text: string) => {
                 )}
               >
                 <Landmark size={14} />
-                <span>Bank Payout Details</span>
+                <span>Bank details</span>
               </button>
               <button
                 onClick={() => setActiveDetailsTab("collectors")}
@@ -612,7 +600,7 @@ const fallbackCopy = (text: string) => {
                 )}
               >
                 <Users size={14} />
-                <span>Referred Collectors</span>
+                <span>Referred collectors</span>
                 <span className="ml-1 px-1.5 py-0.5 bg-white/20 rounded-full text-[11px]">
                   {partnerDashboardData?.referredUsers?.length || selectedPartnerDetails.totalReferredUsers || 0}
                 </span>
@@ -626,7 +614,7 @@ const fallbackCopy = (text: string) => {
                 )}
               >
                 <Mail size={14} />
-                <span>Magic Access & Email</span>
+                <span>Access & promo code</span>
               </button>
             </div>
 
@@ -641,34 +629,34 @@ const fallbackCopy = (text: string) => {
                 {activeDetailsTab === "overview" && (
                   <div className="space-y-6 animate-in fade-in duration-200">
                     {/* Metrics Cards */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                       <div className="bg-well border border-white/10 p-4 rounded-xl">
-                        <span className="text-[11px] text-zinc-400 font-medium block">Partner Net Earnings</span>
-                        <p className="text-2xl font-semibold text-emerald-400 mt-1">
+                        <span className="text-xs text-zinc-400 block">Partner earnings</span>
+                        <p className="text-2xl font-medium tabular-nums text-zinc-50 mt-2">
                           ${partnerDashboardData?.metrics?.partnerShareTotal?.toFixed(2) || (selectedPartnerDetails.totalEarnings || 0).toFixed(2)}
                         </p>
-                        <span className="text-[11px] text-zinc-500">{selectedPartnerDetails.revenueSharePercentage}% Commission Split</span>
+                        <span className="text-[11px] text-zinc-500">{selectedPartnerDetails.revenueSharePercentage}% of referred sales</span>
                       </div>
 
                       <div className="bg-well border border-white/10 p-4 rounded-xl">
-                        <span className="text-[11px] text-zinc-400 font-medium block">Platform Share</span>
-                        <p className="text-2xl font-semibold text-accent-fg mt-1">
+                        <span className="text-xs text-zinc-400 block">ARIES share</span>
+                        <p className="text-2xl font-medium tabular-nums text-zinc-50 mt-2">
                           ${partnerDashboardData?.metrics?.ownerShareTotal?.toFixed(2) || "0.00"}
                         </p>
-                        <span className="text-[11px] text-zinc-500">{100 - selectedPartnerDetails.revenueSharePercentage}% CultureCards Retention</span>
+                        <span className="text-[11px] text-zinc-500">{100 - selectedPartnerDetails.revenueSharePercentage}% kept by ARIES</span>
                       </div>
 
                       <div className="bg-well border border-white/10 p-4 rounded-xl">
-                        <span className="text-[11px] text-zinc-400 font-medium block">Total Sales/Trade Volume</span>
-                        <p className="text-2xl font-semibold text-white mt-1">
+                        <span className="text-xs text-zinc-400 block">Referred sales</span>
+                        <p className="text-2xl font-medium tabular-nums text-zinc-50 mt-2">
                           ${partnerDashboardData?.metrics?.totalTransactions?.toFixed(2) || "0.00"}
                         </p>
-                        <span className="text-[11px] text-zinc-500">Gross Referred Marketplace Activity</span>
+                        <span className="text-[11px] text-zinc-500">Sales and trades by referred collectors</span>
                       </div>
 
                       <div className="bg-well border border-white/10 p-4 rounded-xl">
-                        <span className="text-[11px] text-zinc-400 font-medium block">Referred Collectors</span>
-                        <p className="text-2xl font-semibold text-purple-400 mt-1">
+                        <span className="text-xs text-zinc-400 block">Referred collectors</span>
+                        <p className="text-2xl font-medium tabular-nums text-zinc-50 mt-2">
                           {partnerDashboardData?.metrics?.totalReferredUsers ?? selectedPartnerDetails.totalReferredUsers ?? 0}
                         </p>
                         <span className="text-[11px] text-zinc-500">Linked by code {selectedPartnerDetails.promoCode}</span>
@@ -677,18 +665,17 @@ const fallbackCopy = (text: string) => {
 
                     {/* Chart Container */}
                     <div className="bg-well border border-white/10 rounded-xl p-5 space-y-4">
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                          <h3 className="text-sm font-semibold text-white flex items-center gap-2">
-                            <TrendingUp size={16} className="text-emerald-400" />
-                            Live Earnings & Platform Revenue Breakdown
+                          <h3 className="text-sm font-medium text-zinc-100">
+                            Earnings by day
                           </h3>
-                          <p className="text-[11px] text-zinc-400 mt-0.5">
-                            Daily performance history of partner commission vs platform share
+                          <p className="text-xs text-zinc-500 mt-0.5">
+                            Partner share and ARIES share of referred sales
                           </p>
                         </div>
 
-                        <div className="flex items-center gap-1.5 bg-black/60 p-1 rounded-xl border border-white/10">
+                        <div className="flex items-center gap-1.5 bg-well p-1 rounded-lg border border-white/10">
                           <button
                             onClick={() => setChartType("area")}
                             className={"flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors " + (
@@ -713,8 +700,8 @@ const fallbackCopy = (text: string) => {
                       {!partnerDashboardData?.realtimeGraphData || partnerDashboardData.realtimeGraphData.length === 0 ? (
                         <div className="h-56 flex flex-col items-center justify-center text-zinc-500 text-xs border border-dashed border-white/10 rounded-xl space-y-1">
                           <Activity size={24} className="text-zinc-600 mb-1" />
-                          <p className="font-semibold text-zinc-400">No time-series transaction activity recorded yet</p>
-                          <p className="text-[11px] text-zinc-600">Earnings will plot automatically when referred collectors transact.</p>
+                          <p className="font-semibold text-zinc-400">No sales from referred collectors yet</p>
+                          <p className="text-[11px] text-zinc-600">Earnings appear here once referred collectors buy or trade</p>
                         </div>
                       ) : (
                         <div className="h-64 w-full pt-2">
@@ -781,51 +768,51 @@ const fallbackCopy = (text: string) => {
                     <div className="bg-well border border-white/10 rounded-xl p-4 sm:p-6 space-y-4">
                       <div className="flex items-center justify-between border-b border-white/10 pb-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center border border-amber-500/20">
+                          <div className="w-10 h-10 rounded-lg bg-white/5 text-zinc-400 flex items-center justify-center border border-white/10">
                             <Landmark size={20} />
                           </div>
                           <div>
-                            <h3 className="text-sm font-semibold text-white">Bank Payout Configuration</h3>
-                            <p className="text-[11px] text-zinc-400">Direct deposit info provided by partner</p>
+                            <h3 className="text-sm font-medium text-zinc-100">Bank details</h3>
+                            <p className="text-xs text-zinc-500">Entered by the partner in their portal</p>
                           </div>
                         </div>
 
                         {selectedPartnerDetails.bankDetails?.accountNumber ? (
                           <span className="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-semibold border border-emerald-500/20">
-                            Active Setup
+                            Ready for payout
                           </span>
                         ) : (
                           <span className="px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 text-xs font-semibold border border-amber-500/20">
-                            Pending Partner Setup
+                            Waiting for partner
                           </span>
                         )}
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
                         <div className="bg-well border border-white/5 p-4 rounded-xl space-y-1">
-                          <span className="text-zinc-500 text-[11px] capitalize font-semibold block">Account Holder Name</span>
+                          <span className="text-zinc-500 text-xs block">Account holder</span>
                           <span className="text-white font-semibold text-sm">
                             {selectedPartnerDetails.bankDetails?.accountHolderName || "Not configured"}
                           </span>
                         </div>
 
                         <div className="bg-well border border-white/5 p-4 rounded-xl space-y-1">
-                          <span className="text-zinc-500 text-[11px] capitalize font-semibold block">Bank Name</span>
+                          <span className="text-zinc-500 text-xs block">Bank</span>
                           <span className="text-white font-semibold text-sm">
                             {selectedPartnerDetails.bankDetails?.bankName || "Not configured"}
                           </span>
                         </div>
 
                         <div className="bg-well border border-white/5 p-4 rounded-xl space-y-1">
-                          <span className="text-zinc-500 text-[11px] capitalize font-semibold block">Routing Number</span>
-                          <span className="text-emerald-400 font-semibold text-sm">
+                          <span className="text-zinc-500 text-xs block">Routing number</span>
+                          <span className="text-zinc-100 font-mono text-sm">
                             {selectedPartnerDetails.bankDetails?.routingNumber || "Not configured"}
                           </span>
                         </div>
 
                         <div className="bg-well border border-white/5 p-4 rounded-xl space-y-1">
-                          <span className="text-zinc-500 text-[11px] capitalize font-semibold block">Account Number</span>
-                          <span className="text-emerald-400 font-semibold text-sm">
+                          <span className="text-zinc-500 text-xs block">Account number</span>
+                          <span className="text-zinc-100 font-mono text-sm">
                             {selectedPartnerDetails.bankDetails?.accountNumber || "Not configured"}
                           </span>
                         </div>
@@ -841,7 +828,7 @@ const fallbackCopy = (text: string) => {
                           className="flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-xl transition-colors disabled:opacity-40"
                         >
                           {copiedBankInfo ? <Check size={14} /> : <Copy size={14} />}
-                          <span>{copiedBankInfo ? "Copied Info!" : "Copy Bank Details"}</span>
+                          <span>{copiedBankInfo ? "Copied" : "Copy bank details"}</span>
                         </button>
                       </div>
                     </div>
@@ -853,12 +840,12 @@ const fallbackCopy = (text: string) => {
                   <div className="space-y-5 animate-in fade-in duration-200">
                     <div className="bg-well border border-white/10 rounded-xl p-4 sm:p-6 space-y-5">
                       <div className="flex items-center gap-3 border-b border-white/10 pb-4">
-                        <div className="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center border border-purple-500/20">
+                        <div className="w-10 h-10 rounded-lg bg-white/5 text-zinc-400 flex items-center justify-center border border-white/10">
                           <Mail size={20} />
                         </div>
                         <div>
-                          <h3 className="text-sm font-semibold text-white">Magic Access Link & Promo Settings</h3>
-                          <p className="text-[11px] text-zinc-400">Manage partner referral code and magic authentication link</p>
+                          <h3 className="text-sm font-medium text-zinc-100">Portal access and promo code</h3>
+                          <p className="text-xs text-zinc-500">The partner signs in with this link and shares the code with collectors</p>
                         </div>
                       </div>
 
@@ -879,7 +866,7 @@ const fallbackCopy = (text: string) => {
 
                         <div>
                           <label className="block text-xs font-medium text-zinc-400 mb-1.5">
-                            Standalone Magic Portal Link
+                            Portal link
                           </label>
                           <div className="flex items-center gap-2">
                             <input
@@ -893,7 +880,7 @@ const fallbackCopy = (text: string) => {
                               className="px-4 py-2.5 bg-accent hover:bg-accent text-white text-xs font-semibold rounded-xl transition-colors flex items-center gap-1.5 shrink-0"
                             >
                               <Copy size={14} />
-                              <span>Copy Link</span>
+                              <span>Copy link</span>
                             </button>
                           </div>
                         </div>
@@ -901,7 +888,7 @@ const fallbackCopy = (text: string) => {
 
                       <div className="flex items-center justify-between border-t border-white/10 pt-4">
                         <span className="text-xs text-zinc-400">
-                          Resend magic link email directly to <strong className="text-white">{selectedPartnerDetails.email}</strong>
+                          Email a fresh access link to <strong className="text-white">{selectedPartnerDetails.email}</strong>
                         </span>
                         <button
                           onClick={() => handleSendEmail(selectedPartnerDetails)}
@@ -909,7 +896,7 @@ const fallbackCopy = (text: string) => {
                           className="flex items-center gap-2 px-4 py-2 bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold rounded-xl transition-colors disabled:opacity-50"
                         >
                           <Mail size={14} className={sendingEmailId === selectedPartnerDetails._id ? "" : ""} />
-                          <span>{sendingEmailId === selectedPartnerDetails._id ? "Sending Email..." : "Resend Access Email"}</span>
+                          <span>{sendingEmailId === selectedPartnerDetails._id ? "Sending…" : "Resend access email"}</span>
                         </button>
                       </div>
                     </div>
@@ -932,7 +919,7 @@ const fallbackCopy = (text: string) => {
                   Add Partner Influencer
                 </h2>
                 <p className="text-[11px] text-zinc-400 mt-0.5">
-                  Creates partner portal & sends magic login link via email
+                  They get an email with their portal link and promo code
                 </p>
               </div>
               <button
@@ -954,12 +941,12 @@ const fallbackCopy = (text: string) => {
               <div>
                 <label className="block text-xs font-semibold text-zinc-300 mb-1.5 flex items-center gap-1.5">
                   <User size={13} className="text-zinc-400" />
-                  <span>Partner Name</span>
+                  <span>Name</span>
                 </label>
                 <input
                   type="text"
                   required
-                  placeholder="e.g. Md. Mohosin"
+                  placeholder="e.g. Jordan Lee"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   className="w-full bg-well border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-accent transition-colors"
@@ -969,7 +956,7 @@ const fallbackCopy = (text: string) => {
               <div>
                 <label className="block text-xs font-semibold text-zinc-300 mb-1.5 flex items-center gap-1.5">
                   <Mail size={13} className="text-zinc-400" />
-                  <span>Partner Email Address</span>
+                  <span>Email</span>
                 </label>
                 <input
                   type="email"
@@ -985,7 +972,7 @@ const fallbackCopy = (text: string) => {
                 <label className="block text-xs font-semibold text-zinc-300 mb-1.5 flex items-center justify-between">
                   <span className="flex items-center gap-1.5">
                     <Tag size={13} className="text-zinc-400" />
-                    <span>Promo / Referral Code</span>
+                    <span>Promo code</span>
                   </span>
                   {formData.promoCode && (
                     <span className="text-[11px] font-mono font-semibold text-accent-fg bg-accent/10 px-2 py-0.5 rounded border border-accent/20">
@@ -1007,7 +994,7 @@ const fallbackCopy = (text: string) => {
                 <label className="block text-xs font-semibold text-zinc-300 mb-2 flex items-center justify-between">
                   <span className="flex items-center gap-1.5">
                     <Percent size={13} className="text-zinc-400" />
-                    <span>Partner Revenue Share Percentage</span>
+                    <span>Revenue share</span>
                   </span>
                   <span className="text-accent-fg font-semibold text-xs">
                     {formData.revenueSharePercentage}% Partner / {100 - formData.revenueSharePercentage}% Platform
@@ -1035,9 +1022,9 @@ const fallbackCopy = (text: string) => {
               </div>
 
               <div className="p-3 rounded-xl bg-accent/10 border border-accent/20 text-[11px] text-accent-fg flex items-start gap-2">
-                <Sparkles size={14} className="shrink-0 mt-0.5 text-accent-fg" />
+                <Mail size={14} className="shrink-0 mt-0.5 text-zinc-500" />
                 <span>
-                  Creating partner instantly sends a magic login link & promo code to <strong className="text-white">{formData.email || "partner email"}</strong>.
+                  Adding this partner emails a portal link and promo code to <strong className="text-white">{formData.email || "partner email"}</strong>.
                 </span>
               </div>
 
@@ -1057,12 +1044,12 @@ const fallbackCopy = (text: string) => {
                   {submitting ? (
                     <>
                       <RefreshCw size={14} className="animate-spin" />
-                      <span>Creating & Sending Email...</span>
+                      <span>Adding partner…</span>
                     </>
                   ) : (
                     <>
                       <Mail size={14} />
-                      <span>Create & Send Magic Email</span>
+                      <span>Add partner and send email</span>
                     </>
                   )}
                 </button>

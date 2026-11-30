@@ -178,7 +178,7 @@ export default function SellerVerificationPage() {
             onClick={() => setActiveTab("all")}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer flex items-center gap-2 ${
               activeTab === "all"
-                ? "bg-white/10 text-white"
+                ? "bg-accent text-white"
                 : "text-zinc-400 hover:text-white"
             }`}
           >

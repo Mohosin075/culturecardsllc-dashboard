@@ -282,7 +282,7 @@ export default function LegalDocumentsPage() {
               onClick={() => setEditorTab("visual")}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                 editorTab === "visual"
-                  ? "bg-white/15 text-white shadow-sm"
+                  ? "bg-accent text-white"
                   : "text-zinc-400 hover:text-white"
               }`}
             >
@@ -293,7 +293,7 @@ export default function LegalDocumentsPage() {
               onClick={() => setEditorTab("html")}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                 editorTab === "html"
-                  ? "bg-white/15 text-white shadow-sm"
+                  ? "bg-accent text-white"
                   : "text-zinc-400 hover:text-white"
               }`}
             >
@@ -304,7 +304,7 @@ export default function LegalDocumentsPage() {
               onClick={() => setEditorTab("preview")}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                 editorTab === "preview"
-                  ? "bg-white/15 text-white shadow-sm"
+                  ? "bg-accent text-white"
                   : "text-zinc-400 hover:text-white"
               }`}
             >

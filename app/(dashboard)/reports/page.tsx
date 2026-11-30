@@ -260,7 +260,7 @@ export default function ReportsPage() {
               onClick={() => setRange(r.value)}
               className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors duration-300 ${
                 range === r.value
-                  ? "bg-white/10 text-white shadow-md"
+                  ? "bg-accent text-white"
                   : "text-zinc-500 hover:text-zinc-300"
               }`}
             >
@@ -464,7 +464,7 @@ export default function ReportsPage() {
               }}
               className={`px-4 py-2 text-sm font-semibold rounded-lg transition-colors ${
                 activeTab === "categories"
-                  ? "bg-white/10 text-white"
+                  ? "bg-accent text-white"
                   : "text-zinc-500 hover:text-zinc-300"
               }`}
             >
@@ -477,7 +477,7 @@ export default function ReportsPage() {
               }}
               className={`px-4 py-2 text-sm font-semibold rounded-lg transition-colors ${
                 activeTab === "sellers"
-                  ? "bg-white/10 text-white"
+                  ? "bg-accent text-white"
                   : "text-zinc-500 hover:text-zinc-300"
               }`}
             >
