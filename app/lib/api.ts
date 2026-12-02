@@ -424,8 +424,10 @@ class ApiClient {
 
   // --- User Management ---
   public users = {
+    // The page filters and pages in the browser, so it needs every user; without
+    // a limit the API returns only its default 10 newest.
     getAll: () =>
-      this.request<any>("/users", { method: "GET" }),
+      this.request<any>("/users?limit=5000", { method: "GET" }),
 
     removeSellerAccess: (userId: string, reason: string) =>
       this.request<void>(`/dashboard/users/${userId}/remove-seller-access`, {
@@ -451,8 +453,9 @@ class ApiClient {
 
   // --- Product / Listing Management ---
   public products = {
+    // Same as users: the page filters in the browser, so fetch past the API's default 10.
     getAll: () =>
-      this.request<any>("/products", { method: "GET" }),
+      this.request<any>("/products?limit=5000", { method: "GET" }),
 
     update: (productId: string, data: { isFeatured?: boolean }) =>
       this.request<any>(`/products/${productId}`, {
