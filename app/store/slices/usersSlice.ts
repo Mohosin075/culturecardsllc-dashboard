@@ -14,6 +14,8 @@ export interface User {
   status: "Active" | "Suspended";
   isCelebrity?: boolean;
   color?: string;
+  /** When the account was created (ISO string). */
+  createdAt?: string;
 }
 
 interface RawUser {
@@ -30,6 +32,7 @@ interface RawUser {
   transactions?: number;
   status?: string;
   isCelebrity?: boolean;
+  createdAt?: string;
 }
 
 export const fetchUsers = createAsyncThunk("users/fetchUsers", async () => {
@@ -117,6 +120,7 @@ const usersSlice = createSlice({
             transactions: user.transactions !== undefined ? user.transactions : 0,
             status: user.status === "active" ? "Active" : "Suspended",
             isCelebrity: Boolean(user.isCelebrity),
+            createdAt: user.createdAt,
           };
         });
       })
