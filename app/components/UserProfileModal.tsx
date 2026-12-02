@@ -207,6 +207,10 @@ export default function UserProfileModal({
                   <span className="text-[11px] text-zinc-500 font-semibold capitalize block">Email Address</span>
                   <span className="text-sm text-zinc-300 block mt-1">{user.email}</span>
                 </div>
+                <div className="col-span-2 border-t border-white/5 pt-4 mt-1">
+                  <span className="text-[11px] text-zinc-500 font-semibold capitalize block">Account created</span>
+                  <span className="text-sm text-zinc-300 block mt-1">{formatJoined(user.createdAt)}</span>
+                </div>
               </div>
 
               <section className="space-y-3 rounded-xl border border-white/10 bg-well p-5">
@@ -423,4 +427,15 @@ export default function UserProfileModal({
       </div>
     </div>
   );
+}
+
+/** "2 Dec 2026, 10:16 AM · 3 days ago", or a dash when the date is missing. */
+function formatJoined(iso?: string): string {
+  if (!iso) return "—";
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "—";
+  const when = date.toLocaleString("en-US", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
+  const days = Math.floor((Date.now() - date.getTime()) / 86_400_000);
+  const ago = days <= 0 ? "today" : days === 1 ? "yesterday" : `${days} days ago`;
+  return `${when} · ${ago}`;
 }
