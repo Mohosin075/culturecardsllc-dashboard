@@ -62,6 +62,110 @@ function StageBadge({ stage }: { stage?: string }) {
   );
 }
 
+/**
+ * Cash a trader is owed from a completed trade but could not be sent yet,
+ * usually because they have not finished Stripe payout setup. It is sent on
+ * its own once they do; Retry sends it now, Mark paid records a payment made
+ * outside Stripe.
+ */
+function WaitingPayouts({
+  showAlert,
+  showConfirm,
+}: {
+  showAlert: (m: string, t?: any) => void;
+  showConfirm: (m: string, ok: () => void, title?: string) => void;
+}) {
+  const [rows, setRows] = useState<any[] | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+
+  const load = useCallback(async () => {
+    try {
+      const list = await api.trades.payouts();
+      setRows(Array.isArray(list) ? list : []);
+    } catch {
+      setRows([]);
+    }
+  }, []);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  if (!rows || rows.length === 0) return null;
+
+  const act = async (id: string, run: () => Promise<any[]>, done: string) => {
+    setBusy(id);
+    try {
+      const list = await run();
+      setRows(Array.isArray(list) ? list : []);
+      showAlert(done, "success");
+    } catch (e: any) {
+      showAlert(e?.message || "That did not work.", "error");
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const money = (n: any) => "$" + (Number(n) || 0).toFixed(2);
+  const total = rows.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+
+  return (
+    <div className="bg-surface border border-amber-500/30 rounded-xl p-4 sm:p-5">
+      <div className="flex items-baseline justify-between gap-4 mb-3">
+        <h2 className="text-zinc-50 text-base font-semibold">Trade payouts waiting</h2>
+        <span className="text-amber-300 text-sm tabular-nums">
+          {rows.length} · {money(total)}
+        </span>
+      </div>
+      <p className="text-zinc-500 text-xs mb-4">
+        Cash owed to a trader that could not be sent yet. It goes out on its own when they finish payout setup in the app.
+      </p>
+      <div className="divide-y divide-white/5">
+        {rows.map((r) => (
+          <div key={r.tradeOfferId} className="flex flex-col sm:flex-row sm:items-center gap-3 py-3">
+            <div className="min-w-0 flex-1">
+              <p className="text-zinc-200 text-sm font-medium truncate">
+                {r.recipient?.name} <span className="text-zinc-500 font-normal">{r.recipient?.email}</span>
+              </p>
+              <p className="text-zinc-500 text-xs mt-0.5">
+                Trade {r.tradeCode || String(r.tradeOfferId).slice(-6)} ·{" "}
+                {r.recipient?.payoutReady ? (
+                  <span className="text-emerald-400">payout setup done</span>
+                ) : (
+                  <span className="text-amber-300">payout setup not finished</span>
+                )}
+              </p>
+            </div>
+            <span className="text-zinc-50 text-sm font-semibold tabular-nums">{money(r.amount)}</span>
+            <div className="flex gap-2">
+              <button
+                disabled={busy === r.tradeOfferId}
+                onClick={() => act(r.tradeOfferId, () => api.trades.retryPayout(r.tradeOfferId), "Payout retried.")}
+                className="px-3 py-2 rounded-lg text-xs font-semibold bg-accent text-white disabled:opacity-50 cursor-pointer"
+              >
+                Retry
+              </button>
+              <button
+                disabled={busy === r.tradeOfferId}
+                onClick={() =>
+                  showConfirm(
+                    `Record that ${r.recipient?.name} was paid ${money(r.amount)} outside Stripe? AREIS will stop trying to send it.`,
+                    () => act(r.tradeOfferId, () => api.trades.markPayoutPaid(r.tradeOfferId), "Marked as paid."),
+                    "Mark as paid",
+                  )
+                }
+                className="px-3 py-2 rounded-lg text-xs font-semibold bg-white/5 text-zinc-300 border border-white/10 disabled:opacity-50 cursor-pointer"
+              >
+                Mark paid
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function TradesPage() {
   const { showAlert, showConfirm } = useAlert();
   const [stage, setStage] = useState("");
@@ -99,6 +203,8 @@ export default function TradesPage() {
           Accepted trades travel through ARIES for authentication before the items reach the other trader.
         </p>
       </div>
+
+      <WaitingPayouts showAlert={showAlert} showConfirm={showConfirm} />
 
       <div className="flex flex-col md:flex-row gap-4 md:items-center">
         <div className="flex flex-wrap gap-1.5">

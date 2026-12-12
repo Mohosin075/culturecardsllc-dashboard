@@ -537,6 +537,15 @@ class ApiClient {
       return this.request<any[]>(`/trades/admin/list?${q}`, { method: "GET" });
     },
     get: (id: string) => this.request<any>(`/trades/${id}`, { method: "GET" }),
+    // Trade cash waiting on the receiving trader's payout setup.
+    payouts: () => this.request<any[]>(`/trades/admin/payouts`, { method: "GET" }),
+    retryPayout: (id: string) =>
+      this.request<any[]>(`/trades/admin/payouts/${id}/retry`, { method: "POST" }),
+    markPayoutPaid: (id: string, note?: string) =>
+      this.request<any[]>(`/trades/admin/payouts/${id}/mark-paid`, {
+        method: "POST",
+        body: JSON.stringify({ note }),
+      }),
     receive: (id: string, party: "sender" | "receiver") =>
       this.request<any>(`/trades/admin/${id}/receive`, {
         method: "POST",
