@@ -16,6 +16,7 @@ import {
   DollarSign,
   Zap,
   LayoutGrid,
+  House,
   Bell,
   BarChart3,
   Settings,
@@ -66,6 +67,7 @@ const sections = [
   {
     label: "Platform",
     items: [
+      { name: "Home page", icon: House, href: "/home-page" },
       { name: "Categories", icon: LayoutGrid, href: "/categories" },
       { name: "Notifications", icon: Bell, href: "/notifications" },
       { name: "Reports", icon: BarChart3, href: "/reports" },

@@ -694,6 +694,14 @@ class ApiClient {
       }),
   };
 
+  // --- Website home page (hero, category tiles, trust badges) ---
+  public homeContent = {
+    get: () => this.request<any>("/home-content", { method: "GET" }),
+    save: (data: HomeContent) =>
+      this.request<any>("/home-content", { method: "PUT", body: JSON.stringify(data) }),
+    reset: () => this.request<any>("/home-content", { method: "DELETE" }),
+  };
+
   // --- Upload Management ---
   public upload = {
     image: async (file: File): Promise<{ success: boolean; data?: { url: string }; message?: string }> => {
@@ -747,4 +755,48 @@ export function useApiStatus() {
   }, []);
 
   return isLive;
+}
+
+/** Icons the website can draw for a tile or badge. Kept in step with the API. */
+export const HOME_ICONS = [
+  "fashion", "jewelry", "cards", "electronics", "sneakers", "collectibles",
+  "watch", "coin", "gamepad", "book", "home", "sparkle",
+  "shield", "bolt", "people", "truck", "star", "tag",
+] as const;
+export type HomeIcon = (typeof HOME_ICONS)[number];
+
+export type HomeTile = {
+  label: string;
+  icon: HomeIcon;
+  imageUrl?: string;
+  categoryId?: string;
+  link?: string;
+  enabled: boolean;
+};
+
+export type HomeContent = {
+  hero: {
+    titleLine1: string;
+    titleLine2: string;
+    subtitle: string;
+    ctaLabel: string;
+    ctaLink: string;
+    imageUrl?: string;
+  };
+  tiles: HomeTile[];
+  trust: { icon: HomeIcon; text: string }[];
+};
+
+/**
+ * Something <img> can load for an uploaded file. Files on the API host go
+ * through this site's /media rewrite (see next.config.ts); other hosts, like
+ * S3, load directly.
+ */
+export function mediaSrc(url?: string): string {
+  const value = (url ?? "").trim();
+  if (!value) return "";
+  const apiOrigin = getBaseUrl().replace(/\/api\/v1\/?$/, "").replace(/\/$/, "");
+  if (apiOrigin && value.startsWith(apiOrigin)) return `/media${value.slice(apiOrigin.length)}`;
+  if (/^https?:\/\//i.test(value)) return value;
+  return `/media${value.startsWith("/") ? "" : "/"}${value}`;
 }
