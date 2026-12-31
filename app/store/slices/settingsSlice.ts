@@ -13,6 +13,7 @@ export const updateSettings = createAsyncThunk(
         purchaseCommission: flatSettings.commissionPurchase,
         tradeCommission: flatSettings.commissionTrade,
       },
+      ...(flatSettings.payoutRules && { payoutRules: flatSettings.payoutRules }),
       paymentGateway: {
         primaryProcessor: flatSettings.gatewayName,
         apiKey: flatSettings.gatewayKey,

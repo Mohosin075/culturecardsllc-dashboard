@@ -8,6 +8,7 @@ import { useAlert } from "@/app/context/AlertContext";
 import { api, getBaseUrl } from "@/app/lib/api";
 import ErrorState from "@/app/components/ErrorState";
 import Pagination from "@/app/components/Pagination";
+import SellerPayouts from "@/app/components/SellerPayouts";
 
 const formatCurrency = (val: string | number) => {
   if (typeof val === "string") {
@@ -19,9 +20,38 @@ const formatCurrency = (val: string | number) => {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
-    maximumFractionDigits: 0,
+    minimumFractionDigits: 2,
   }).format(val);
 };
+
+const cents = (value: number) => `$${value.toFixed(2)}`;
+
+/** Where the money of one payment went, as recorded on the order. */
+function MoneyLines({ tx }: { tx: Transaction }) {
+  const b = tx.breakdown;
+  const lines: [string, string][] = b
+    ? [
+        ["Item", cents(b.item)],
+        ["Shipping, kept by AREIS", cents(b.shippingHeld)],
+        ["Tax", cents(b.tax)],
+        ["AREIS fee", cents(tx.commission ?? 0)],
+        ["Stripe fee", cents(b.stripeFee)],
+        ...(b.refunded > 0 ? ([["Refunded", cents(b.refunded)]] as [string, string][]) : []),
+        ["Seller gets", cents(b.sellerNet)],
+        ["Seller payout", b.transferStatus],
+      ]
+    : [["AREIS fee", cents(tx.commission ?? 0)]];
+  return (
+    <>
+      {lines.map(([label, value]) => (
+        <div key={label} className="flex justify-between items-center text-sm">
+          <span className="text-zinc-500">{label}</span>
+          <span className="text-zinc-300 font-semibold capitalize">{value}</span>
+        </div>
+      ))}
+    </>
+  );
+}
 
 export default function PaymentsPage() {
   const dispatch = useAppDispatch();
@@ -36,6 +66,7 @@ export default function PaymentsPage() {
 
   const [currentPage, setCurrentPage] = useState(1);
   const [rowsPerPage, setRowsPerPage] = useState(10);
+  const [refundCount, setRefundCount] = useState(0);
 
   useEffect(() => {
     dispatch(fetchPayments());
@@ -110,6 +141,7 @@ export default function PaymentsPage() {
           await api.orders.refund(tx.id);
           showAlert("Refund issued", "success");
           dispatch(fetchPayments());
+          setRefundCount((count) => count + 1);
         } catch (err: any) {
           showAlert(err?.message || "Failed to process transaction refund.", "error");
         }
@@ -211,6 +243,8 @@ export default function PaymentsPage() {
           </div>
         ))}
       </div>
+
+      <SellerPayouts refreshKey={refundCount} onSent={() => dispatch(fetchPayments())} />
 
       {/* Transactions Table Section */}
       <div className="space-y-4">
@@ -359,7 +393,11 @@ export default function PaymentsPage() {
                             {tx.type}
                           </span>
                         </td>
-                        <td className="px-6 py-4 font-semibold text-[#10b981] text-lg">
+                        <td
+                          className={`px-6 py-4 font-semibold text-lg ${
+                            tx.status === "Refunded" ? "text-zinc-500 line-through" : "text-[#10b981]"
+                          }`}
+                        >
                           {typeof tx.amount === "number" ? formatCurrency(tx.amount) : tx.amount}
                         </td>
                         <td className="px-6 py-4 text-zinc-400 font-medium">
@@ -484,18 +522,7 @@ export default function PaymentsPage() {
 
               {/* Price Calculation details */}
               <div className="p-4 bg-well border border-white/5 rounded-xl space-y-3">
-                <div className="flex justify-between items-center text-sm">
-                  <span className="text-zinc-500">Subtotal</span>
-                  <span className="text-zinc-300 font-semibold">
-                    {formatCurrency(typeof selectedInvoice.amount === "number" ? selectedInvoice.amount * 0.95 : parseFloat(String(selectedInvoice.amount).replace(/[^0-9.]/g, "")) * 0.95)}
-                  </span>
-                </div>
-                <div className="flex justify-between items-center text-sm">
-                  <span className="text-zinc-500">Platform Comm. (5%)</span>
-                  <span className="text-zinc-300 font-semibold">
-                    {formatCurrency(typeof selectedInvoice.amount === "number" ? selectedInvoice.amount * 0.05 : parseFloat(String(selectedInvoice.amount).replace(/[^0-9.]/g, "")) * 0.05)}
-                  </span>
-                </div>
+                <MoneyLines tx={selectedInvoice} />
                 <div className="flex justify-between items-center pt-3 border-t border-white/5 text-lg font-semibold">
                   <span className="text-white">Total charged</span>
                   <span className="text-[#10b981]">{formatCurrency(selectedInvoice.amount)}</span>

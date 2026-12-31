@@ -37,12 +37,28 @@ export default function RefundsPage() {
   const handleApprove = (request: RefundRequestItem) => {
     showConfirm(
       `Refund ${money(request.requestedAmount)} to ${request.buyer.name}? ` +
-        `Stripe takes this out of ${request.seller.name}'s balance and it cannot be undone.`,
+        `${request.seller.name}'s payout for this order is reduced or taken back to match. It cannot be undone.`,
       async () => {
         try {
           await dispatch(approveRefund({ id: request.id })).unwrap();
           showAlert("Refund approved and sent to Stripe", "success");
         } catch (err: any) {
+          // The seller already withdrew the money: AREIS may still refund.
+          if (/insufficient/i.test(err?.message || "")) {
+            showConfirm(
+              `${request.seller.name}'s Stripe balance is too low to take their part back. Refund the buyer anyway, with AREIS paying the difference?`,
+              async () => {
+                try {
+                  await dispatch(approveRefund({ id: request.id, coverShortfall: true })).unwrap();
+                  showAlert("Refund approved; AREIS covered the difference", "success");
+                } catch (retry: any) {
+                  showAlert(retry?.message || "Failed to approve the refund.", "error");
+                }
+              },
+              "AREIS pays the difference"
+            );
+            return;
+          }
           showAlert(err?.message || "Failed to approve the refund.", "error");
         }
       },
@@ -88,8 +104,8 @@ export default function RefundsPage() {
       <div>
         <h1 className="text-zinc-50 text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight">Refund requests</h1>
         <p className="text-zinc-500 text-sm mt-1">
-          Approving a refund reverses the charge on the seller&apos;s Stripe
-          account. The money comes out of their balance, not ARIES&apos;s.
+          Approving a refund sends the buyer their money back and takes the
+          seller&apos;s part out of their payout or Stripe balance.
         </p>
       </div>
 

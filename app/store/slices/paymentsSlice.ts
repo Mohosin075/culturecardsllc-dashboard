@@ -13,6 +13,18 @@ export interface Transaction {
   gateway?: string;
   date: string;
   status: string;
+  /** Dollars AREIS earned on it. */
+  commission?: number;
+  /** Only on sales AREIS charged itself. */
+  breakdown?: {
+    item: number;
+    shippingHeld: number;
+    tax: number;
+    stripeFee: number;
+    refunded: number;
+    sellerNet: number;
+    transferStatus: string;
+  };
 }
 
 export interface PaymentsSummary {

@@ -34,8 +34,8 @@ export const fetchRefundRequests = createAsyncThunk(
 
 export const approveRefund = createAsyncThunk(
   "refunds/approveRefund",
-  async ({ id, amount, note }: { id: string; amount?: number; note?: string }) => {
-    await api.refunds.approve(id, { amount, note });
+  async ({ id, amount, note, coverShortfall }: { id: string; amount?: number; note?: string; coverShortfall?: boolean }) => {
+    await api.refunds.approve(id, { amount, note, coverShortfall });
     return id;
   }
 );

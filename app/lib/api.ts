@@ -326,7 +326,7 @@ class ApiClient {
         { method: "GET" },
       ),
 
-    approve: (id: string, body?: { amount?: number; note?: string }) =>
+    approve: (id: string, body?: { amount?: number; note?: string; coverShortfall?: boolean }) =>
       this.request<any>(`/refunds/requests/${id}/approve`, {
         method: "PATCH",
         body: JSON.stringify(body || {}),
@@ -576,6 +576,10 @@ class ApiClient {
   public orders = {
     refund: (paymentId: string) =>
       this.request<any>(`/payment/${paymentId}/refund`, { method: "POST" }),
+    // Sellers' parts of sales AREIS charged that have not been sent yet.
+    payouts: () => this.request<any[]>(`/orders/payouts`, { method: "GET" }),
+    releasePayout: (orderId: string) =>
+      this.request<any>(`/orders/${orderId}/release-payout`, { method: "POST" }),
   };
 
   // --- Chat ---
